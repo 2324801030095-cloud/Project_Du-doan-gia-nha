@@ -3,6 +3,7 @@
 import type { Metadata } from "next";
 import { Bang } from "@/components/bang";
 import { BieuDoChenh, BieuDoMape } from "@/components/bieu-do-mo-hinh";
+import { SoDoQuyTrinh, type Buoc } from "@/components/so-do-quy-trinh";
 import { goiApi, type TongQuan } from "@/lib/api";
 
 export const metadata: Metadata = { title: "Mô hình" };
@@ -13,20 +14,21 @@ type DanhGia = { nha_pho: Record<string, Dong[] | string | unknown>; can_ho?: Re
 const COT = ["Mô hình", "MAPE (%)", "MAPE thấp (95%)", "MAPE cao (95%)", "MdAPE (%)", "Trong ±20% (%)", "R²", "Số căn"];
 const gon = (ds: unknown) => ((ds as Dong[]) ?? []).map((d) => Object.fromEntries(COT.filter((c) => c in d).map((c) => [c, d[c]])));
 
-const BUOC = [
-  ["1. Thu thập", "Tin rao thật từ Chợ Tốt Nhà (API công khai), alonhadat, guland; ẩn danh người đăng; lưu ảnh chụp mỗi kỳ."],
-  ["2. Tiền xử lý", "Hợp nhất nguồn, trích 21 từ khóa từ mô tả, xử lý thiếu, loại trùng, loại ngoại lai theo 15 căn lân cận, gom tin đăng lại."],
-  ["3. Khám phá", "Phân phối giá, tương quan, phân cụm K-means theo vị trí và đơn giá."],
-  ["4. Mô hình (Phần A)", "6 mô hình của môn học: hồi quy tuyến tính, cây quyết định, KNN, SVM, mạng nơ-ron MLP, Random Forest; chọn bằng kiểm định chéo theo nhóm → Random Forest."],
-  ["5. Đánh giá (Phần B)", "Kiểm định chéo lặp 3 lần, khoảng tin cậy bootstrap, tập test giữ riêng, so với mô hình đối chứng LightGBM + giá khu vực."],
-  ["6. Ứng dụng", "Khoảng giá 80% đã kiểm chứng độ phủ, chẩn đoán rẻ / hợp lý / cao từng tin, giải thích yếu tố, web này."],
-];
 
 export default async function Page() {
   const [dg, tq] = await Promise.all([goiApi<DanhGia>("/danh-gia"), goiApi<TongQuan>("/tong-quan")]);
   const n = dg.nha_pho;
   const s = tq.so_lieu;
   const cuoi = String(n.ten_mo_hinh);   // tên mô hình cuối -> tô màu nổi bật trên biểu đồ
+  // 6 bước của quy trình; số trên nhãn nhỏ đọc từ kết quả notebook (qua API), không gõ tay
+  const buoc: Buoc[] = [
+    { tieu_de: "Thu thập", mo_ta: "Tin rao thật từ Chợ Tốt Nhà (API công khai), alonhadat, guland; ẩn danh người đăng; lưu ảnh chụp mỗi kỳ.", so: `${s.N_RAW} tin thô` },
+    { tieu_de: "Tiền xử lý", mo_ta: "Hợp nhất nguồn, trích 21 từ khóa từ mô tả, xử lý thiếu, loại trùng, loại ngoại lai theo 15 căn lân cận, gom tin đăng lại.", so: `${s.N_ALL} căn sau làm sạch` },
+    { tieu_de: "Khám phá", mo_ta: "Phân phối giá, tương quan, phân cụm K-means theo vị trí và đơn giá.", so: `${s.PH_ALL_N} căn ở Phú Hòa` },
+    { tieu_de: "Mô hình (Phần A)", mo_ta: "6 mô hình của môn học: hồi quy tuyến tính, cây quyết định, KNN, SVM, mạng nơ-ron MLP, Random Forest; chọn bằng kiểm định chéo theo nhóm.", so: `Chọn: ${cuoi}` },
+    { tieu_de: "Đánh giá (Phần B)", mo_ta: "Kiểm định chéo lặp 3 lần, khoảng tin cậy bootstrap, tập test giữ riêng, so với đối chứng LightGBM + giá khu vực.", so: `MAPE test Phú Hòa ${s.TEST_MAPE}%` },
+    { tieu_de: "Ứng dụng", mo_ta: "Khoảng giá 80% đã kiểm chứng độ phủ, chẩn đoán rẻ / hợp lý / cao từng tin, giải thích yếu tố, web này.", so: "Web + API + trợ lý" },
+  ];
   return (
     <div className="space-y-6">
       <header>
@@ -45,10 +47,9 @@ export default async function Page() {
         ))}
       </div>
       <section className="the p-6">
-        <h2 className="mb-4 text-xl font-semibold">Quy trình học máy</h2>
-        <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {BUOC.map(([t, m]) => <li key={t} className="rounded-xl bg-navy-50 p-4"><p className="font-semibold text-navy-900">{t}</p><p className="mt-1 text-sm text-slate-600">{m}</p></li>)}
-        </ol>
+        <h2 className="mb-1 text-xl font-semibold">Quy trình học máy</h2>
+        <p className="mb-5 text-sm text-slate-500">Đi theo mũi tên: từ tin rao thô tới con số định giá trên web.</p>
+        <SoDoQuyTrinh buoc={buoc} />
       </section>
       <section className="the p-6">
         <h2 className="mb-1 text-xl font-semibold">Tập test giữ riêng – Phú Hòa (kết quả chính)</h2>
