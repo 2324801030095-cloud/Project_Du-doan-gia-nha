@@ -1,4 +1,5 @@
 // Dựng TÀI LIỆU BÀN GIAO (Word). Chạy: node tao_ban_giao.js <file .docx ra> so_lieu_ban_giao.json
+// Thêm tham số thứ 3 "ky_thuat" để dựng TÀI LIỆU KỸ THUẬT (nội dung ở noi_dung_ky_thuat.js, cùng khung và cùng số liệu).
 // Chạy: node tao_bao_cao.js <đường dẫn file .docx ra> <tep_du_lieu.json>
 const fs = require("fs");
 const {
@@ -7,6 +8,9 @@ const {
 } = require("docx");
 
 const OUT = process.argv[2], D = JSON.parse(fs.readFileSync(process.argv[3], "utf8"));
+const LOAI = process.argv[4] || "ban_giao";
+if (!["ban_giao", "ky_thuat"].includes(LOAI)) throw new Error("loại tài liệu: ban_giao | ky_thuat");
+const TIEU_DE = LOAI === "ky_thuat" ? "Tài liệu kỹ thuật – Dự đoán giá nhà Phú Hòa" : "Tài liệu bàn giao – Dự đoán giá nhà Phú Hòa";
 const FONT = "Arial", MONO = "Consolas";
 const W = 9026;                         // bề rộng vùng chữ A4 với lề 1 inch (DXA)
 
@@ -97,13 +101,14 @@ const thangT = cTm["KTC cao"] < 0, chongPH = !(cPHm["KTC cao"] < 0 || cPHm["KTC 
 // mô tả số quan sát (không kèm kết luận ý nghĩa): thấp hơn / cao hơn
 const soVoi = (a, b, d, dv) => `${s(a, d)}${dv} so với ${s(b, d)}${dv} (${a < b ? "thấp hơn" : a > b ? "cao hơn" : "bằng"})`;
 
+if (LOAI === "ban_giao") {
 // ================= Bìa =================
 add(new Paragraph({ spacing: { before: 2200, after: 240 }, alignment: AlignmentType.CENTER, children: [new TextRun({ text: "TÀI LIỆU BÀN GIAO", bold: true, size: 44, color: "1F3A5F" })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 240 }, children: [new TextRun({ text: "Mô hình học máy ước tính giá rao bán nhà ở phường Phú Hòa – Thủ Dầu Một", size: 28, color: "1F3A5F" })] }),
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 600 }, children: [new TextRun({ text: "Dataset · mô hình · kết quả · cách chạy · kiểm thử · chia việc nhóm", size: 22, italics: true, color: "1F3A5F" })] }),
   ...[["Môn học", "Học máy"], ["Sinh viên", "Nguyễn Quang Long – MSSV 2324801030095 – Lớp D23KTPM01"], ["Ngày lập", D.moi_truong.ngay_lap],
       ["Lần chạy bàn giao", `dữ liệu đến ${ngay}; mã nguồn commit ${D.moi_truong.commit}; Python ${D.moi_truong.python}, Node ${D.moi_truong.node}`],
-      ["Tài liệu cũ", "docs/Tai_lieu_ky_thuat_tong_hop.docx (giữ nguyên để đối chiếu; tài liệu này thay thế khi bàn giao)"]]
+      ["Đọc kèm", "docs/Tai_lieu_ky_thuat_*.docx (tài liệu kỹ thuật chi tiết, sinh cùng lần chạy)"]]
     .map(([k, v]) => new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 100 }, children: [new TextRun({ text: k + ": ", bold: true }), new TextRun(v)] })),
   new Paragraph({ spacing: { before: 700 }, alignment: AlignmentType.CENTER, children: [new TextRun({ text: "Mọi con số trong tài liệu được đọc tự động từ kết quả của CÙNG một lần chạy (models/*.json, dataset/, notebook đã chạy, API, kiểm thử).", italics: true, size: 20 })] }),
   new Paragraph({ children: [new PageBreak()] }));
@@ -350,11 +355,16 @@ add(H1("Phụ lục A. Danh sách file dữ liệu và kết quả"),
     "Bảng kiểm thử ghi PASS / FAIL / SKIPPED theo mã thoát của lần chạy khi sinh tài liệu.",
     "Mọi số liệu đọc tự động từ cùng một lần chạy.",
   ]));
+} else {
+  // Tài liệu kỹ thuật: nội dung ở noi_dung_ky_thuat.js, dùng chung các hàm dựng Word và số liệu đã tính ở trên
+  require("./noi_dung_ky_thuat.js")({ add, H1, H2, H3, P, B, N, CODE, LUU_Y, TB, HOI, Paragraph, TextRun, AlignmentType, PageBreak, TableOfContents,
+    D, DG, SL, MH, DL, NB, CL, s, s0, ten, BL, DC, tPH, bPH, tT, bT, cvPH, cvBPH, pPH, pT, ngay, hang, COT_KQ, TI_KQ, cPHm, cPHa, cTm, cTa, yNghia, ktcCap });
+}
 
 // ---------- tài liệu ----------
 const cauHinhSo = Array.from({ length: 40 }, (_, i) => ({ reference: "so" + i, levels: [{ level: 0, format: LevelFormat.DECIMAL, text: "%1.", alignment: AlignmentType.LEFT, style: { paragraph: { indent: { left: 540, hanging: 300 } } } }] }));
 const doc = new Document({
-  creator: "Nguyễn Quang Long", title: "Tài liệu bàn giao – Dự đoán giá nhà Phú Hòa",
+  creator: "Nguyễn Quang Long", title: TIEU_DE,
   styles: {
     default: { document: { run: { font: FONT, size: 22 } } },
     paragraphStyles: [
@@ -370,7 +380,7 @@ const doc = new Document({
   features: { updateFields: true },
   sections: [{
     properties: { page: { size: { width: 11906, height: 16838 }, margin: { top: 1440, bottom: 1440, left: 1440, right: 1440 } } },
-    headers: { default: new Header({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [new TextRun({ text: "Tài liệu bàn giao – Dự đoán giá nhà Phú Hòa", size: 16, color: "8A94A6" })] })] }) },
+    headers: { default: new Header({ children: [new Paragraph({ alignment: AlignmentType.RIGHT, children: [new TextRun({ text: TIEU_DE, size: 16, color: "8A94A6" })] })] }) },
     footers: { default: new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ children: ["Trang ", PageNumber.CURRENT, " / ", PageNumber.TOTAL_PAGES], size: 16, color: "8A94A6" })] })] }) },
     children: C,
   }],
