@@ -1,6 +1,6 @@
 """Lõi suy luận của API: nạp BỘ TỆP đã công bố (mô hình + dữ liệu do notebook sinh) và định giá.
 
-- Nhà phố (bài chính): Random Forest của notebook 2324801030095 + khoảng giá 80% theo nhóm mức giá
+- Nhà phố (bài chính): Random Forest của notebook du_doan_gia_nha + khoảng giá 80% theo nhóm mức giá
   + giải thích đóng góp theo đường đi trên cây (Saabas).
 - Căn hộ (mở rộng): mô hình của notebook căn hộ + khoảng 80% theo phân khúc (thương mại / nhà ở xã hội).
 - Giá thuê ước tính: giá × tỷ suất cho thuê trung vị (phường / dự án) lấy từ THUE trong models/du_lieu_web.json.

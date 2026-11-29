@@ -1,4 +1,4 @@
-"""Các lớp mô hình dùng chung cho notebook 2324801030095.ipynb và du_doan_xu_huong_gia.ipynb.
+"""Các lớp mô hình dùng chung cho notebook du_doan_gia_nha.ipynb và du_doan_xu_huong_gia.ipynb.
 
 Đặt trong tệp .py (không viết trong notebook) để mô hình lưu bằng joblib có thể nạp lại ở notebook khác.
 Mọi lớp theo chuẩn scikit-learn: fit(X, y) / predict(X), dùng được với KFold, cross_val_predict.

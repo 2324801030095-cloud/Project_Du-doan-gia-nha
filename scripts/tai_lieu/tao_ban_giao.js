@@ -88,7 +88,7 @@ const hang = (r) => [r["Mô hình"], s(r["MAPE (%)"]), `${s(r["MAPE thấp (95%)
 const COT_KQ = ["Mô hình", "MAPE (%)", "KTC 95%", "MdAPE (%)", "Trong ±20%", "MAE (tỷ)", "R²", "Số căn"], TI_KQ = [0.3, 0.09, 0.12, 0.1, 0.1, 0.1, 0.07, 0.12];
 // So sánh CẶP với mốc trên cùng các căn test (notebook, Bước 9): chỉ nói "tốt hơn" khi KTC 95% của chênh lệch không chứa 0
 const CAP = DG.so_sanh_cap_test;
-if (!CAP) throw new Error("models/danh_gia_mo_hinh.json chưa có so_sanh_cap_test: chạy lại notebook 2324801030095");
+if (!CAP) throw new Error("models/danh_gia_mo_hinh.json chưa có so_sanh_cap_test: chạy lại notebook du_doan_gia_nha");
 const cap = (vung, cs) => CAP.find((r) => r["Vùng"] === vung && r["Chỉ số"] === cs);
 const cPHm = cap("Phú Hòa", "MAPE (%)"), cPHa = cap("Phú Hòa", "MAE (tỷ)"), cTm = cap("Thủ Dầu Một", "MAPE (%)"), cTa = cap("Thủ Dầu Một", "MAE (tỷ)");
 const yNghia = (c) => (c["KTC cao"] < 0 ? "Random Forest tốt hơn, có ý nghĩa" : c["KTC thấp"] > 0 ? "mốc tốt hơn, có ý nghĩa" : "chưa đủ bằng chứng (KTC chứa 0)");
@@ -243,7 +243,7 @@ add(H1("5. Kết quả"),
 // ================= 6. Kiến trúc =================
 add(H1("6. Kiến trúc, cách chạy và web"),
   H2("6.1 Luồng dữ liệu"),
-  ...CODE(["src/thu_thap.py ──► dataset/raw/ ──► scripts/sinh_notebook/chinh.py ──► notebooks/2324801030095.ipynb",
+  ...CODE(["src/thu_thap.py ──► dataset/raw/ ──► scripts/sinh_notebook/chinh.py ──► notebooks/du_doan_gia_nha.ipynb",
            "                                                                         │ (làm sạch, chia tập, học, đánh giá)",
            "                     dataset/processed/nha_da_xu_ly.csv  ◄────────────────┤",
            "                     models/mo_hinh_gia_nha.joblib, danh_gia_mo_hinh.json ◄┘",
@@ -253,7 +253,7 @@ add(H1("6. Kiến trúc, cách chạy và web"),
            "                                         └─► PostgreSQL (tài khoản, phiên, tin đã lưu, lịch sử định giá)"]),
   H2("6.2 Thành phần"),
   ...TB(["Thư mục", "Công nghệ", "Vai trò"], [
-    ["scripts/sinh_notebook/chinh.py → notebooks/2324801030095.ipynb", "Python, scikit-learn, Jupyter", "Bài chính: sửa ở file .py rồi sinh lại notebook (không sửa .ipynb)"],
+    ["scripts/sinh_notebook/chinh.py → notebooks/du_doan_gia_nha.ipynb", "Python, scikit-learn, Jupyter", "Bài chính: sửa ở file .py rồi sinh lại notebook (không sửa .ipynb)"],
     ["src/mo_hinh_gia.py, src/thu_thap.py", "Python", "Mã dùng chung: đặc trưng, mô hình, đánh giá; thu thập + ẩn danh"],
     ["api/", "FastAPI", "Nạp models/*.joblib, định giá, danh sách tin, bản đồ, xu hướng (http://localhost:8000/docs)"],
     ["web/", "Next.js 16, React 19, TypeScript, Tailwind 4, Better Auth, Drizzle ORM", "Bản minh họa chính: định giá, tin rao, bản đồ, mô hình, trợ lý, đăng nhập, quản trị"],

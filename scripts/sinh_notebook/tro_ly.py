@@ -27,7 +27,7 @@ Liên hệ môn học: phân loại văn bản bằng TF-IDF (bài thực hành 
 """)
 
 md(r"""
-**Phạm vi kiến thức** (toàn bộ notebook này là **phần mở rộng** của đề tài; notebook chính `2324801030095.ipynb` mới là bài làm theo môn học):
+**Phạm vi kiến thức** (toàn bộ notebook này là **phần mở rộng** của đề tài; notebook chính `du_doan_gia_nha.ipynb` mới là bài làm theo môn học):
 
 | Trong môn học (bài giảng / thực hành) | Ngoài môn học (nâng cao) |
 |---|---|

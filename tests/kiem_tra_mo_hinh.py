@@ -4,7 +4,7 @@ Mỗi phép kiểm in ĐẠT / KHÔNG ĐẠT / BỎ QUA; mã thoát khác 0 nế
 Chế độ bài chính (chỉ cần dữ liệu và mô hình nhà phố):  python tests/kiem_tra_mo_hinh.py --nha-pho
   -> các phép kiểm phần mở rộng (căn hộ...) được BỎ QUA có ghi lý do; chế độ mặc định chạy đủ và đòi đủ tệp.
 Xem các số kết quả còn viết tay trong markdown của một notebook:
-    python tests/kiem_tra_mo_hinh.py --markdown notebooks/2324801030095.ipynb"""
+    python tests/kiem_tra_mo_hinh.py --markdown notebooks/du_doan_gia_nha.ipynb"""
 import sys
 import warnings
 
@@ -280,7 +280,7 @@ def _():
     cv_ph = next(m for m in dg["kiem_dinh_cheo_phu_hoa"] if m["Mô hình"] == chon)
     can = {"tên mô hình được chọn": chon, "số căn sau làm sạch": vn(dg["so_can"]["tat_ca"], 0),
            "MAPE test Phú Hòa": vn(te_ph["MAPE (%)"]), "MAPE test Thủ Dầu Một": vn(te_tdm["MAPE (%)"])}
-    nb = json.loads((GOC / "notebooks" / "2324801030095.ipynb").read_text(encoding="utf-8"))
+    nb = json.loads((GOC / "notebooks" / "du_doan_gia_nha.ipynb").read_text(encoding="utf-8"))
     chu = []                                    # chữ người đọc thấy: markdown + mọi output (bảng, dòng in, nhận xét nx)
     for c in nb["cells"]:
         chu.append("".join(c["source"]) if c["cell_type"] == "markdown" else "")

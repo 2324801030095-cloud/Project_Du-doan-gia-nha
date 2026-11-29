@@ -34,13 +34,13 @@ DU_LIEU_WEB = [PY, "-X", "utf8", "demo/build/build_site.py", "--chi-du-lieu"]  #
 CONG_BO = [PY, "-X", "utf8", "api/dinh_gia.py", "--cong-bo"]               # ghi models/phien_ban.json SAU khi mọi kiểm thử đạt
 README = [PY, "-X", "utf8", "scripts/chay_toan_bo.py", "--readme"]          # bảng kết quả README lấy từ models/*.json
 BUOC = [
-    ("2324801030095", nb("2324801030095")),
+    ("du_doan_gia_nha", nb("du_doan_gia_nha")),
     ("du_doan_gia_can_ho", nb("du_doan_gia_can_ho")),
     ("du_doan_gia_thue", nb("du_doan_gia_thue")),
     ("du_doan_xu_huong_gia", nb("du_doan_xu_huong_gia")),
     ("build_site", TRANG),
     ("tro_ly_y_dinh", nb("tro_ly_y_dinh")),
-    ("gop_notebook", [PY, "-X", "utf8", "scripts/sinh_notebook/gop.py"]),   # 5 notebook đã chạy -> notebooks/ban_day_du.ipynb
+    ("gop_notebook", [PY, "-X", "utf8", "scripts/sinh_notebook/gop.py"]),   # 5 notebook đã chạy -> notebooks/2324801030095.ipynb (bản nộp)
     ("build_site_lan_2", TRANG),
     ("cap_nhat_readme", README),
     ("kiem_tra_mo_hinh", [PY, "-X", "utf8", "tests/kiem_tra_mo_hinh.py"]),
@@ -51,7 +51,7 @@ BUOC = [
 ]
 # Bài chính: chỉ cần dataset/raw + dataset/history của nhà ở; kiểm thử ở chế độ --nha-pho (bỏ qua có ghi rõ phần mở rộng)
 BUOC_NHA_PHO = [
-    ("2324801030095", nb("2324801030095")),
+    ("du_doan_gia_nha", nb("du_doan_gia_nha")),
     ("xuat_du_lieu_web", DU_LIEU_WEB),
     ("cap_nhat_readme", README),
     ("kiem_tra_mo_hinh", [PY, "-X", "utf8", "tests/kiem_tra_mo_hinh.py", "--nha-pho"]),
@@ -60,7 +60,7 @@ BUOC_NHA_PHO = [
     ("cong_bo", CONG_BO),
 ]
 # notebook -> file sinh ra nó trong scripts/sinh_notebook/
-SINH = {"2324801030095": "chinh", "du_doan_gia_can_ho": "can_ho", "du_doan_gia_thue": "gia_thue",
+SINH = {"du_doan_gia_nha": "chinh", "du_doan_gia_can_ho": "can_ho", "du_doan_gia_thue": "gia_thue",
         "du_doan_xu_huong_gia": "xu_huong", "tro_ly_y_dinh": "tro_ly"}
 
 
@@ -224,7 +224,7 @@ if __name__ == "__main__":
         if vt + 1 >= len(sys.argv) or sys.argv[vt + 1].startswith("--"):
             sys.exit(f"--tu cần tên bước; các bước: {[b[0] for b in buoc]}")
         buoc = chon_buoc(buoc, sys.argv[vt + 1])
-        if "--thu-thap" in co and buoc[0][0] != "2324801030095":
+        if "--thu-thap" in co and buoc[0][0] != "du_doan_gia_nha":
             sys.exit("--thu-thap chỉ có tác dụng khi chạy lại từ notebook 2324801030095 (dữ liệu mới vào mô hình ở bước đó); "
                      "bỏ --tu hoặc bỏ --thu-thap.")
     if "--thu-thap" in co:

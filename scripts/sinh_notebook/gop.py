@@ -1,15 +1,15 @@
-"""Gộp 5 notebook ĐÃ CHẠY thành một bản đầy đủ: notebooks/ban_day_du.ipynb (giữ nguyên output, không chạy lại).
+"""Gộp 5 notebook ĐÃ CHẠY thành một bản đầy đủ: notebooks/2324801030095.ipynb (bản nộp, đặt tên theo MSSV) (giữ nguyên output, không chạy lại).
 
 Thứ tự = thứ tự chạy trong scripts/chay_toan_bo.py (notebook sau đọc kết quả notebook trước). Mỗi notebook thành một
 "Phần" có tiêu đề; mã giữ nguyên nên bản gộp cũng chạy được từ đầu tới cuối (Restart & Run All) trong thư mục notebooks/.
 Bản gộp chỉ để đọc / trình bày: sửa nội dung ở scripts/sinh_notebook/*.py, rồi chạy lại pipeline (bước gop_notebook).
-Chạy từ thư mục gốc đề tài:  python scripts/sinh_notebook/gop.py [notebooks/ban_day_du.ipynb]"""
+Chạy từ thư mục gốc đề tài:  python scripts/sinh_notebook/gop.py [notebooks/2324801030095.ipynb]"""
 import json
 import sys
 from pathlib import Path
 
 GOC = Path(__file__).resolve().parents[2]
-PHAN = [("2324801030095", "BÀI CHÍNH – Định giá nhà phố Phú Hòa"),
+PHAN = [("du_doan_gia_nha", "BÀI CHÍNH – Định giá nhà phố Phú Hòa"),
         ("du_doan_gia_can_ho", "Mở rộng – Định giá căn hộ chung cư"),
         ("du_doan_gia_thue", "Mở rộng – Giá thuê và tỷ suất cho thuê"),
         ("du_doan_xu_huong_gia", "Mở rộng – Xu hướng giá"),
@@ -22,7 +22,7 @@ def gop(dich):
     o = [{"cell_type": "markdown", "id": "gop-dau", "metadata": {}, "source":
           "# BẢN ĐẦY ĐỦ – Dự đoán giá nhà Phú Hòa (MSSV 2324801030095)\n\n"
           "Gộp 5 notebook của đề tài theo thứ tự chạy, giữ nguyên kết quả. Mỗi phần tự nạp dữ liệu nên đọc riêng từng phần được.\n\n"
-          + muc_luc + "\n\nBản gộp sinh tự động bằng `scripts/sinh_notebook/gop.py`; notebook nộp chính vẫn là `2324801030095.ipynb`."}]
+          + muc_luc + "\n\nBản gộp sinh tự động bằng `scripts/sinh_notebook/gop.py`; phần 1 (`du_doan_gia_nha.ipynb`) là bài chính theo môn học."}]
     for i, ((ten, tieu_de), nb) in enumerate(zip(PHAN, nbs), 1):
         o.append({"cell_type": "markdown", "id": f"gop-phan-{i}", "metadata": {}, "source": f"---\n# PHẦN {i}: {tieu_de.upper()}\n*(notebook `{ten}.ipynb`)*"})
         for c in nb["cells"]:
@@ -35,4 +35,4 @@ def gop(dich):
 
 
 if __name__ == "__main__":
-    gop(sys.argv[1] if len(sys.argv) > 1 else GOC / "notebooks" / "ban_day_du.ipynb")
+    gop(sys.argv[1] if len(sys.argv) > 1 else GOC / "notebooks" / "2324801030095.ipynb")

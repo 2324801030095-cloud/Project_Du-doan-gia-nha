@@ -18,7 +18,7 @@ md(r"""
 **Lớp:** D23KTPM01
 **Môn:** Học máy
 
-Notebook `2324801030095.ipynb` định giá **nhà gắn liền với đất** (nhà phố, nhà hẻm, biệt thự). Notebook này định giá **căn hộ chung cư**. Đây là một dạng nhà ở phổ biến; ngay tại Phú Hòa có các dự án như Happy One Central.
+Notebook `du_doan_gia_nha.ipynb` định giá **nhà gắn liền với đất** (nhà phố, nhà hẻm, biệt thự). Notebook này định giá **căn hộ chung cư**. Đây là một dạng nhà ở phổ biến; ngay tại Phú Hòa có các dự án như Happy One Central.
 
 **Vì sao tách thành mô hình riêng?** Căn hộ được định giá theo cơ chế khác nhà phố:
 
@@ -36,7 +36,7 @@ Gộp chung một mô hình sẽ làm sai cả hai loại, nên ta dùng cùng *
 """)
 
 md(r"""
-**Phạm vi kiến thức** (notebook này là **phần mở rộng** của đề tài; notebook chính `2324801030095.ipynb` mới là bài làm theo môn học). Bước 6b là **Phần A**: chỉ dùng các mô hình của môn học; từ Bước 7 là **Phần B** (nâng cao):
+**Phạm vi kiến thức** (notebook này là **phần mở rộng** của đề tài; notebook chính `du_doan_gia_nha.ipynb` mới là bài làm theo môn học). Bước 6b là **Phần A**: chỉ dùng các mô hình của môn học; từ Bước 7 là **Phần B** (nâng cao):
 
 | Trong môn học (bài giảng / thực hành) | Ngoài môn học (nâng cao) |
 |---|---|
@@ -605,7 +605,7 @@ pd.DataFrame({k: du_doan_gia_can_ho(**v_) for k, v_ in vi_du.items()}).T
 
 md(r"""
 ## Kết luận
-- Đề tài định giá được **cả hai dạng nhà ở**: nhà gắn liền với đất (notebook `2324801030095.ipynb`) và **căn hộ chung cư** (notebook này), trên dữ liệu tin rao thật, cùng một quy trình đánh giá khắt khe (kiểm định chéo lặp chia theo nhóm, khoảng tin cậy 95%, tập test giữ riêng).
+- Đề tài định giá được **cả hai dạng nhà ở**: nhà gắn liền với đất (notebook `du_doan_gia_nha.ipynb`) và **căn hộ chung cư** (notebook này), trên dữ liệu tin rao thật, cùng một quy trình đánh giá khắt khe (kiểm định chéo lặp chia theo nhóm, khoảng tin cậy 95%, tập test giữ riêng).
 - Với căn hộ, **dự án** là yếu tố quyết định giá. Mô hình học máy cải thiện thêm so với cách "đơn giá dự án × diện tích" nhờ số phòng, tầng, pháp lý, nội thất và mô tả tin (mức cải thiện và khoảng tin cậy ở Bước 7).
 - **Phần A** (Bước 6b) cho thấy giới hạn của các mô hình trong môn học khi chỉ dùng thông số của căn: thiếu thông tin dự án. Phần B đưa đơn giá dự án (tính trên tập học) vào làm đặc trưng; so sánh hai phần trên tập test ở Bước 8.
 - Mỗi căn hộ Thủ Dầu Một có **chẩn đoán** rẻ / hợp lý / cao so với thị trường (`results/output_can_ho.csv`).

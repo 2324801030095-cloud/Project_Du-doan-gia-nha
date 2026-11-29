@@ -16,7 +16,7 @@ dg, ch, web = J("models", "danh_gia_mo_hinh.json"), J("models", "danh_gia_mo_hin
 S = {"so_lieu_web": web["SO_LIEU"], "danh_gia": dg, "can_ho": {k: ch[k] for k in ("ten_mo_hinh", "test", "kiem_dinh_cheo")}}
 
 # ---- notebook chính: chữ in ra ----
-nb = json.loads((GOC / "notebooks" / "2324801030095.ipynb").read_text(encoding="utf-8"))
+nb = json.loads((GOC / "notebooks" / "du_doan_gia_nha.ipynb").read_text(encoding="utf-8"))
 chu, bang = [], []
 for c in nb["cells"]:
     for o in c.get("outputs", []):

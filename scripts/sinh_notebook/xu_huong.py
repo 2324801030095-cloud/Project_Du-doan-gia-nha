@@ -23,7 +23,7 @@ md(r"""
 
 | Có | Chưa có (và lý do) |
 |---|---|
-| Các căn rao bán thật ở Bình Dương cũ (notebook `2324801030095.ipynb`) và các **ảnh chụp có ghi ngày** trong `dataset/history/` | Lịch sử giá nhiều năm của từng phường: các trang rao vặt chỉ hiển thị tin đang đăng; kho lưu trữ web (Internet Archive) từ chối truy cập tự động từ máy này |
+| Các căn rao bán thật ở Bình Dương cũ (notebook `du_doan_gia_nha.ipynb`) và các **ảnh chụp có ghi ngày** trong `dataset/history/` | Lịch sử giá nhiều năm của từng phường: các trang rao vặt chỉ hiển thị tin đang đăng; kho lưu trữ web (Internet Archive) từ chối truy cập tự động từ máy này |
 | **Giá gốc lúc đăng** và giá hiện tại của từng tin Chợ Tốt → biết người bán đã tăng hay giảm giá | Giá giao dịch công chứng: không công khai |
 | Ngày đăng của từng tin (tháng 9–11/2026) | |
 | Số liệu thị trường DKRA Consulting (TP.HCM & vùng phụ cận) đã công bố, có đối chiếu nguyên văn | Số liệu chính thức riêng cho Thủ Dầu Một / Phú Hòa |
@@ -36,7 +36,7 @@ md(r"""
 """)
 
 md(r"""
-**Phạm vi kiến thức** (toàn bộ notebook này là **phần mở rộng** của đề tài; notebook chính `2324801030095.ipynb` mới là bài làm theo môn học):
+**Phạm vi kiến thức** (toàn bộ notebook này là **phần mở rộng** của đề tài; notebook chính `du_doan_gia_nha.ipynb` mới là bài làm theo môn học):
 
 | Trong môn học (bài giảng / thực hành) | Ngoài môn học (nâng cao) |
 |---|---|

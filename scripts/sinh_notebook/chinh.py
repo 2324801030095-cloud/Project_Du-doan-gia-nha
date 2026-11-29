@@ -1,6 +1,6 @@
-"""Sinh notebook notebooks/2324801030095.ipynb (nội dung markdown + code nằm trong script này).
-Chạy từ thư mục gốc đề tài:  python scripts/sinh_notebook/chinh.py notebooks/2324801030095.ipynb
-Sau đó chạy notebook:       jupyter nbconvert --to notebook --execute --inplace notebooks/2324801030095.ipynb
+"""Sinh notebook notebooks/du_doan_gia_nha.ipynb (nội dung markdown + code nằm trong script này).
+Chạy từ thư mục gốc đề tài:  python scripts/sinh_notebook/chinh.py notebooks/du_doan_gia_nha.ipynb
+Sau đó chạy notebook:       jupyter nbconvert --to notebook --execute --inplace notebooks/du_doan_gia_nha.ipynb
 """
 import sys
 

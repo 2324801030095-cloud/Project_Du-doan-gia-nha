@@ -30,7 +30,7 @@ Hai notebook định giá trả lời *"căn này đáng giá bao nhiêu?"*. Ng�
 """)
 
 md(r"""
-**Phạm vi kiến thức** (notebook này là **phần mở rộng** của đề tài; notebook chính `2324801030095.ipynb` mới là bài làm theo môn học). Ở Bước 3, **Phần A** chỉ dùng các mô hình của môn học, **Phần B** dùng kỹ thuật nâng cao; hai phần được so trên cùng tập test:
+**Phạm vi kiến thức** (notebook này là **phần mở rộng** của đề tài; notebook chính `du_doan_gia_nha.ipynb` mới là bài làm theo môn học). Ở Bước 3, **Phần A** chỉ dùng các mô hình của môn học, **Phần B** dùng kỹ thuật nâng cao; hai phần được so trên cùng tập test:
 
 | Trong môn học (bài giảng / thực hành) | Ngoài môn học (nâng cao) |
 |---|---|
