@@ -2,6 +2,7 @@
 // MAPE / MAE tính trên GIÁ RAO sau khi đổi dự đoán log về tỷ đồng; tập test giữ riêng khỏi huấn luyện và chọn mô hình.
 import type { Metadata } from "next";
 import { Bang } from "@/components/bang";
+import { BieuDoChenh, BieuDoMape } from "@/components/bieu-do-mo-hinh";
 import { goiApi, type TongQuan } from "@/lib/api";
 
 export const metadata: Metadata = { title: "Mô hình" };
@@ -25,6 +26,7 @@ export default async function Page() {
   const [dg, tq] = await Promise.all([goiApi<DanhGia>("/danh-gia"), goiApi<TongQuan>("/tong-quan")]);
   const n = dg.nha_pho;
   const s = tq.so_lieu;
+  const cuoi = String(n.ten_mo_hinh);   // tên mô hình cuối -> tô màu nổi bật trên biểu đồ
   return (
     <div className="space-y-6">
       <header>
@@ -52,26 +54,31 @@ export default async function Page() {
         <h2 className="mb-1 text-xl font-semibold">Tập test giữ riêng – Phú Hòa (kết quả chính)</h2>
         <p className="mb-3 text-sm text-slate-500">Chấm một lần duy nhất trên các căn chưa dùng ở bước nào. Tập test nhỏ nên khoảng tin cậy rộng.</p>
         <Bang dong={gon(n.test_phu_hoa)} />
+        <BieuDoMape dong={gon(n.test_phu_hoa)} cuoi={cuoi} />
       </section>
-      <div className="grid gap-6 lg:grid-cols-2">
-        <section className="the p-6">
-          <h2 className="mb-3 text-xl font-semibold">Tập test – toàn Thủ Dầu Một</h2>
-          <Bang dong={gon(n.test_tdm)} />
-        </section>
-        <section className="the p-6">
-          <h2 className="mb-3 text-xl font-semibold">Kiểm định chéo lặp – Phú Hòa</h2>
-          <Bang dong={gon(n.kiem_dinh_cheo_phu_hoa)} />
-        </section>
-      </div>
+      <section className="the p-6">
+        <h2 className="mb-1 text-xl font-semibold">Tập test – toàn Thủ Dầu Một</h2>
+        <p className="mb-3 text-sm text-slate-500">Cùng cách chấm, trên mọi căn test ở Thủ Dầu Một (nhiều căn hơn nên khoảng tin cậy hẹp hơn).</p>
+        <Bang dong={gon(n.test_tdm)} />
+        <BieuDoMape dong={gon(n.test_tdm)} cuoi={cuoi} />
+      </section>
+      <section className="the p-6">
+        <h2 className="mb-1 text-xl font-semibold">Kiểm định chéo lặp – Phú Hòa</h2>
+        <p className="mb-3 text-sm text-slate-500">Sai số ngoài-fold trên tập train (kiểm định chéo theo nhóm, lặp 3 lần), dùng để chọn mô hình trước khi chấm test.</p>
+        <Bang dong={gon(n.kiem_dinh_cheo_phu_hoa)} />
+        <BieuDoMape dong={gon(n.kiem_dinh_cheo_phu_hoa)} cuoi={cuoi} />
+      </section>
       <section className="the p-6">
         <h2 className="mb-1 text-xl font-semibold">Mô hình cuối so với đối chứng ngoài bài giảng</h2>
         <p className="mb-3 text-sm text-slate-500">Chênh lệch sai số % trên cùng từng căn; khoảng tin cậy chứa 0 nghĩa là chưa có bằng chứng đối chứng tốt hơn.</p>
         <Bang dong={(n.chon_mo_hinh as Dong[]) ?? []} />
+        <BieuDoChenh dong={(n.chon_mo_hinh as Dong[]) ?? []} />
       </section>
       {dg.can_ho && (
         <section className="the p-6">
           <h2 className="mb-3 text-xl font-semibold">Mở rộng – căn hộ, tập test ({String(dg.can_ho.ten_mo_hinh)})</h2>
           <Bang dong={gon(dg.can_ho.test)} />
+          <BieuDoMape dong={gon(dg.can_ho.test)} cuoi={String(dg.can_ho.ten_mo_hinh)} />
         </section>
       )}
       <section className="the p-6 text-sm text-slate-600">
