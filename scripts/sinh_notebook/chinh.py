@@ -1148,17 +1148,17 @@ print("5 căn giá rao cao nhất so với thị trường:"); display(ph.sort_v
 """)
 
 code(r"""
-# Xuất cho các căn Phú Hòa: dataset/processed/input.csv (ĐẦU VÀO: thông số từng căn) và results/output.csv (KẾT QUẢ: giá rao, giá ước lượng, khoảng 80%,
+# Xuất cho các căn Phú Hòa: dataset/processed/nha_phu_hoa_input.csv (ĐẦU VÀO: thông số từng căn) và results/nha_phu_hoa_output.csv (KẾT QUẢ: giá rao, giá ước lượng, khoảng 80%,
 # chênh lệch %, chẩn đoán). Mọi giá tính bằng TỶ đồng; giá ước lượng là dự đoán ngoài-fold (mô hình không học chính căn đó).
 xuat = ph.assign(dien_tich_m2=ph["dt_dat"]).rename(columns={"id": "ma_tin", "url": "link_tin", "gia_ty": "gia_rao_ty"})
 xuat[["ma_tin", "nguon", "link_tin", "tieu_de", "dien_tich_m2", "ngang", "so_tang", "phong_ngu", "so_wc", "cap_loi_vao",
-      "hem_rong", "duong", "t_kdc", "t_hem_xe_hoi", "t_so_rieng", "t_ban_gap"]].to_csv(PROC / "input.csv", index=False, encoding="utf-8-sig")
+      "hem_rong", "duong", "t_kdc", "t_hem_xe_hoi", "t_so_rieng", "t_ban_gap"]].to_csv(PROC / "nha_phu_hoa_input.csv", index=False, encoding="utf-8-sig")
 xuat.assign(gia_du_doan_ty=xuat["gia_uoc_luong_ty"].round(3),
             khoang_80_ty=xuat["khoang80_thap"].round(2).astype(str) + " - " + xuat["khoang80_cao"].round(2).astype(str),
             chenh_lech_pt=xuat["chenh_lech_pt"].round(1), mo_hinh=ten_tot_nhat)[
     ["ma_tin", "nguon", "dien_tich_m2", "gia_rao_ty", "gia_du_doan_ty", "khoang_80_ty", "chenh_lech_pt", "chan_doan", "mo_hinh"]
-].to_csv(KET_QUA / "output.csv", index=False, encoding="utf-8-sig")
-print("Đã ghi dataset/processed/input.csv (thông số", len(xuat), "căn Phú Hòa) và results/output.csv (giá ước lượng, khoảng 80%, chẩn đoán)")
+].to_csv(KET_QUA / "nha_phu_hoa_output.csv", index=False, encoding="utf-8-sig")
+print("Đã ghi dataset/processed/nha_phu_hoa_input.csv (thông số", len(xuat), "căn Phú Hòa) và results/nha_phu_hoa_output.csv (giá ước lượng, khoảng 80%, chẩn đoán)")
 """)
 
 code(r"""
@@ -1483,7 +1483,7 @@ md(r"""
 **Kết quả đạt được** (các con số chính và hạn chế định lượng được in từ kết quả ở ô cuối notebook)
 - Đánh giá bằng **kiểm định chéo lặp, chia theo nhóm tin gần trùng**, mọi chỉ số có khoảng tin cậy 95%. Mô hình cuối là mô hình tốt nhất trong các mô hình của môn học (Phần A), được so với một mô hình đối chứng ngoài bài giảng (Bước 8–9). Con số trình bày gồm **ba cách đo** trên các căn Phú Hòa: kiểm định chéo (Bước 8), tập test giữ riêng (Bước 9) và dự đoán chéo theo nhóm trên toàn bộ căn Phú Hòa (Bước 11), mỗi số kèm khoảng tin cậy và cách đọc (bảng ngay dưới phần kết luận).
 - So với cách làm của phiên bản 1 và baseline đơn giá phường: xem bảng kiểm chứng ở Bước 8, có kèm khoảng tin cậy của chênh lệch.
-- Mỗi dự đoán có **khoảng giá 80%** đã kiểm chứng độ phủ, và mỗi tin Phú Hòa có **chẩn đoán** rẻ / hợp lý / cao so với thị trường (`results/output.csv`).
+- Mỗi dự đoán có **khoảng giá 80%** đã kiểm chứng độ phủ, và mỗi tin Phú Hòa có **chẩn đoán** rẻ / hợp lý / cao so với thị trường (`results/nha_phu_hoa_output.csv`).
 - Yếu tố quyết định giá: diện tích đất, **vị trí** (tọa độ, khoảng cách tới trung tâm), sau đó là lối vào và thông tin trong mô tả tin.
 
 **Những gì đã thử nhưng không cải thiện (đã gỡ khỏi quy trình)**

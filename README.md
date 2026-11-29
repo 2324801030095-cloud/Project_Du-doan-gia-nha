@@ -9,7 +9,7 @@ Dữ liệu là tin rao thật (Chợ Tốt Nhà, alonhadat, guland), đã ẩn 
 **Phạm vi:** đề tài định giá NHÀ. Tin có tiêu đề "bán đất" (kể cả "bán đất tặng nhà") được **giữ** nếu có thông tin căn nhà (số tầng, diện tích sàn, số phòng ngủ, hoặc mô tả trệt/lầu/phòng/cấp 4/nhà vườn); bị **loại** (có ghi lý do trong `dataset/processed/tin_bi_loai.csv`) nếu kèm dãy trọ / phòng trọ / ki-ốt / kho, nếu nhà sẽ đập bỏ hoặc xây mới, hoặc nếu không có thông tin căn nhà nào. Định giá lô đất trống đã bỏ khỏi bài chính, API và ứng dụng web Next.js; notebook, dữ liệu và kết quả của đất nền đã xóa.
 **Ranh giới web:** ứng dụng web (`web/` Next.js + `api/` FastAPI) là sản phẩm chính và **không** còn định giá đất. Bản tĩnh `web/public/demo/index.html` (web phục vụ ở http://localhost:3000/demo, hoặc mở tệp trực tiếp) là bản demo cũ chạy offline, không có trang đất nền; nó không phải sản phẩm bàn giao chính và không được dùng cho số liệu báo cáo.
 
-**Tài liệu bàn giao (Word, số liệu đọc tự động từ lần chạy bàn giao): [docs/Tai_lieu_ban_giao_2026-11-29_v6.docx](docs/Tai_lieu_ban_giao_2026-11-29_v6.docx)** – dataset, mô hình, kết quả (kèm so sánh cặp với baseline), kiến trúc, kiểm thử (ĐẠT / KHÔNG ĐẠT / BỎ QUA theo mã thoát thật), chia việc nhóm, câu hỏi bảo vệ. Tài liệu cũ (chi tiết kỹ thuật, một số số liệu của lần chạy trước): [docs/Tai_lieu_ky_thuat_tong_hop.docx](docs/Tai_lieu_ky_thuat_tong_hop.docx) – cấu trúc, cài đặt, công nghệ, thuật toán, logic dữ liệu, đầu vào/đầu ra, huấn luyện và kết quả, web demo, trợ lý, kiểm thử, hạn chế, checklist, câu hỏi bảo vệ.
+**Tài liệu bàn giao (Word, số liệu đọc tự động từ lần chạy bàn giao): [docs/Tai_lieu_ban_giao_2026-11-29_v7.docx](docs/Tai_lieu_ban_giao_2026-11-29_v7.docx)** – dataset, mô hình, kết quả (kèm so sánh cặp với baseline), kiến trúc, kiểm thử (ĐẠT / KHÔNG ĐẠT / BỎ QUA theo mã thoát thật), chia việc nhóm, câu hỏi bảo vệ. Tài liệu cũ (chi tiết kỹ thuật, một số số liệu của lần chạy trước): [docs/Tai_lieu_ky_thuat_tong_hop.docx](docs/Tai_lieu_ky_thuat_tong_hop.docx) – cấu trúc, cài đặt, công nghệ, thuật toán, logic dữ liệu, đầu vào/đầu ra, huấn luyện và kết quả, web demo, trợ lý, kiểm thử, hạn chế, checklist, câu hỏi bảo vệ.
 
 ## Bắt đầu nhanh
 
@@ -39,10 +39,10 @@ Bản tĩnh chạy offline (không cần máy chủ): mở `web/public/demo/inde
 | `web/` | Next.js 16 (App Router, React 19, TypeScript), Tailwind CSS 4, Leaflet, Recharts | Giao diện + backend-for-frontend: trang, route handler chuyển yêu cầu tới API mô hình |
 | `api/` | FastAPI (Python) | Nạp mô hình `.joblib` của notebook: định giá nhà phố (Random Forest + khoảng 80% + giải thích), căn hộ, ý định trợ lý; danh sách tin, bản đồ, xu hướng |
 | Trợ lý | Groq (openai/gpt-oss-120b, gọi công cụ = API mô hình) phía máy chủ; không có khóa thì dùng mô hình ý định | Hỏi đáp tiếng Việt, số liệu luôn do mô hình đề tài tính |
-| Triển khai | Docker Compose (db, api, migrate, web) | Chạy được trên máy hoặc VPS bất kỳ có Docker |
+| Triển khai | Docker Compose (api, web) | Chạy được trên máy hoặc VPS bất kỳ có Docker |
 
 Trang: trang chủ, định giá (nhà phố / căn hộ), nhà phố Phú Hòa + chi tiết từng tin (giải thích yếu tố, bản đồ, giá thuê), căn hộ, bản đồ giá, xu hướng, mô hình (bảng đánh giá đọc từ notebook), trợ lý, bản tĩnh (/demo). Không có đăng nhập / CSDL.
-Bảo mật: kiểm tra quyền ở máy chủ (`web/src/lib/session.ts`), kiểm tra đầu vào bằng Zod/Pydantic, chống chuyển hướng mở, khóa và mật khẩu chỉ ở `.env` (không lên git), API mô hình và CSDL chỉ mở cho máy này.
+Bảo mật: không có đăng nhập / CSDL nên không có phân quyền; kiểm tra đầu vào bằng Zod/Pydantic, khóa Groq chỉ ở `.env` (không lên git), API mô hình chỉ mở cho máy này (127.0.0.1:8000).
 
 ## Cấu trúc
 
@@ -52,7 +52,7 @@ Theo quy trình học máy của môn học: **dữ liệu → khám phá, tiề
 dataset/                    DỮ LIỆU (tin rao thật, đã ẩn danh)
   raw/                      dữ liệu gốc mới nhất của từng nguồn (không sửa tay)
   history/                  ảnh chụp có ghi ngày của mọi kỳ thu thập + nhật ký thu thập
-  processed/                dữ liệu đã làm sạch (*_da_xu_ly.csv), tin bị loại kèm lý do (*_bi_loai.csv), input.csv (ĐẦU VÀO mô hình: thông số từng căn Phú Hòa)
+  processed/                dữ liệu đã làm sạch (*_da_xu_ly.csv), tin bị loại kèm lý do (*_bi_loai.csv), nha_phu_hoa_input.csv (ĐẦU VÀO mô hình: thông số từng căn Phú Hòa)
   labeled/                  dữ liệu gán nhãn tay: câu hỏi cho trợ lý, cặp tin gần trùng
 notebooks/                  6 notebook đã chạy, còn output
   du_doan_gia_nha.ipynb     BÀI CHÍNH – nhà phố Phú Hòa (Phần A theo bài giảng, Phần B đánh giá sâu)
@@ -68,14 +68,14 @@ scripts/                    chạy và tự động hóa
   guland_thu_thap.js        thu tay guland (chạy trong Console trình duyệt)
   sinh_notebook/            mã sinh từng notebook (sửa notebook ở đây, không sửa .ipynb)
 models/                     mô hình đã huấn luyện (.joblib), số liệu đánh giá và mô hình rút gọn cho web (.json)
-results/                    KẾT QUẢ: output.csv (giá ước lượng, khoảng 80%, chẩn đoán từng căn Phú Hòa; nối input.csv qua ma_tin), output_can_ho.csv, ty_suat_cho_thue.csv
+results/                    KẾT QUẢ: nha_phu_hoa_output.csv (giá ước lượng, khoảng 80%, chẩn đoán từng căn Phú Hòa; nối nha_phu_hoa_input.csv qua ma_tin), output_can_ho.csv, ty_suat_cho_thue.csv
 web/                        ỨNG DỤNG WEB Next.js: src/app (trang + route handler), src/lib (gọi API, định dạng số, ảnh)
 api/                        dịch vụ mô hình FastAPI (main.py, dinh_gia.py)
   demo/                     nguồn bản tĩnh: build_site.py sinh public/demo/index.html + models/du_lieu_web.json (API đọc)
   public/demo/index.html    bản tĩnh (dùng chung ảnh public/img/)
-docker-compose.yml          db + api + migrate + web; bí mật trong .env (mẫu: .env.example)
+docker-compose.yml          api + web; khóa tùy chọn trong .env (mẫu: .env.example)
 tests/                      kiem_tra_mo_hinh.py, kiem_tra_api.py, kiem_tra_cong_bo.py (Python) · kiem_tra_tro_ly.js, nap_trang_demo.js, kiem_tra_web.mjs (Node)
-docs/                       Tai_lieu_ban_giao_2026-11-29_v6.docx (bàn giao, sinh bằng scripts/tai_lieu/), Tai_lieu_ky_thuat_tong_hop.docx
+docs/                       Tai_lieu_ban_giao_2026-11-29_v7.docx (bàn giao, sinh bằng scripts/tai_lieu/), Tai_lieu_ky_thuat_tong_hop.docx
 ```
 
 ## Chạy lại toàn bộ (đúng thứ tự, ~8 phút)
