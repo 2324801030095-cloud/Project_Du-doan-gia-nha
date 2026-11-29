@@ -65,15 +65,9 @@ kiem("Nhà ở xã hội dùng khoảng 80% rộng hơn căn hộ thương mại
   return M.phan_vi_sai_so_noxh.q90 - M.phan_vi_sai_so_noxh.q10 > M.phan_vi_sai_so.q90 - M.phan_vi_sai_so.q10 ? "" : "khoảng NOXH không rộng hơn";
 });
 
-kiem("Giá đất trợ lý trả về = mô hình đất nền web (đơn giá phường + Ridge)", () => {
+kiem("Câu hỏi về lô đất trống: trả lời ngoài phạm vi (giống web Next.js), không đưa ra giá", () => {
   const r = T.hoi("lô đất 5x20 hẻm xe hơi phú hòa giá bao nhiêu");
-  const p = T.datDuDoan({ ph: "thu dau mot|phu hoa", dt: 100, ng: 5, vt: 2, hr: NaN, kdc: false, tc: NaN, so: NaN }).price;
-  const so = r.text.match(/(\d+,\d+) tỷ/); return so && Math.abs(parseFloat(so[1].replace(",", ".")) - p) < 0.006 ? "" : `${so && so[1]} ≠ ${p.toFixed(2)}`;
-});
-kiem("Đất nền: mặt tiền đắt hơn hẻm, khoảng 80% bao quanh giá", () => {
-  const b = { ph: "thu dau mot|phu hoa", dt: 100, ng: 5, hr: NaN, kdc: false, tc: NaN, so: NaN };
-  const h = T.datDuDoan({ ...b, vt: 2 }), m = T.datDuDoan({ ...b, vt: 5 });
-  return m.price > h.price && h.lo < h.price && h.price < h.hi ? "" : JSON.stringify([h, m]);
+  return /không định giá lô đất trống/.test(r.text) && !/\d+,\d+ tỷ/.test(r.text) ? "" : r.text.slice(0, 150);
 });
 kiem("Cho thuê: tiền thuê = giá × tỷ suất phường / 12, tỷ suất trong 1–12%/năm", () => {
   const r = T.hoi("mua nhà 3 tỷ ở phú hòa cho thuê được bao nhiêu"), ys = T.ysNha("phu hoa");
@@ -81,11 +75,6 @@ kiem("Cho thuê: tiền thuê = giá × tỷ suất phường / 12, tỷ suất 
   return ys > 1 && ys < 12 && so && Math.abs(parseFloat(so[1].replace(",", ".")) - 3000 * ys / 100 / 12) < 0.06 ? "" : `${so && so[1]} / ys ${ys}`;
 });
 kiem("Căn hộ cho tỷ suất cho thuê cao hơn nhà phố (đúng kết luận notebook)", () => (T.THUE.ty_suat_tv.can_ho > T.THUE.ty_suat_tv.nha_tdm ? "" : JSON.stringify(T.THUE.ty_suat_tv)));
-kiem("Hỏi tiếp đất nền: 'nếu là mặt tiền thì sao' vẫn định giá đất, giá tăng", () => {
-  const a = T.hoi("lô đất 5x20 hẻm xe hơi phú hòa giá bao nhiêu"), b = T.hoi("nếu là mặt tiền thì sao?", true);
-  const g = (r) => parseFloat((r.text.match(/(\d+,\d+) tỷ/) || [0, "0"])[1].replace(",", "."));
-  return /mặt bằng đơn giá đất/i.test(b.text) && g(b) > g(a) ? "" : b.text.slice(0, 150);
-});
 kiem("Bản đồ: mọi điểm nằm trong Bình Dương cũ, có đơn giá dương", () => (T.MAP_PTS.length > 500 && T.MAP_PTS.every((p) => p[0] > 10.8 && p[0] < 11.7 && p[1] > 106.3 && p[1] < 107 && p[2] > 0) ? "" : `${T.MAP_PTS.length} điểm`));
 kiem("Giải thích SHAP của mô hình đầy đủ hiển thị trong chi tiết tin", () => {
   const o = T.LISTINGS.find((x) => x.gt); if (!o) return "không có tin nào có giải thích";
@@ -154,7 +143,6 @@ kiem("Chế độ AI: công cụ định giá trả ĐÚNG số của mô hình 
   const cap = [
     [T.AI_CONG_CU.dinh_gia_nha_pho({ dien_tich_m2: 80, so_tang: 2, loi_vao: "hem_xe_hoi" }), "nhà 80m2 1 trệt 1 lầu hẻm xe hơi giá bao nhiêu"],
     [T.AI_CONG_CU.dinh_gia_can_ho({ du_an: "Happy One Central", dien_tich_m2: 68, phong_ngu: 2 }), "căn hộ Happy One Central 2PN 68m2 giá bao nhiêu"],
-    [T.AI_CONG_CU.dinh_gia_dat({ dien_tich_m2: 100, ngang_m: 5, loi_vao: "hem_xe_hoi" }), "lô đất 5x20 hẻm xe hơi phú hòa giá bao nhiêu"],
   ];
   for (const [r, cau] of cap) {
     const a = giaTy(chuCua(r.html)), b = giaTy(T.hoi(cau).text);
@@ -236,7 +224,7 @@ kiemAsync("Chế độ AI: vòng lặp công cụ – Claude gọi định giá,
   const yc = g.yeuCau[0], m = T.AI.msgs;
   const kt = [
     [kq.xong, "không kết thúc"], [g.Client.tuyChon.apiKey === "khoa-thu" && g.Client.tuyChon.dangerouslyAllowBrowser === true, "client không nhận khóa người dùng"],
-    [yc.model === "claude-opus-5-5" && yc.tools.length === 11 && yc.system === T.AI_HE_THONG, "yêu cầu sai mô hình/công cụ/system"],
+    [yc.model === "claude-opus-5-5" && yc.tools.length === 10 && yc.system === T.AI_HE_THONG, "yêu cầu sai mô hình/công cụ/system"],
     [yc.fallbacks === "default" && yc.betas.includes("server-side-fallback-2026-07-01"), "thiếu fallbacks khi Claude từ chối"],
     [yc.cache_control?.type === "ephemeral" && yc.output_config?.effort === "medium", "thiếu cache_control/effort"],
     [u.chu === "Để mình tính.Căn này khoảng **X tỷ**.", "chữ streaming sai: " + u.chu], [u.the.length === 1 && /tỷ/.test(u.the[0]), "không hiện thẻ kết quả công cụ"],
@@ -284,7 +272,7 @@ function geminiGia(kichBan) {   // kichBan: mảng [status, data] theo thứ t�
 kiem("Gemini: nhận đúng loại khóa; lược đồ công cụ hợp lệ với Gemini (không additionalProperties, công cụ không tham số bỏ parameters)", () => {
   if (T.nhaCuaKhoa("sk-ant-api03-x") !== "claude" || T.nhaCuaKhoa("AQ.Ab8x") !== "gemini" || T.nhaCuaKhoa("AIzaSyx") !== "gemini") return "nhận sai loại khóa";
   const g = T.geminiTools(), s = JSON.stringify(g);
-  if (g.length !== 11 || /additionalProperties|eager_input_streaming|input_schema/.test(s)) return "lược đồ còn trường Gemini không nhận";
+  if (g.length !== 10 || /additionalProperties|eager_input_streaming|input_schema/.test(s)) return "lược đồ còn trường Gemini không nhận";
   if (g.find((t) => t.name === "ty_suat_thue_du_an").parameters || !g.find((t) => t.name === "dinh_gia_nha_pho").parameters.required.includes("dien_tich_m2")) return "parameters sai";
   return "";
 });
@@ -334,7 +322,7 @@ kiemAsync("Gemini: vòng lặp công cụ – gửi đúng yêu cầu, chạy h�
     const y = g.yeuCau[0], m = T.AI.msgs, fr = m[2].parts[0].functionResponse;
     const kt = [
       [kq.xong, "không kết thúc"], [/\/v1beta\/models\/gemini-3\.8-flash:generateContent$/.test(y.url) && y.headers["x-goog-api-key"] === "AQ.khoa-gia", "URL/khóa sai"],
-      [y.body.systemInstruction.parts[0].text === T.AI_HE_THONG && y.body.tools[0].functionDeclarations.length === 11 && y.body.toolConfig.functionCallingConfig.mode === "AUTO", "thân yêu cầu sai"],
+      [y.body.systemInstruction.parts[0].text === T.AI_HE_THONG && y.body.tools[0].functionDeclarations.length === 10 && y.body.toolConfig.functionCallingConfig.mode === "AUTO", "thân yêu cầu sai"],
       [u.chu === "Căn này khoảng **X tỷ**." && u.the.length === 1, "hiện cả phần suy nghĩ hoặc thiếu thẻ: " + u.chu],
       [m[1].role === "model" && m[1].parts[1].thoughtSignature === "chu_ky_1" && m[3].parts[0].thoughtSignature === "chu_ky_2", "mất thoughtSignature"],
       [m[2].role === "user" && fr.id === "fc_1" && fr.name === "dinh_gia_nha_pho", "functionResponse thiếu id/name"],
@@ -392,7 +380,7 @@ kiemAsync("Groq: bật khóa (lọc mô hình trò chuyện, gửi thử), vòng
     const y = g.yeuCau[2].body, m = T.AI.msgs;
     const kt = [
       [kq.xong && u.chu === "Khoảng **X tỷ**." && u.the.length === 1, "không trả lời / thiếu thẻ"],
-      [y.messages[0].role === "system" && y.messages[0].content === T.AI_HE_THONG && y.tools.length === 11 && y.tools[0].type === "function" && y.tool_choice === "auto", "yêu cầu sai chuẩn OpenAI"],
+      [y.messages[0].role === "system" && y.messages[0].content === T.AI_HE_THONG && y.tools.length === 10 && y.tools[0].type === "function" && y.tool_choice === "auto", "yêu cầu sai chuẩn OpenAI"],
       [g.yeuCau[3].body.model === "openai/gpt-oss-120b" && g.yeuCau[4].body.model === "openai/gpt-oss-20b", "hết hạn mức không chuyển sang gpt-oss-20b"],
       [m[1].tool_calls[0].id === "call_1" && m[2].role === "tool" && m[2].tool_call_id === "call_1", "lịch sử công cụ sai"],
       [giaTy(m[2].content) === giaTy(T.hoi("nhà 80m2 1 trệt 1 lầu hẻm xe hơi giá bao nhiêu").text), "số gửi Groq khác số mô hình"],

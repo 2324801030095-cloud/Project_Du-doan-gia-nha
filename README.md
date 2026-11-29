@@ -6,10 +6,10 @@ Học máy có giám sát ước lượng **giá rao bán** của **nhà ở (nh
 Phần mở rộng: căn hộ, giá thuê, xu hướng, trợ lý. Kèm khoảng giá 80%, chẩn đoán giá rao rẻ / hợp lý / cao, phân tích xu hướng, và **ứng dụng web đầy đủ** (đăng nhập, định giá bằng mô hình thật trên máy chủ, lưu tin, lịch sử, quản trị, trợ lý AI).
 Dữ liệu là tin rao thật (Chợ Tốt Nhà, alonhadat, guland), đã ẩn danh. **Giá rao không phải giá giao dịch**: giá giao dịch là mức hai bên chốt sau thương lượng, còn tổng chi phí người mua có thể gồm thêm thuế, phí. Mọi con số của đề tài là **giá rao bán ước tính**.
 
-**Phạm vi:** đề tài định giá NHÀ. Tin có tiêu đề "bán đất" (kể cả "bán đất tặng nhà") được **giữ** nếu có thông tin căn nhà (số tầng, diện tích sàn, số phòng ngủ, hoặc mô tả trệt/lầu/phòng/cấp 4/nhà vườn); bị **loại** (có ghi lý do trong `dataset/processed/tin_bi_loai.csv`) nếu kèm dãy trọ / phòng trọ / ki-ốt / kho, nếu nhà sẽ đập bỏ hoặc xây mới, hoặc nếu không có thông tin căn nhà nào. Định giá lô đất trống đã bỏ khỏi bài chính, API và ứng dụng web Next.js; notebook và kết quả cũ để ở `notebooks/luu_tru/` để truy xuất.
+**Phạm vi:** đề tài định giá NHÀ. Tin có tiêu đề "bán đất" (kể cả "bán đất tặng nhà") được **giữ** nếu có thông tin căn nhà (số tầng, diện tích sàn, số phòng ngủ, hoặc mô tả trệt/lầu/phòng/cấp 4/nhà vườn); bị **loại** (có ghi lý do trong `dataset/processed/tin_bi_loai.csv`) nếu kèm dãy trọ / phòng trọ / ki-ốt / kho, nếu nhà sẽ đập bỏ hoặc xây mới, hoặc nếu không có thông tin căn nhà nào. Định giá lô đất trống đã bỏ khỏi bài chính, API và ứng dụng web Next.js; notebook, dữ liệu và kết quả của đất nền đã xóa.
 **Ranh giới web:** ứng dụng web (`web/` Next.js + `api/` FastAPI) là sản phẩm chính và **không** còn định giá đất. Bản tĩnh `demo/index.html` là bản demo cũ chạy offline, **vẫn còn** trang đất nền của phiên bản trước; nó không phải sản phẩm bàn giao chính và không được dùng cho số liệu báo cáo.
 
-**Tài liệu bàn giao (Word, số liệu đọc tự động từ lần chạy bàn giao): [docs/Tai_lieu_ban_giao_2026-11-28_v2.docx](docs/Tai_lieu_ban_giao_2026-11-28_v2.docx)** – dataset, mô hình, kết quả (kèm so sánh cặp với baseline), kiến trúc, kiểm thử (ĐẠT / KHÔNG ĐẠT / BỎ QUA theo mã thoát thật), chia việc nhóm, câu hỏi bảo vệ. Các bản trước giữ nguyên để đối chiếu: [docs/Tai_lieu_ban_giao_2026-11-28.docx](docs/Tai_lieu_ban_giao_2026-11-28.docx) (trước khi đổi thứ tự công bố; làm tròn khác: MAPE test Phú Hòa in 25,2% thay vì 25,1%), [docs/Tai_lieu_ban_giao.docx](docs/Tai_lieu_ban_giao.docx). Tài liệu cũ (chi tiết kỹ thuật, một số số liệu của lần chạy trước): [docs/Tai_lieu_ky_thuat_tong_hop.docx](docs/Tai_lieu_ky_thuat_tong_hop.docx) – cấu trúc, cài đặt, công nghệ, thuật toán, logic dữ liệu, đầu vào/đầu ra, huấn luyện và kết quả, web demo, trợ lý, kiểm thử, hạn chế, checklist, câu hỏi bảo vệ.
+**Tài liệu bàn giao (Word, số liệu đọc tự động từ lần chạy bàn giao): [docs/Tai_lieu_ban_giao_2026-11-29.docx](docs/Tai_lieu_ban_giao_2026-11-29.docx)** – dataset, mô hình, kết quả (kèm so sánh cặp với baseline), kiến trúc, kiểm thử (ĐẠT / KHÔNG ĐẠT / BỎ QUA theo mã thoát thật), chia việc nhóm, câu hỏi bảo vệ. Tài liệu cũ (chi tiết kỹ thuật, một số số liệu của lần chạy trước): [docs/Tai_lieu_ky_thuat_tong_hop.docx](docs/Tai_lieu_ky_thuat_tong_hop.docx) – cấu trúc, cài đặt, công nghệ, thuật toán, logic dữ liệu, đầu vào/đầu ra, huấn luyện và kết quả, web demo, trợ lý, kiểm thử, hạn chế, checklist, câu hỏi bảo vệ.
 
 ## Bắt đầu nhanh
 
@@ -59,7 +59,7 @@ dataset/                    DỮ LIỆU (tin rao thật, đã ẩn danh)
 notebooks/                  6 notebook đã chạy, còn output
   2324801030095.ipynb       BÀI CHÍNH – nhà phố Phú Hòa (Phần A theo bài giảng, Phần B đánh giá sâu)
   du_doan_gia_can_ho / du_doan_gia_thue / du_doan_xu_huong_gia / tro_ly_y_dinh   (mở rộng)
-  luu_tru/                  du_doan_gia_dat (đất nền – đã bỏ khỏi bài chính, giữ để truy xuất, không chạy lại)
+  ban_day_du                BẢN GỘP 5 notebook trên (giữ output, sinh bằng scripts/sinh_notebook/gop.py) – để đọc / trình bày
 src/                        mã dùng chung
   mo_hinh_gia.py            đặc trưng, mô hình, kiểm định chéo theo nhóm, khoảng giá, đánh giá
   thu_thap.py               thu thập tự động (Chợ Tốt, alonhadat) + ẩn danh dữ liệu
@@ -76,7 +76,7 @@ api/                        dịch vụ mô hình FastAPI (main.py, dinh_gia.py)
 demo/                       bản tĩnh chạy offline: index.html, assets/, build/ (build_site.py sinh index.html + models/du_lieu_web.json)
 docker-compose.yml          db + api + migrate + web; bí mật trong .env (mẫu: .env.example)
 tests/                      kiem_tra_mo_hinh.py, kiem_tra_api.py, kiem_tra_cong_bo.py (Python) · kiem_tra_tro_ly.js, nap_trang_demo.js, kiem_tra_web.mjs (Node)
-docs/                       Tai_lieu_ban_giao_2026-11-28_v2.docx (bàn giao, sinh bằng scripts/tai_lieu/), các bản trước, Tai_lieu_ky_thuat_tong_hop.docx
+docs/                       Tai_lieu_ban_giao_2026-11-29.docx (bàn giao, sinh bằng scripts/tai_lieu/), Tai_lieu_ky_thuat_tong_hop.docx
 ```
 
 ## Chạy lại toàn bộ (đúng thứ tự, ~8 phút)
@@ -84,7 +84,7 @@ docs/                       Tai_lieu_ban_giao_2026-11-28_v2.docx (bàn giao, sin
 Một lệnh: `python scripts/chay_toan_bo.py` (chỉ bài chính nhà phố: `--nha-pho`; thêm `--thu-thap` để tải dữ liệu mới trước, `--tu <bước>` để chạy tiếp từ bước lỗi). Mỗi notebook được sinh lại từ `scripts/sinh_notebook/` rồi chạy, theo thứ tự:
 
 ```
-python src/thu_thap.py chotot | alonhadat [--can-ho | --dat]                       # tùy chọn: dữ liệu mới
+python src/thu_thap.py chotot | alonhadat [--can-ho]                       # tùy chọn: dữ liệu mới
 jupyter nbconvert --to notebook --execute --inplace notebooks/2324801030095.ipynb
 jupyter nbconvert --to notebook --execute --inplace notebooks/du_doan_gia_can_ho.ipynb
 jupyter nbconvert --to notebook --execute --inplace notebooks/du_doan_gia_thue.ipynb     # sau nhà phố + căn hộ
@@ -110,17 +110,17 @@ GitHub Actions (`.github/workflows/kiem_thu.yml`) chạy kiểm thử mô hình 
 
 **Thu thập định kỳ:** chạy `scripts/lich_tu_dong.bat` một lần (tự xin quyền Administrator; `lich_tu_dong.bat tat` để gỡ) để đăng ký tác vụ 07:00 hằng ngày, chạy cả khi không đăng nhập. Mỗi lần chạy: thu tin mới nhất → lưu ảnh chụp có ghi ngày vào `dataset/history/` → chạy lại toàn bộ notebook, trang web, README và kiểm thử (không tự commit hay đẩy lên GitHub). Chỉ số xu hướng lấy mỗi tuần một kỳ. Khi đủ 8 kỳ tuần, notebook xu hướng tự kiểm định lùi mô hình dự báo. Chợ Tốt và alonhadat thu tự động; **guland** (nguồn chính của tin Phú Hòa) chặn trình duyệt tự động nên phải thu tay: mở trang guland Phú Hòa trong trình duyệt, chạy `scripts/guland_thu_thap.js` trong Console, chép file tải về thành `dataset/raw/nha_phu_hoa_guland_raw.csv`. Tác vụ ghi nhắc vào nhật ký khi dữ liệu guland cũ quá 14 ngày.
 
-## Kết quả chính (dữ liệu đến 26/11/2026)
+## Kết quả chính (dữ liệu đến 28/11/2026)
 
 | | Nhà phố – Phú Hòa (bài chính) | Căn hộ (mở rộng) |
 |---|---|---|
-| Mô hình | Random Forest (300 cây) | LightGBM Huber + chữ |
-| Tập test giữ riêng | 43 căn | 110 căn |
-| MAPE mô hình trên test | 25,1% (KTC 95% 18,8–35,4) | 13,7% |
-| MAE mô hình trên test | 1,75 tỷ đồng | 0,27 tỷ đồng |
-| Mốc so sánh trên cùng tập test | Baseline (đơn giá phường): MAPE 25,9%, MAE 1,69 tỷ | Baseline (đơn giá dự án): MAPE 15,2%, MAE 0,33 tỷ |
-| Chênh mô hình − mốc trên từng căn test (so sánh cặp) | MAPE -0,8 điểm % (KTC -9,9 đến 5,8) – KTC chứa 0: chưa đủ bằng chứng; MAE 0,06 tỷ (KTC -0,49 đến 0,59) – KTC chứa 0: chưa đủ bằng chứng | – |
-| Kiểm định chéo trên tập train (mô hình / mốc) | 24,1% / 31,5% | 12,6% / 16,1% |
-| Khoảng giá 80%: độ phủ đo trên test | 32/43 căn (74%) | – |
+| Mô hình | Random Forest (300 cây) | Ridge |
+| Tập test giữ riêng | 44 căn | 122 căn |
+| MAPE mô hình trên test | 30,2% (KTC 95% 23,1–39,6) | 12,9% |
+| MAE mô hình trên test | 1,95 tỷ đồng | 0,31 tỷ đồng |
+| Mốc so sánh trên cùng tập test | Baseline (đơn giá phường): MAPE 33,1%, MAE 1,89 tỷ | Baseline (đơn giá dự án): MAPE 12,5%, MAE 0,30 tỷ |
+| Chênh mô hình − mốc trên từng căn test (so sánh cặp) | MAPE -2,9 điểm % (KTC -10,9 đến 4,4) – KTC chứa 0: chưa đủ bằng chứng; MAE 0,06 tỷ (KTC -0,78 đến 0,85) – KTC chứa 0: chưa đủ bằng chứng | – |
+| Kiểm định chéo trên tập train (mô hình / mốc) | 23,6% / 29,9% | 14,9% / 15,7% |
+| Khoảng giá 80%: độ phủ đo trên test | 30/44 căn (68%) | – |
 
 **Nhà phố – mô hình cuối:** mô hình tốt nhất trong các mô hình của môn học (Phần A, chọn bằng kiểm định chéo), dùng đúng đặc trưng của Phần A. Phần B chỉ so nó với một mô hình đối chứng ngoài bài giảng (LightGBM + giá khu vực) và đo độ tin cậy (kiểm định chéo lặp, bootstrap, khoảng giá 80%).

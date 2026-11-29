@@ -1,10 +1,10 @@
 """Thu thập dữ liệu (dataset/raw) và ẩn danh hóa – mọi nguồn tự động trong một file.
 
 Cách dùng (từ thư mục gốc đề tài):
-    python src/thu_thap.py chotot [--can-ho | --dat] [--flatten-only]   Chợ Tốt Nhà (API công khai gateway.chotot.com)
-    python src/thu_thap.py alonhadat [--can-ho | --dat]                  alonhadat.com.vn (trang danh sách, TP. Thủ Dầu Một)
+    python src/thu_thap.py chotot [--can-ho] [--flatten-only]   Chợ Tốt Nhà (API công khai gateway.chotot.com)
+    python src/thu_thap.py alonhadat [--can-ho]                  alonhadat.com.vn (trang danh sách, TP. Thủ Dầu Một)
     python src/thu_thap.py an-danh                                       ẩn danh lại toàn bộ dataset/ và results/
-Không tham số loại = nhà ở; --can-ho = căn hộ chung cư; --dat = đất. guland chặn trình duyệt tự động nên thu tay
+Không tham số loại = nhà ở; --can-ho = căn hộ chung cư. guland chặn trình duyệt tự động nên thu tay
 bằng scripts/guland_thu_thap.js.
 
 Chợ Tốt: mỗi tin có giá, diện tích, ngang, dài, số tầng, phòng, WC, loại nhà, mặt tiền/hẻm, pháp lý, nội thất,
@@ -112,10 +112,10 @@ def _bang_an_danh(rows_or_df):
 
 # ------------------------------------------------------------------ Chợ Tốt
 def chotot(loai="nha", chi_dung_lai_csv=False):
-    """loai: 'nha' (cg=1020), 'can_ho' (cg=1010), 'dat' (cg=1040); khu vực Bình Dương cũ (region_v2=2011)."""
-    ten = {"nha": "chotot_binh_duong_raw", "can_ho": "chotot_can_ho_raw", "dat": "chotot_dat_raw"}[loai]
+    """loai: 'nha' (cg=1020), 'can_ho' (cg=1010); khu vực Bình Dương cũ (region_v2=2011)."""
+    ten = {"nha": "chotot_binh_duong_raw", "can_ho": "chotot_can_ho_raw"}[loai]
     out_jsonl, out_csv = RAW / f"{ten}.jsonl", RAW / f"{ten}.csv"
-    api = ("https://gateway.chotot.com/v1/public/ad-listing?cg=" + {"nha": "1020", "can_ho": "1010", "dat": "1040"}[loai]
+    api = ("https://gateway.chotot.com/v1/public/ad-listing?cg=" + {"nha": "1020", "can_ho": "1010"}[loai]
            + "&region_v2=2011&limit=50&o={o}&key_param_included=true")
 
     def get(url):
@@ -194,20 +194,16 @@ def chotot(loai="nha", chi_dung_lai_csv=False):
                       "tinh_trang_ban_giao": nhan("property_status", a.get("property_status")), "dac_diem_can_ho": nhan("apartment_feature", a.get("apartment_feature")),
                       "huong_ban_cong": nhan("balconydirection", a.get("balconydirection")), "tang_so": a.get("floornumber"), "block": a.get("block"),
                       "ma_du_an": a.get("projectid") or a.get("project_oid"), "huong": nhan("direction", a.get("direction"))})
-    if loai == "dat":          # thông tin riêng của đất
-        for r, a in zip(rows, ads):
-            r.update({"loai_dat": nhan("land_type", a.get("land_type")), "so_tang": None, "phong_ngu": None, "so_wc": None, "dt_su_dung": None})
     _bang_an_danh(rows).to_csv(out_csv, index=False, encoding="utf-8-sig")
     print("Đã lưu", len(rows), "tin ->", out_csv)
 
 
 # ------------------------------------------------------------------ alonhadat
 def alonhadat(loai="nha"):
-    """loai: 'nha' (mặt tiền, hẻm, biệt thự/liền kề), 'can_ho', 'dat' (thổ cư, đất nền dự án); TP. Thủ Dầu Một."""
-    out = RAW / {"nha": "alonhadat_tdm_raw.csv", "can_ho": "alonhadat_can_ho_tdm_raw.csv", "dat": "alonhadat_dat_tdm_raw.csv"}[loai]
+    """loai: 'nha' (mặt tiền, hẻm, biệt thự/liền kề), 'can_ho'; TP. Thủ Dầu Một."""
+    out = RAW / {"nha": "alonhadat_tdm_raw.csv", "can_ho": "alonhadat_can_ho_tdm_raw.csv"}[loai]
     base = "https://alonhadat.com.vn/nha-dat/can-ban/{loai}/binh-duong/591/thanh-pho-thu-dau-mot{trang}.html"
-    cac_loai = {"nha": ["nha-mat-tien", "nha-trong-hem", "biet-thu-nha-lien-ke"], "can_ho": ["can-ho-chung-cu"],
-                "dat": ["dat-tho-cu-dat-o", "dat-nen-lien-ke-dat-du-an"]}[loai]
+    cac_loai = {"nha": ["nha-mat-tien", "nha-trong-hem", "biet-thu-nha-lien-ke"], "can_ho": ["can-ho-chung-cu"]}[loai]
     loi_tai = []          # có trang nào tải thất bại hẳn không -> nếu có thì KHÔNG ghi đè dữ liệu cũ
 
     def get(url):
@@ -276,7 +272,7 @@ def alonhadat(loai="nha"):
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # in được tiếng Việt trên mọi console Windows
     lenh = sys.argv[1] if len(sys.argv) > 1 else ""
-    loai = "can_ho" if "--can-ho" in sys.argv else "dat" if "--dat" in sys.argv else "nha"
+    loai = "can_ho" if "--can-ho" in sys.argv else "nha"
     if lenh == "chotot":
         chotot(loai, chi_dung_lai_csv="--flatten-only" in sys.argv)
     elif lenh == "alonhadat":

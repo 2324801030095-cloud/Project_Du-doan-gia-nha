@@ -15,7 +15,7 @@ J = lambda *p: os.path.join(ROOT, *p)
 tpl = open(os.path.join(S, "template.html"), encoding="utf-8").read()
 MODEL = json.load(open(J("models", "mo_hinh_gia_nha.json"), encoding="utf-8"))
 DG = json.load(open(J("models", "danh_gia_mo_hinh.json"), encoding="utf-8"))
-# Bắt buộc: kết quả notebook nhà phố. Tùy chọn (phần mở rộng): căn hộ, xu hướng, giá thuê, đất (lưu trữ), trợ lý.
+# Bắt buộc: kết quả notebook nhà phố. Tùy chọn (phần mở rộng): căn hộ, xu hướng, giá thuê, trợ lý.
 # Thiếu phần nào thì phần đó để trống -> chạy được khi chỉ có đầu vào / đầu ra của bài chính (scripts/chay_toan_bo.py --nha-pho).
 CHI_DU_LIEU = "--chi-du-lieu" in sys.argv        # chỉ xuất models/du_lieu_web.json cho API, không dựng trang HTML tĩnh
 doc = lambda *p: json.load(open(J(*p), encoding="utf-8")) if os.path.exists(J(*p)) else None
@@ -120,9 +120,8 @@ if CO_CH:
                 "CH_NGAY": pd.to_datetime(raw_ch["ngay_thu_thap"].iloc[0]).strftime("%d/%m/%Y"),
                 "CH_WEB": vn(CH["cv_mape"]), "CH_FULL": vn(CH["mo_hinh_day_du_mape"])})
 
-# ---- giá thuê, đất nền, giải thích mô hình, bản đồ (notebook du_doan_gia_thue / du_doan_gia_dat) ----
+# ---- giá thuê, giải thích mô hình, bản đồ (notebook du_doan_gia_thue) ----
 THUE = doc("models", "gia_thue_web.json") or {}
-DAT = doc("models", "mo_hinh_gia_dat.json") or {}
 GT = doc("models", "giai_thich_nha.json") or {}
 gt_can = GT.get("can", {})
 # Giá thuê ước tính lấy từ kết quả riêng của notebook giá thuê (results/ty_suat_cho_thue.csv), nên chạy lại riêng
@@ -147,19 +146,6 @@ for o, (_, r) in zip(L, ph.iterrows()):           # L và ph cùng thứ tự
 for o, (_, r) in zip(CH_LIST, tdm_ch.iterrows()):
     o["id"] = str(r["id"])
     gan_thue(o, r, "Căn hộ")
-DAT_LIST = []
-if os.path.exists(J("results", "output_dat.csv")):
-    raw_dat = pd.read_csv(J("dataset", "raw", "chotot_dat_raw.csv"))
-    for w in raw_dat["phuong"].dropna().unique():
-        ten_ph.setdefault(_tp(w), re.sub(r"^(Phường|Xã|Thị trấn)\s*", "", w))
-    od = pd.read_csv(J("results", "output_dat.csv"), dtype={"id": str})
-    duong_goc = raw_dat.assign(id=raw_dat["id"].astype(str)).set_index("id")["duong"].to_dict()   # tên đường có dấu
-    ten_duong_hien = lambda r: nv(duong_goc.get(str(r["id"]))) or (nv(r["duong"]) and str(r["duong"]).title())
-    DAT_LIST = [{"id": str(r["id"]), "ph": ten_ph.get(r["phuong"], str(r["phuong"]).title()) if pd.notna(r["phuong"]) else "Thủ Dầu Một (không rõ phường)", "duong": ten_duong_hien(r),
-                 "dt": round(float(r["dt_dat"]), 1), "mt": None if pd.isna(r["ngang"]) else round(float(r["ngang"]), 1),
-                 "g": round(float(r["gia_ty"]), 3), "ai": round(float(r["gia_du_doan_ty"]), 3), "lo": round(float(r["khoang_thap_ty"]), 2),
-                 "hi": round(float(r["khoang_cao_ty"]), 2), "diff": round(float(r["gia_ty"] / r["gia_du_doan_ty"] - 1), 4), "cd": r["chan_doan"], "url": r["url"]}
-                for _, r in od.iterrows()]
 # điểm cho bản đồ: [lat, lon, đơn giá, loại, giá, nhãn, url]; chỉ tin có tọa độ riêng hoặc theo tuyến đường (tâm phường thì không chính xác)
 PTS = []
 def them(d, loai, gia_col, don_gia, nhan, chinh_xac):
@@ -186,9 +172,6 @@ for k, g_ in ch_ve.groupby(ch_ve["du_an"].fillna("id:" + ch_ve["id"].astype(str)
     CH_TOA.append({"ten": can[0]["da"] or can[0]["t"][:60], "co_du_an": not k.startswith("id:"), "ph": can[0]["ph"],
                    "lat": round(float(g_["lat"].median()), 5), "lon": round(float(g_["lon"].median()), 5), "n": len(can),
                    "dg": round(float((g_["gia_ty"] * 1000 / g_["dt_dat"]).median()), 1), "g_tv": round(float(g_["gia_ty"].median()), 3), "can": can})
-if os.path.exists(J("dataset", "processed", "dat_da_xu_ly.csv")):
-    dd_ = pd.read_csv(J("dataset", "processed", "dat_da_xu_ly.csv"), dtype={"id": str})
-    them(dd_, "dat", "gia_ty", lambda r: r["don_gia"], lambda r: r["tieu_de"], cx(dd_))
 if os.path.exists(J("dataset", "processed", "thue_da_xu_ly.csv")):
     th_ = pd.read_csv(J("dataset", "processed", "thue_da_xu_ly.csv"), dtype={"id": str})
     cnt = th_.groupby(["lat", "lon"])["id"].transform("size")
@@ -211,12 +194,10 @@ if os.path.exists(J("models", "tro_ly_y_dinh.joblib")):
     TL = {"lop": list(clf.classes_), "chan": [round(float(b), 4) for b in clf.intercept_], "phan": phan,
           "chien_luoc": goi_tl["chien_luoc"], "nguong": goi_tl["nguong"], "vi_du": goi_tl["vi_du"], "mau": goi_tl["mau"]}
 data += ["const TL_MODEL = " + json.dumps(TL, ensure_ascii=False) + ";"]
-data += ["const THUE = " + json.dumps(THUE, ensure_ascii=False) + ";", "const DAT_MODEL = " + json.dumps(DAT, ensure_ascii=False) + ";",
-         "const DAT_LIST = " + json.dumps(DAT_LIST, ensure_ascii=False) + ";",
+data += ["const THUE = " + json.dumps(THUE, ensure_ascii=False) + ";",
          "const GT_META = " + json.dumps({k: GT.get(k) for k in ("nen_log", "muc_tieu", "mo_hinh", "nhom")}, ensure_ascii=False) + ";",
          "const MAP_PTS = " + json.dumps(PTS, ensure_ascii=False) + ";", "const CH_TOA = " + json.dumps(CH_TOA, ensure_ascii=False) + ";"]
-TOK.update({"DAT_N": vn(DAT.get("so_lo", 0), 0), "DAT_TDM": vn(DAT.get("so_lo_tdm", 0), 0), "DAT_WEB": vn(DAT.get("cv_mape_tdm", 0)),
-            "DAT_FULL": vn(DAT.get("mo_hinh_day_du_mape_tdm", 0)), "N_MAP": vn(len(PTS) + sum(t["n"] for t in CH_TOA), 0),
+TOK.update({"N_MAP": vn(len(PTS) + sum(t["n"] for t in CH_TOA), 0),
             "THUE_N": vn(sum((THUE.get("so_tin") or {}).values()), 0)})
 
 # Bằng chứng (3): dự đoán chéo theo nhóm trên TOÀN BỘ căn Phú Hòa (notebook nhà phố, Bước 10)

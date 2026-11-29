@@ -1,15 +1,16 @@
 {
- "id": "bf39fb496d0c",
+ "id": "0597b8df96a6",
  "tep": {
-  "models/mo_hinh_gia_nha.joblib": "562002abfc3d5ebe2650b03b6b13cdc5cf08a2335a6f341015d6f6ed07f2b723",
-  "models/du_lieu_web.json": "c9a285fa3191963575a0236b393167bee35a7a1e100d687a263edae795bf500a",
-  "models/danh_gia_mo_hinh.json": "13e48ee933e4348a4e2e8216a68c82068d19b052da361dce7fdc63a9d9081eb6",
-  "dataset/processed/nha_da_xu_ly.csv": "507aee5659839c0cec069b2c4040f63748b95bb0adbb24f09f58b20d0f863375",
-  "models/mo_hinh_gia_can_ho.joblib": "e80e42319aa6a96a02cc563cafd40089baf2a0a50b2d95af1a052b42c542932e",
-  "dataset/processed/can_ho_da_xu_ly.csv": "10f288befe06f00f7f4200610436693a4ee9aaafd48209c1c5cd6a8ff328286f",
-  "models/danh_gia_mo_hinh_can_ho.json": "d4f3a6178bdb7698cdf85f2075cdf5909c3cd2cceb4ba7895c4d2caf7b61a736",
-  "models/tro_ly_y_dinh.joblib": "94a21c9314f8d43027de691dc9a44fd2fda692fe1a3d38eea7fab0ea662add56"
+  "models/mo_hinh_gia_nha.joblib": "54f64853551d4927484d9b930cfb8be82489d90feb05a5023ae6e70faa0e859a",
+  "models/du_lieu_web.json": "8366ca5d9000dd2ef1959212e9fd64c33a1b28ed31b9c5ab2f47db78db2e8b6f",
+  "models/danh_gia_mo_hinh.json": "7e29c2e6ac3dac942cd3fb9eae115341fa8f128e14ecf4d98a4be8be529f42ac",
+  "dataset/processed/nha_da_xu_ly.csv": "16e711fca3fba274d6a081a89def8a3d79015b5146395b6e4244935bfa3b61c6",
+  "models/mo_hinh_gia_can_ho.joblib": "49d37283331f1e315fef4347536aab33b0cb2f3d9c08393e7e95c61966c61fbc",
+  "dataset/processed/can_ho_da_xu_ly.csv": "e6775e95939c74c69a049134dac13910d26d72ec716d6e51ae76127d44c9cd74",
+  "models/danh_gia_mo_hinh_can_ho.json": "10871ef1ad44845716d3213cb06bfceea872ed5a424b18d4b193f3f5394c8cd8",
+  "models/tro_ly_y_dinh.joblib": "bc8687355a17709d00b5bb759358f608ed06606a91de9a8c838bf5d91f67fc42"
  },
- "cong_bo_luc": "2026-11-28T01:57:52",
- "thu_muc": "models/ban_giao"
+ "cong_bo_luc": "2026-11-29T07:40:47",
+ "thu_muc": "models/ban_giao",
+ "cong_bo_ns": 1795912848474697500
 }

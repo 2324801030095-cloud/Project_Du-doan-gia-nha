@@ -1,251 +1,257 @@
 {
  "nguon_du_lieu": "THAT",
  "ghi_chu": "Toàn bộ tính từ tin rao thật (các kỳ thu thập trong dataset/history) và số liệu DKRA đã công bố. Không có số liệu giả lập.",
- "ngay_du_lieu": "2026-11-26",
+ "ngay_du_lieu": "2026-11-28",
  "can_chuan": "Đất 100 m² (5x20), 1 trệt 1 lầu, 3PN, 2WC, hẻm xe hơi 5 m, sổ riêng",
  "gia_can_chuan_theo_phuong": [
   {
    "Phường (cũ)": "Hiệp Thành",
    "Số tin": 45,
-   "Giá căn chuẩn (tỷ)": 4.069,
-   "Đơn giá căn chuẩn (tr/m²)": 40.688
+   "Giá căn chuẩn (tỷ)": 4.086,
+   "Đơn giá căn chuẩn (tr/m²)": 40.861
   },
   {
-   "Phường (cũ)": "Phú Lợi",
-   "Số tin": 54,
-   "Giá căn chuẩn (tỷ)": 3.856,
-   "Đơn giá căn chuẩn (tr/m²)": 38.561
-  },
-  {
-   "Phường (cũ)": "Phú Thọ",
-   "Số tin": 22,
-   "Giá căn chuẩn (tỷ)": 3.828,
-   "Đơn giá căn chuẩn (tr/m²)": 38.279
-  },
-  {
-   "Phường (cũ)": "Chánh Nghĩa",
-   "Số tin": 36,
-   "Giá căn chuẩn (tỷ)": 3.717,
-   "Đơn giá căn chuẩn (tr/m²)": 37.169
+   "Phường (cũ)": "thu dau mot",
+   "Số tin": 8,
+   "Giá căn chuẩn (tỷ)": 3.971,
+   "Đơn giá căn chuẩn (tr/m²)": 39.714
   },
   {
    "Phường (cũ)": "Phú Cường",
    "Số tin": 9,
-   "Giá căn chuẩn (tỷ)": 3.696,
-   "Đơn giá căn chuẩn (tr/m²)": 36.96
+   "Giá căn chuẩn (tỷ)": 3.942,
+   "Đơn giá căn chuẩn (tr/m²)": 39.42
   },
   {
-   "Phường (cũ)": "Phú Hòa",
-   "Số tin": 219,
-   "Giá căn chuẩn (tỷ)": 3.645,
-   "Đơn giá căn chuẩn (tr/m²)": 36.445
+   "Phường (cũ)": "Phú Lợi",
+   "Số tin": 52,
+   "Giá căn chuẩn (tỷ)": 3.784,
+   "Đơn giá căn chuẩn (tr/m²)": 37.839
+  },
+  {
+   "Phường (cũ)": "Phú Thọ",
+   "Số tin": 22,
+   "Giá căn chuẩn (tỷ)": 3.698,
+   "Đơn giá căn chuẩn (tr/m²)": 36.976
+  },
+  {
+   "Phường (cũ)": "Chánh Nghĩa",
+   "Số tin": 37,
+   "Giá căn chuẩn (tỷ)": 3.614,
+   "Đơn giá căn chuẩn (tr/m²)": 36.139
   },
   {
    "Phường (cũ)": "Phú Mỹ",
-   "Số tin": 65,
-   "Giá căn chuẩn (tỷ)": 3.359,
-   "Đơn giá căn chuẩn (tr/m²)": 33.586
+   "Số tin": 66,
+   "Giá căn chuẩn (tỷ)": 3.461,
+   "Đơn giá căn chuẩn (tr/m²)": 34.605
   },
   {
-   "Phường (cũ)": "Hoà Phú",
-   "Số tin": 34,
-   "Giá căn chuẩn (tỷ)": 2.89,
-   "Đơn giá căn chuẩn (tr/m²)": 28.897
-  },
-  {
-   "Phường (cũ)": "Hiệp An",
-   "Số tin": 26,
-   "Giá căn chuẩn (tỷ)": 2.882,
-   "Đơn giá căn chuẩn (tr/m²)": 28.818
+   "Phường (cũ)": "Phú Hòa",
+   "Số tin": 220,
+   "Giá căn chuẩn (tỷ)": 3.447,
+   "Đơn giá căn chuẩn (tr/m²)": 34.465
   },
   {
    "Phường (cũ)": "Chánh Mỹ",
-   "Số tin": 105,
-   "Giá căn chuẩn (tỷ)": 2.875,
-   "Đơn giá căn chuẩn (tr/m²)": 28.75
+   "Số tin": 109,
+   "Giá căn chuẩn (tỷ)": 2.934,
+   "Đơn giá căn chuẩn (tr/m²)": 29.338
+  },
+  {
+   "Phường (cũ)": "Hiệp An",
+   "Số tin": 28,
+   "Giá căn chuẩn (tỷ)": 2.869,
+   "Đơn giá căn chuẩn (tr/m²)": 28.694
   },
   {
    "Phường (cũ)": "Tương Bình Hiệp",
-   "Số tin": 36,
-   "Giá căn chuẩn (tỷ)": 2.814,
-   "Đơn giá căn chuẩn (tr/m²)": 28.139
+   "Số tin": 41,
+   "Giá căn chuẩn (tỷ)": 2.829,
+   "Đơn giá căn chuẩn (tr/m²)": 28.29
+  },
+  {
+   "Phường (cũ)": "Hoà Phú",
+   "Số tin": 35,
+   "Giá căn chuẩn (tỷ)": 2.798,
+   "Đơn giá căn chuẩn (tr/m²)": 27.982
   },
   {
    "Phường (cũ)": "Định Hoà",
-   "Số tin": 25,
-   "Giá căn chuẩn (tỷ)": 2.7,
-   "Đơn giá căn chuẩn (tr/m²)": 27.001
+   "Số tin": 24,
+   "Giá căn chuẩn (tỷ)": 2.771,
+   "Đơn giá căn chuẩn (tr/m²)": 27.71
   },
   {
    "Phường (cũ)": "Tân An",
    "Số tin": 10,
-   "Giá căn chuẩn (tỷ)": 2.56,
-   "Đơn giá căn chuẩn (tr/m²)": 25.597
+   "Giá căn chuẩn (tỷ)": 2.608,
+   "Đơn giá căn chuẩn (tr/m²)": 26.077
   }
  ],
  "vi_tri_trong_phu_hoa": [
   {
    "Vị trí trong Phú Hòa": "Hẻm nhỏ 2,5 m",
-   "Giá (tỷ)": 3.386,
-   "Thấp 80%": 2.419,
-   "Cao 80%": 5.151,
-   "So với hẻm xe hơi (%)": -7.105
+   "Giá (tỷ)": 3.235,
+   "Thấp 80%": 2.382,
+   "Cao 80%": 5.213,
+   "So với hẻm xe hơi (%)": -6.149
   },
   {
    "Vị trí trong Phú Hòa": "Hẻm xe hơi 5 m",
-   "Giá (tỷ)": 3.645,
-   "Thấp 80%": 2.604,
-   "Cao 80%": 5.544,
+   "Giá (tỷ)": 3.447,
+   "Thấp 80%": 2.538,
+   "Cao 80%": 5.554,
    "So với hẻm xe hơi (%)": 0.0
   },
   {
    "Vị trí trong Phú Hòa": "Hẻm xe tải 7 m, khu dân cư",
-   "Giá (tỷ)": 3.961,
-   "Thấp 80%": 2.83,
-   "Cao 80%": 6.026,
-   "So với hẻm xe hơi (%)": 8.678
+   "Giá (tỷ)": 3.76,
+   "Thấp 80%": 2.769,
+   "Cao 80%": 6.06,
+   "So với hẻm xe hơi (%)": 9.108
   },
   {
    "Vị trí trong Phú Hòa": "Mặt tiền đường Nguyễn Thị Minh Khai",
-   "Giá (tỷ)": 4.238,
-   "Thấp 80%": 3.027,
-   "Cao 80%": 6.447,
-   "So với hẻm xe hơi (%)": 16.277
+   "Giá (tỷ)": 4.275,
+   "Thấp 80%": 3.148,
+   "Cao 80%": 6.889,
+   "So với hẻm xe hơi (%)": 24.029
   },
   {
    "Vị trí trong Phú Hòa": "Mặt tiền đường Lê Hồng Phong",
-   "Giá (tỷ)": 4.476,
-   "Thấp 80%": 3.198,
-   "Cao 80%": 6.809,
-   "So với hẻm xe hơi (%)": 22.812
+   "Giá (tỷ)": 4.399,
+   "Thấp 80%": 3.239,
+   "Cao 80%": 7.089,
+   "So với hẻm xe hơi (%)": 27.632
   },
   {
    "Vị trí trong Phú Hòa": "Mặt tiền đường Nguyễn Thái Bình",
-   "Giá (tỷ)": 4.253,
-   "Thấp 80%": 3.038,
-   "Cao 80%": 6.47,
-   "So với hẻm xe hơi (%)": 16.691
+   "Giá (tỷ)": 4.459,
+   "Thấp 80%": 3.283,
+   "Cao 80%": 7.186,
+   "So với hẻm xe hơi (%)": 29.379
   },
   {
    "Vị trí trong Phú Hòa": "Mặt tiền đường Phú Lợi",
-   "Giá (tỷ)": 4.561,
-   "Thấp 80%": 3.258,
-   "Cao 80%": 6.939,
-   "So với hẻm xe hơi (%)": 25.148
+   "Giá (tỷ)": 4.692,
+   "Thấp 80%": 3.454,
+   "Cao 80%": 7.561,
+   "So với hẻm xe hơi (%)": 36.124
   }
  ],
  "doi_gia_cung_can": [
   {
    "Khu vực": "Toàn Bình Dương cũ",
-   "Số tin bán": "1647",
-   "Số tin đã đổi giá": "224",
-   "% tin đổi giá": "13.600485731633272",
-   "Trong số đổi giá: % GIẢM": "82.58928571428571",
-   "KTC 95% của % giảm": "78–88%",
-   "Mức đổi trung vị (%)": "-4.316775226241509",
-   "KTC 95% mức đổi": "-5.0% … -3.7%",
-   "Thay đổi bình quân trên MỌI tin (%)": "-0.6787485507876001"
+   "Số tin bán": "1585",
+   "Số tin đã đổi giá": "216",
+   "% tin đổi giá": "13.627760252365931",
+   "Trong số đổi giá: % GIẢM": "81.94444444444444",
+   "KTC 95% của % giảm": "77–87%",
+   "Mức đổi trung vị (%)": "-4.494962849009254",
+   "KTC 95% mức đổi": "-5.2% … -3.8%",
+   "Thay đổi bình quân trên MỌI tin (%)": "-0.6826404953819587"
   },
   {
    "Khu vực": "Phú Hòa",
-   "Số tin bán": "61",
-   "Số tin đã đổi giá": "5",
-   "% tin đổi giá": "8.19672131147541",
+   "Số tin bán": "59",
+   "Số tin đã đổi giá": "4",
+   "% tin đổi giá": "6.779661016949152",
    "Trong số đổi giá: % GIẢM": "100.0",
    "KTC 95% của % giảm": "100–100%",
-   "Mức đổi trung vị (%)": "-7.352941176470584",
-   "KTC 95% mức đổi": "-18.2% … -6.9%",
-   "Thay đổi bình quân trên MỌI tin (%)": "-0.8781301429823363"
+   "Mức đổi trung vị (%)": "-9.205190241998984",
+   "KTC 95% mức đổi": "-18.2% … -7.0%",
+   "Thay đổi bình quân trên MỌI tin (%)": "-0.7876716098821235"
   },
   {
    "Khu vực": "TDM (phường khác)",
-   "Số tin bán": "380",
-   "Số tin đã đổi giá": "32",
-   "% tin đổi giá": "8.421052631578947",
-   "Trong số đổi giá: % GIẢM": "75.0",
-   "KTC 95% của % giảm": "59–88%",
-   "Mức đổi trung vị (%)": "-4.611253765842349",
-   "KTC 95% mức đổi": "-6.8% … -2.6%",
-   "Thay đổi bình quân trên MỌI tin (%)": "-0.43790487202021167"
+   "Số tin bán": "363",
+   "Số tin đã đổi giá": "30",
+   "% tin đổi giá": "8.264462809917356",
+   "Trong số đổi giá: % GIẢM": "76.66666666666667",
+   "KTC 95% của % giảm": "60–90%",
+   "Mức đổi trung vị (%)": "-4.792432683546943",
+   "KTC 95% mức đổi": "-7.0% … -3.1%",
+   "Thay đổi bình quân trên MỌI tin (%)": "-0.4585107937711941"
   },
   {
    "Khu vực": "Bình Dương cũ (ngoài TDM)",
-   "Số tin bán": "1206",
-   "Số tin đã đổi giá": "187",
-   "% tin đổi giá": "15.50580431177446",
-   "Trong số đổi giá: % GIẢM": "83.42245989304813",
-   "KTC 95% của % giảm": "78–88%",
-   "Mức đổi trung vị (%)": "-4.054054054054057",
-   "KTC 95% mức đổi": "-4.8% … -3.6%",
-   "Thay đổi bình quân trên MỌI tin (%)": "-0.7444277471007732"
+   "Số tin bán": "1163",
+   "Số tin đã đổi giá": "182",
+   "% tin đổi giá": "15.649183147033535",
+   "Trong số đổi giá: % GIẢM": "82.41758241758241",
+   "KTC 95% của % giảm": "76–88%",
+   "Mức đổi trung vị (%)": "-4.255319148936165",
+   "KTC 95% mức đổi": "-5.1% … -3.7%",
+   "Thay đổi bình quân trên MỌI tin (%)": "-0.747165788085713"
   },
   {
    "Khu vực": "Toàn TDM",
-   "Số tin bán": "441",
-   "Số tin đã đổi giá": "37",
-   "% tin đổi giá": "8.390022675736962",
-   "Trong số đổi giá: % GIẢM": "78.37837837837837",
-   "KTC 95% của % giảm": "65–92%",
-   "Mức đổi trung vị (%)": "-5.0793650793650835",
-   "KTC 95% mức đổi": "-7.3% … -3.1%",
-   "Thay đổi bình quân trên MỌI tin (%)": "-0.49891403037294335"
+   "Số tin bán": "422",
+   "Số tin đã đổi giá": "34",
+   "% tin đổi giá": "8.056872037914692",
+   "Trong số đổi giá: % GIẢM": "79.41176470588235",
+   "KTC 95% của % giảm": "65–91%",
+   "Mức đổi trung vị (%)": "-5.3973580498642875",
+   "KTC 95% mức đổi": "-7.4% … -3.3%",
+   "Thay đổi bình quân trên MỌI tin (%)": "-0.5045964933278357"
   }
  ],
  "doi_gia_cung_can_can_ho": [
   {
    "Khu vực": "Căn hộ – toàn Bình Dương cũ",
-   "Số tin bán": "844",
-   "Số tin đã đổi giá": "152",
-   "% tin đổi giá": "18.009478672985782",
-   "Trong số đổi giá: % GIẢM": "65.78947368421053",
-   "KTC 95% của % giảm": "58–74%",
-   "Mức đổi trung vị (%)": "-2.704705822913267",
-   "KTC 95% mức đổi": "-3.4% … -1.6%",
-   "Thay đổi bình quân trên MỌI tin (%)": "0.0011855224282486532"
+   "Số tin bán": "824",
+   "Số tin đã đổi giá": "165",
+   "% tin đổi giá": "20.024271844660195",
+   "Trong số đổi giá: % GIẢM": "67.27272727272727",
+   "KTC 95% của % giảm": "60–75%",
+   "Mức đổi trung vị (%)": "-2.777777777777779",
+   "KTC 95% mức đổi": "-3.6% … -1.9%",
+   "Thay đổi bình quân trên MỌI tin (%)": "-0.1900835741247997"
   },
   {
    "Khu vực": "Căn hộ – Thủ Dầu Một",
-   "Số tin bán": "181",
-   "Số tin đã đổi giá": "23",
-   "% tin đổi giá": "12.70718232044199",
-   "Trong số đổi giá: % GIẢM": "56.52173913043478",
-   "KTC 95% của % giảm": "35–74%",
-   "Mức đổi trung vị (%)": "-3.3333333333333326",
-   "KTC 95% mức đổi": "-5.2% … +8.0%",
-   "Thay đổi bình quân trên MỌI tin (%)": "0.08575929636995827"
+   "Số tin bán": "162",
+   "Số tin đã đổi giá": "28",
+   "% tin đổi giá": "17.28395061728395",
+   "Trong số đổi giá: % GIẢM": "60.71428571428571",
+   "KTC 95% của % giảm": "43–79%",
+   "Mức đổi trung vị (%)": "-4.014524013110998",
+   "KTC 95% mức đổi": "-5.7% … +2.7%",
+   "Thay đổi bình quân trên MỌI tin (%)": "-0.15331161095804013"
   }
  ],
  "do_doc_gia_rao_theo_tuan": {
-  "diem_pt_thang": -2.849,
+  "diem_pt_thang": -2.008,
   "ktc95": [
-   -5.849,
-   0.32
+   -5.164,
+   1.331
   ]
  },
  "ap_luc_ban": [
   {
    "khu_vuc": "Ngoài TDM",
-   "Số căn": 1172,
-   "% tin 'bán gấp/giảm giá'": 21.59,
-   "% rẻ hơn thị trường": 10.41,
-   "% cao hơn thị trường": 7.17,
-   "Giá rao lệch trung vị so với ước lượng (%)": 0.09
+   "Số căn": 1216,
+   "% tin 'bán gấp/giảm giá'": 21.38,
+   "% rẻ hơn thị trường": 9.54,
+   "% cao hơn thị trường": 6.74,
+   "Giá rao lệch trung vị so với ước lượng (%)": 0.56
   },
   {
    "khu_vuc": "Phú Hòa",
-   "Số căn": 219,
-   "% tin 'bán gấp/giảm giá'": 10.96,
-   "% rẻ hơn thị trường": 10.5,
-   "% cao hơn thị trường": 9.59,
-   "Giá rao lệch trung vị so với ước lượng (%)": 0.52
+   "Số căn": 220,
+   "% tin 'bán gấp/giảm giá'": 10.91,
+   "% rẻ hơn thị trường": 12.73,
+   "% cao hơn thị trường": 7.27,
+   "Giá rao lệch trung vị so với ước lượng (%)": 1.29
   },
   {
    "khu_vuc": "TDM (phường khác)",
-   "Số căn": 486,
-   "% tin 'bán gấp/giảm giá'": 16.87,
-   "% rẻ hơn thị trường": 10.08,
-   "% cao hơn thị trường": 7.41,
-   "Giá rao lệch trung vị so với ước lượng (%)": 2.63
+   "Số căn": 499,
+   "% tin 'bán gấp/giảm giá'": 16.63,
+   "% rẻ hơn thị trường": 9.82,
+   "% cao hơn thị trường": 10.02,
+   "Giá rao lệch trung vị so với ước lượng (%)": 1.12
   }
  ],
  "boi_canh_cong_bo": [
@@ -281,25 +287,25 @@
  "tin_hieu": [
   {
    "Tín hiệu": "Đổi giá cùng một căn (TDM)",
-   "Giá trị đo được": "78% số lần đổi giá là GIẢM; mức đổi trung vị -5.1%",
+   "Giá trị đo được": "79% số lần đổi giá là GIẢM; mức đổi trung vị -5.4%",
    "Chiều": "Giảm",
    "Độ tin cậy": "Cao – đo trực tiếp trên cùng căn"
   },
   {
    "Tín hiệu": "Đổi giá cùng một căn (toàn vùng)",
-   "Giá trị đo được": "83% là GIẢM; trung vị -4.3%",
+   "Giá trị đo được": "82% là GIẢM; trung vị -4.5%",
    "Chiều": "Giảm",
    "Độ tin cậy": "Cao"
   },
   {
    "Tín hiệu": "Đổi giá cùng một căn hộ chung cư (toàn vùng)",
-   "Giá trị đo được": "66% là GIẢM; trung vị -2.7%",
+   "Giá trị đo được": "67% là GIẢM; trung vị -2.8%",
    "Chiều": "Giảm",
    "Độ tin cậy": "Cao"
   },
   {
    "Tín hiệu": "Giá rao theo tuần đăng",
-   "Giá trị đo được": "-2.85 điểm %/tháng (KTC 95% -5.85 … +0.32)",
+   "Giá trị đo được": "-2.01 điểm %/tháng (KTC 95% -5.16 … +1.33)",
    "Chiều": "Chưa rõ",
    "Độ tin cậy": "Thấp – có thiên lệch tin tồn"
   },
@@ -326,65 +332,65 @@
   {
    "Kỳ hạn": "1 tháng (đến 12/2026)",
    "Xu hướng giá rao nhà phố Phú Hòa / TDM": "Đi ngang",
-   "Biên độ ước tính": "-0.8% … +0.3%",
+   "Biên độ ước tính": "-0.9% … +0.3%",
    "Độ tin cậy": "Ngắn hạn – sát tín hiệu hiện tại",
    "thang": 1
   },
   {
    "Kỳ hạn": "3 tháng (đến 02/2027)",
    "Xu hướng giá rao nhà phố Phú Hòa / TDM": "Giảm nhẹ",
-   "Biên độ ước tính": "-2.5% … +1.0%",
+   "Biên độ ước tính": "-2.7% … +1.0%",
    "Độ tin cậy": "Ngắn hạn – sát tín hiệu hiện tại",
    "thang": 3
   },
   {
    "Kỳ hạn": "6 tháng (đến 05/2027)",
    "Xu hướng giá rao nhà phố Phú Hòa / TDM": "Giảm nhẹ",
-   "Biên độ ước tính": "-5.1% … +2.0%",
+   "Biên độ ước tính": "-5.4% … +2.0%",
    "Độ tin cậy": "Kịch bản tham khảo",
    "thang": 6
   },
   {
    "Kỳ hạn": "12 tháng (đến 11/2027)",
    "Xu hướng giá rao nhà phố Phú Hòa / TDM": "Giảm",
-   "Biên độ ước tính": "-10.2% … +4.0%",
+   "Biên độ ước tính": "-10.8% … +4.0%",
    "Độ tin cậy": "Bất định cao",
    "thang": 12
   },
   {
    "Kỳ hạn": "18 tháng (đến 05/2028)",
    "Xu hướng giá rao nhà phố Phú Hòa / TDM": "Giảm",
-   "Biên độ ước tính": "-15.2% … +6.0%",
+   "Biên độ ước tính": "-16.2% … +6.0%",
    "Độ tin cậy": "Chỉ minh họa – ngoài phạm vi dữ liệu",
    "thang": 18
   },
   {
    "Kỳ hạn": "24 tháng (đến 11/2028)",
    "Xu hướng giá rao nhà phố Phú Hòa / TDM": "Giảm",
-   "Biên độ ước tính": "-20.3% … +8.0%",
+   "Biên độ ước tính": "-21.6% … +8.0%",
    "Độ tin cậy": "Chỉ minh họa – ngoài phạm vi dữ liệu",
    "thang": 24
   }
  ],
  "du_bao_so": {
   "h6": {
-   "lo": -5.08,
+   "lo": -5.4,
    "hi": 2.0
   },
   "h12": {
-   "lo": -10.16,
+   "lo": -10.79,
    "hi": 4.0
   },
   "thang": {
-   "lo": -0.8466,
+   "lo": -0.8996,
    "hi": 0.3333
   }
  },
  "doi_gia_tdm": {
-  "pct_giam": 78.4,
-  "trung_vi": -5.08,
-  "so_tin_doi": 37,
-  "so_tin": 441
+  "pct_giam": 79.4,
+  "trung_vi": -5.4,
+  "so_tin_doi": 34,
+  "so_tin": 422
  },
  "chi_so_dinh_ky": [
   {
@@ -396,8 +402,8 @@
    "chi_so_lap_lai": 99.9779
   },
   {
-   "ky": "2026-11-26",
-   "chi_so_lap_lai": 99.8488
+   "ky": "2026-11-28",
+   "chi_so_lap_lai": 99.8085
   }
  ],
  "bien_dong_giua_cac_ky": [
@@ -416,16 +422,16 @@
   },
   {
    "Từ": "2026-11-17",
-   "Đến": "2026-11-26",
-   "Số ngày": 9,
-   "Tin ở cả hai kỳ": 1147,
+   "Đến": "2026-11-28",
+   "Số ngày": 11,
+   "Tin ở cả hai kỳ": 1002,
    "Giảm giá": 41,
-   "Tăng giá": 5,
-   "Mức đổi trung vị của tin đổi giá (%)": -3.934,
-   "Thay đổi bình quân mọi tin (%)": -0.129,
-   "Tin biến mất": 458,
-   "% biến mất/ngày": 3.171,
-   "Tin mới": 500
+   "Tăng giá": 7,
+   "Mức đổi trung vị của tin đổi giá (%)": -3.99,
+   "Thay đổi bình quân mọi tin (%)": -0.169,
+   "Tin biến mất": 603,
+   "% biến mất/ngày": 3.415,
+   "Tin mới": 583
   }
  ]
 }

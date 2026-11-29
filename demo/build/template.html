@@ -684,7 +684,6 @@ table.cmp td.best { color: var(--green-600); font-weight: 700; }
       <a href="#/" data-jump="listings">Nhà đang bán</a>
       <a href="#/dinh-gia" data-nav="val">Định giá</a>
       <a href="#/can-ho" data-nav="ch">Căn hộ</a>
-      <a href="#/dat" data-nav="dat">Đất nền</a>
       <a href="#/ban-do" data-nav="map">Bản đồ</a>
       <a href="#/tro-ly" data-nav="bot">Trợ lý</a>
       <a href="#/so-sanh" data-nav="cmp">Yêu thích <span id="fav-n"></span></a>
@@ -1123,65 +1122,6 @@ table.cmp td.best { color: var(--green-600); font-weight: 700; }
   </div>
 </main>
 
-<!-- ===================== ĐẤT NỀN ===================== -->
-<main id="view-dat" hidden>
-  <section class="pagehead ph-sm" style="--img:url('assets/img/area-cmt8.jpg')">
-    <div class="wrap">
-      <div class="crumb"><a href="#/">Trang chủ</a><svg class="ic ic-sm"><use href="#i-chevron-right"/></svg><span>Đất nền</span></div>
-      <h1>Định giá đất nền, đất thổ cư</h1>
-      <p>Mô hình học trên @@DAT_N@@ tin bán đất ở thật (Chợ Tốt Nhà, alonhadat), trong đó @@DAT_TDM@@ lô ở Thủ Dầu Một. Đất nông nghiệp và đất công nghiệp là thị trường khác nên không định giá.</p>
-    </div>
-  </section>
-  <div class="wrap">
-    <div class="val-grid">
-      <form id="dat-f" class="panel vf" autocomplete="off" onsubmit="return false">
-        <div class="fsec">
-          <h3 class="fh"><svg class="ic ic-sm"><use href="#i-map-pin"/></svg>Vị trí</h3>
-          <label class="lbl" for="dat_ph">Phường / xã</label>
-          <span class="ctl"><select id="dat_ph"></select></span>
-          <span class="hint" id="dat_ph_hint"></span>
-        </div>
-        <div class="fsec">
-          <h3 class="fh"><svg class="ic ic-sm"><use href="#i-land-plot"/></svg>Lô đất</h3>
-          <div class="g3">
-            <div><label class="lbl" for="dat_dt">Diện tích</label><span class="ctl"><input id="dat_dt" type="number" min="30" step="0.1" value="100" inputmode="decimal"><span class="unit">m²</span></span></div>
-            <div><label class="lbl" for="dat_ng">Mặt tiền (ngang)</label><span class="ctl"><input id="dat_ng" type="number" min="2" step="0.1" value="5" placeholder="?"><span class="unit">m</span></span></div>
-            <div><label class="lbl" for="dat_hr">Đường / hẻm rộng</label><span class="ctl"><input id="dat_hr" type="number" min="1" step="0.5" placeholder="?"><span class="unit">m</span></span></div>
-          </div>
-          <div class="g3" style="margin-top:12px">
-            <div><label class="lbl" for="dat_vt">Lối vào</label><span class="ctl"><select id="dat_vt"><option value="">Không rõ</option><option value="0.5">Hẻm nhỏ</option><option value="1">Hẻm xe máy</option><option value="2" selected>Hẻm xe hơi</option><option value="3">Hẻm xe tải</option><option value="5">Mặt tiền đường</option></select></span></div>
-            <div><label class="lbl" for="dat_tc">Thổ cư</label><span class="ctl"><select id="dat_tc"><option value="">Không rõ</option><option value="1">Toàn bộ</option><option value="0">Một phần</option></select></span></div>
-            <div><label class="lbl" for="dat_so">Pháp lý</label><span class="ctl"><select id="dat_so"><option value="">Không rõ</option><option value="1">Đã có sổ</option><option value="0">Chưa có sổ</option></select></span></div>
-          </div>
-          <label class="switch" for="dat_kdc" style="margin-top:12px"><input id="dat_kdc" type="checkbox"><span class="tr"></span>Đất nền dự án / khu dân cư</label>
-        </div>
-      </form>
-      <aside class="result panel" aria-live="polite">
-        <div class="res-top">
-          <div class="lbl2"><span>Giá trị lô đất ước tính</span><span class="pill ok" id="dat_pill">–</span></div>
-          <div class="res-price" id="dat_price">–</div>
-          <div class="rng"><div class="rng-l"><span id="dat_lo">–</span><span>Khoảng 80%</span><span id="dat_hi">–</span></div></div>
-        </div>
-        <div class="res-b">
-          <div class="mstats">
-            <div><span>Đơn giá</span><strong id="dat_unit">–</strong></div>
-            <div><span>Đơn giá mặt bằng phường</span><strong id="dat_base">–</strong></div>
-          </div>
-          <p class="note"><svg class="ic ic-sm"><use href="#i-info"/></svg><span>Đơn giá đất của phường (co về đơn giá quận khi phường ít tin) được điều chỉnh theo diện tích, mặt tiền, lối vào, độ rộng đường, nền dự án, thổ cư, pháp lý. Sai số kiểm định chéo của công cụ này ở Thủ Dầu Một: MAPE @@DAT_WEB@@% (mô hình đầy đủ trong notebook: @@DAT_FULL@@%). Quy hoạch, lộ giới, hướng đất chưa có trong dữ liệu.</span></p>
-        </div>
-      </aside>
-    </div>
-    <section class="panel" style="margin-top:24px">
-      <div class="panel-h"><svg class="ic"><use href="#i-list-checks"/></svg><h3>Đất đang rao bán ở Thủ Dầu Một</h3><p id="dat_tbl_sub"></p></div>
-      <div class="panel-b"><div class="ch-tbl-wrap"><table class="tbl tbl-sm">
-        <thead><tr><th>Phường · đường</th><th class="r">DT</th><th class="r">Ngang</th><th class="r">Giá rao</th><th class="r">Mô hình ước tính</th><th>Nhận xét</th><th><span class="sr-only">Lưu</span></th></tr></thead>
-        <tbody id="dat_tbl"></tbody></table></div>
-        <p class="note"><svg class="ic ic-sm"><use href="#i-info"/></svg><span>Giá ước tính của mỗi lô do mô hình đầy đủ (không học lô đó) tính ra. "Rẻ / cao hơn thị trường" = giá rao nằm ngoài khoảng 80% của mô hình (cùng quy tắc với nhà phố, căn hộ); lô trên 1.000 m² không chẩn đoán vì quá ít dữ liệu. Gợi ý sàng lọc, cần kiểm tra quy hoạch và pháp lý thực tế.</span></p>
-      </div>
-    </section>
-  </div>
-</main>
-
 <!-- ===================== BẢN ĐỒ GIÁ ===================== -->
 <main id="view-map" hidden>
   <section class="pagehead ph-sm" style="--img:url('assets/img/area-towers.jpg')">
@@ -1196,7 +1136,6 @@ table.cmp td.best { color: var(--green-600); font-weight: 700; }
       <div class="seg" role="group" aria-label="Loại bất động sản" id="map-seg">
         <button type="button" data-loai="nha" aria-pressed="true">Nhà phố</button>
         <button type="button" data-loai="ch" aria-pressed="false">Căn hộ</button>
-        <button type="button" data-loai="dat" aria-pressed="false">Đất nền</button>
         <button type="button" data-loai="thue" aria-pressed="false">Cho thuê</button>
       </div>
       <div class="map-leg"><span id="map-lo">–</span><i></i><span id="map-hi">–</span><span id="map-unit"></span></div>
@@ -1219,7 +1158,7 @@ table.cmp td.best { color: var(--green-600); font-weight: 700; }
     <div class="wrap">
       <div class="crumb"><a href="#/">Trang chủ</a><svg class="ic ic-sm"><use href="#i-chevron-right"/></svg><span>Yêu thích & so sánh</span></div>
       <h1>Căn đã lưu và so sánh</h1>
-      <p>Lưu tin bằng nút <b>Lưu</b> (trái tim) ở chi tiết nhà phố, bảng căn hộ hoặc bảng đất nền. Chọn 2–3 tin để so sánh cạnh nhau. Danh sách chỉ lưu trên trình duyệt này.</p>
+      <p>Lưu tin bằng nút <b>Lưu</b> (trái tim) ở chi tiết nhà phố, hoặc bảng căn hộ. Chọn 2–3 tin để so sánh cạnh nhau. Danh sách chỉ lưu trên trình duyệt này.</p>
     </div>
   </section>
   <div class="wrap" style="padding-top:28px;padding-bottom:40px">
@@ -1301,13 +1240,13 @@ table.cmp td.best { color: var(--green-600); font-weight: 700; }
 
 <script>
 /* ================= BẢN TĨNH (demo cũ, chạy offline, không cần máy chủ) =================
-   demo/build/build_site.py thay dòng chú thích DATA (ngay sau khối này) bằng dữ liệu JSON (MODEL, LISTINGS, CH_*, TREND, THUE, DAT_*...)
+   demo/build/build_site.py thay dòng chú thích DATA (ngay sau khối này) bằng dữ liệu JSON (MODEL, LISTINGS, CH_*, TREND, THUE...)
    rồi ghi ra demo/index.html. Sửa giao diện ở TỆP NÀY (template), không sửa demo/index.html (tệp sinh tự động).
    LƯU Ý DỄ HIỂU SAI:
    - Form "Định giá" của bản tĩnh chạy mô hình RÚT GỌN bằng JavaScript (Ridge trên 11 thông số, hàm predict),
      KHÔNG phải Random Forest của đề tài. Giá mô hình của từng tin trong danh sách (ai_full) mới là của mô hình chính.
      Sản phẩm chính và số liệu báo cáo: web Next.js + API FastAPI (Random Forest).
-   - Trang đất nền (cuối tệp, DAT_*) là phần CŨ: đề tài đã bỏ định giá đất nền khỏi bài chính, API và web Next.js.
+   - Không có trang đất nền: đề tài chỉ định giá nhà ở; câu hỏi về lô đất trống được trả lời là ngoài phạm vi (giống web Next.js).
    - Đơn vị: g = giá rao (tỷ đồng), dt = diện tích đất (m²), unit = đơn giá (triệu đồng / m²). Giá là GIÁ RAO, không phải giá giao dịch. */
 /*@@DATA@@*/
 const LABEL = {
@@ -1861,8 +1800,6 @@ function favItem(k) {
     them: [["Lối vào", fin(o.vt) ? VT_NAME[o.vt] : null], ["Kết cấu", fin(o.st) ? TANG_NAME[o.st] : null], ["Mặt tiền", fin(o.mt) ? `${fmt(o.mt, 1)} m` : null], ["Pháp lý", o.so]] }; }
   if (loai === "c") { const o = CH_LIST.find((x) => x.id === id) || CH_CAN[id]; return o && { k, loai: "Căn hộ", ten: `${o.da || "Căn hộ"} · ${o.ph}`, g: o.g, dt: o.dt, unit: o.g * 1000 / o.dt, ai: o.ai, lo: o.lo, hi: o.hi, cd: o.cd, thue: o.thue, ys: o.ys, url: o.url,
     them: [["Phòng ngủ", fin(o.pn) ? String(o.pn) : null]] }; }
-  if (loai === "d") { const o = DAT_LIST.find((x) => x.id === id); return o && { k, loai: "Đất nền", ten: `Đất ${o.duong ? o.duong + ", " : ""}${o.ph}`, g: o.g, dt: o.dt, unit: o.g * 1000 / o.dt, ai: o.ai, lo: o.lo, hi: o.hi, cd: o.cd, url: o.url,
-    them: [["Mặt tiền", fin(o.mt) ? `${fmt(o.mt, 1)} m` : null]] }; }
   return null;
 }
 const laFav = (k) => FAV.includes(k);
@@ -1887,7 +1824,7 @@ function cmpRender() {
       <input type="checkbox" data-cmp="${esc(o.k)}" ${CMP.includes(o.k) ? "checked" : ""} aria-label="Chọn để so sánh">
       <div><b>${esc(o.ten)}</b><small>${o.loai} · ${fmt(o.g)} tỷ · ${fmt(o.dt, 0)} m² · ${esc(o.cd || "")}</small></div>
       ${favIcon(o.k)}</div>`).join("")
-    : `<div class="empty">Chưa lưu tin nào. Mở chi tiết một căn nhà phố, hoặc bấm trái tim ở bảng căn hộ / đất nền để lưu.</div>`;
+    : `<div class="empty">Chưa lưu tin nào. Mở chi tiết một căn nhà phố, hoặc bấm trái tim ở bảng căn hộ để lưu.</div>`;
   const c = CMP.map(favItem).filter(Boolean);
   $("cmp-box").hidden = !ds.length;
   $("cmp-sub").textContent = c.length < 2 ? "Chọn ít nhất 2 tin ở danh sách trên" : `${c.length} tin`;
@@ -1919,55 +1856,11 @@ document.addEventListener("change", (e) => {
   favUi();
 });
 
-/* ---------- Đất nền (notebook du_doan_gia_dat): đơn giá phường + Ridge 7 thông số ----------
-   PHẦN CŨ: notebook đất đã chuyển vào notebooks/luu_tru/, không còn trong bài chính / API / web Next.js.
-   Giữ ở bản tĩnh để xem lại kết quả phiên bản trước; không dùng cho số liệu báo cáo. */
-const DAT_PH = Object.fromEntries((DAT_MODEL.phuong || []).map((p) => [p.ma, p]));
-const DAT_QUAN = { "thu dau mot": "Thủ Dầu Một", "di an": "Dĩ An", "thuan an": "Thuận An", "ben cat": "Bến Cát", "tan uyen": "Tân Uyên", "bau bang": "Bàu Bàng", "dau tieng": "Dầu Tiếng", "phu giao": "Phú Giáo", "bac tan uyen": "Bắc Tân Uyên" };
-function datDuDoan(p) {
-  // p: { ph, dt, ng, vt, hr, kdc, tc, so } -> { price, lo, hi, donGia, nen }
-  const M = DAT_MODEL, ph = DAT_PH[p.ph];
-  const nen = ph ? ph.log_don_gia : (M.quan[(p.ph || "").split("|")[0]] ?? M.toan_vung);
-  const x = [Math.log(p.dt), fin(p.ng) ? Math.min(p.ng, M.clip.ngang) : NaN, p.vt, fin(p.hr) ? Math.min(p.hr, M.clip.hem_rong) : NaN, p.kdc ? 1 : 0, p.tc, p.so];
-  const adj = M.intercept + x.reduce((t, v, i) => t + ((fin(v) ? v : M.medians[i]) - M.scaler.mean[i]) / M.scaler.scale[i] * M.coef[i], 0);
-  const donGia = Math.exp(nen + adj) * 1000, price = donGia * p.dt / 1000, q = M.phan_vi_sai_so;
-  return { price, lo: price * Math.exp(q.q10), hi: price * Math.exp(q.q90), donGia, nen: Math.exp(nen) * 1000, ph };
-}
-function datInit() {
-  if (!DAT_MODEL.phuong) return;
-  const nhom = {};
-  for (const p of DAT_MODEL.phuong) (nhom[p.quan] ??= []).push(p);
-  $("dat_ph").innerHTML = Object.keys(nhom).map((q) => `<optgroup label="${esc(DAT_QUAN[q] || q)}">` + nhom[q].map((p) => `<option value="${esc(p.ma)}"${p.ma === "thu dau mot|phu hoa" ? " selected" : ""}>${esc(p.ten)} · ${p.so_lo} lô</option>`).join("") + "</optgroup>").join("");
-  $("dat-f").addEventListener("input", datRender); $("dat-f").addEventListener("change", datRender);
-  datRender(); datTable();
-}
-function datRender() {
-  const sel = (id) => ($(id).value === "" ? NaN : Number($(id).value));
-  const dt = num("dat_dt");
-  const ph = DAT_PH[$("dat_ph").value];
-  $("dat_ph_hint").textContent = ph ? `${ph.so_lo} lô đất trong dữ liệu` : "";
-  if (!Number.isFinite(dt) || dt < 30) { $("dat_price").innerHTML = "–"; return; }
-  const r = datDuDoan({ ph: $("dat_ph").value, dt, ng: num("dat_ng"), vt: sel("dat_vt"), hr: num("dat_hr"), kdc: $("dat_kdc").checked, tc: sel("dat_tc"), so: sel("dat_so") });
-  $("dat_price").innerHTML = `${fmt(r.price)}<small>tỷ đồng</small>`;
-  $("dat_lo").textContent = `${fmt(r.lo)} tỷ`; $("dat_hi").textContent = `${fmt(r.hi)} tỷ`;
-  $("dat_unit").textContent = `${fmt(r.donGia, 1)} tr/m²`; $("dat_base").textContent = `${fmt(r.nen, 1)} tr/m²`;
-  const [t, c] = dt > 3000 ? ["Ngoài phạm vi dữ liệu", "pill warn"] : !ph || ph.so_lo < 8 ? ["Phường ít tin", "pill warn"] : ["Đủ dữ liệu", "pill ok"];
-  $("dat_pill").textContent = t; $("dat_pill").className = c;
-}
-function datTable() {
-  const rows = [...DAT_LIST].sort((a, b) => a.diff - b.diff);
-  $("dat_tbl_sub").textContent = `${rows.length} lô · sắp xếp từ rẻ nhất so với ước tính`;
-  const tag = (o) => cdTag(o.cd);
-  $("dat_tbl").innerHTML = rows.map((o) => `<tr><td><a class="link" href="${esc(o.url)}" target="_blank" rel="noopener noreferrer">${esc(o.ph)}</a><span class="hint" style="margin-top:2px">${esc(o.duong || "")}</span></td>
-    <td class="r">${fmt(o.dt, 0)} m²</td><td class="r">${fin(o.mt) ? fmt(o.mt, 1) + " m" : "–"}</td><td class="r">${fmt(o.g)} tỷ</td>
-    <td class="r">${fmt(o.ai)} tỷ<span class="hint" style="margin-top:2px">${fmt(o.lo)} – ${fmt(o.hi)}</span></td><td>${tag(o)}</td><td>${favIcon("d" + o.id)}</td></tr>`).join("");
-}
-
 /* ---------- Bản đồ giá: Leaflet (nếu tải được) hoặc bản vẽ SVG đơn giản khi không có mạng ---------- */
 const MAP = { loai: "nha", map: null, layer: null };
 const CH_CAN = Object.fromEntries(CH_TOA.flatMap((t) => t.can.map((c) => [c.id, c])));
-const MAP_TEN = { nha: "nhà phố", ch: "căn hộ", dat: "đất nền", thue: "tin cho thuê" };
-const MAP_DV = { nha: "tr/m² đất", ch: "tr/m²", dat: "tr/m²", thue: "nghìn đ/m²/tháng" };
+const MAP_TEN = { nha: "nhà phố", ch: "căn hộ", thue: "tin cho thuê" };
+const MAP_DV = { nha: "tr/m² đất", ch: "tr/m²", thue: "nghìn đ/m²/tháng" };
 function mauDonGia(t) {      // t trong [0, 1] -> thang màu xanh (rẻ) -> đỏ (đắt)
   const C = [[44, 123, 182], [171, 217, 233], [255, 255, 191], [253, 174, 97], [215, 25, 28]];
   const x = Math.max(0, Math.min(1, t)) * 4, i = Math.min(3, Math.floor(x)), f = x - i;
@@ -2432,26 +2325,16 @@ function botThueDuAn() {
     <span class="ghi">Tỷ suất cao thường đi kèm giá mua thấp (nhà ở xã hội, căn nhỏ gần khu công nghiệp). Chưa trừ phí quản lý, thuế, thời gian trống.</span>`,
     goi_y: ["Nhà phố Phú Hòa cho thuê được bao nhiêu?", "Dự án căn hộ nào ở Thủ Dầu Một rẻ nhất?"] };
 }
-function botDat(e) {
-  if (!DAT_MODEL.phuong) return botLoi();
-  if (!fin(e.dt)) return { html: `<p>Bạn cho mình biết <b>diện tích lô đất</b> nhé (ví dụ <i>100m²</i> hoặc <i>5x20</i>), thêm phường, mặt tiền hay hẻm thì kết quả sát hơn.</p>`, goi_y: ["Đất 5x20 hẻm xe hơi Phú Hòa", "Lô đất 100m² mặt tiền Hiệp Thành"], cho: true };
-  const ma = "thu dau mot|" + (e.phuong ? e.phuong.k : "phu hoa");
-  const p = { ph: DAT_PH[ma] ? ma : "thu dau mot|phu hoa", dt: e.dt, ng: e.ngang, vt: fin(e.vt) ? (e.vt === 0 ? 0.5 : e.vt) : NaN, hr: e.hr, kdc: /nen du an|khu dan cu|\bkdc\b/.test(BOT.last ? kd(BOT.last) : ""),
-    tc: NaN, so: e.so === 1 ? 1 : e.so === 0 ? 0 : NaN };
-  const r = datDuDoan(p);
-  BOT.dat = p;
-  const hieuDuoc = [[`${fmt(e.dt, 0)} m²`], [r.ph ? r.ph.ten : "Phú Hòa"], [fin(e.vt) ? VT_TEN[e.vt] : "lối vào: chưa rõ", !fin(e.vt)], [fin(e.ngang) ? `ngang ${fmt(e.ngang, 1)} m` : "ngang: chưa rõ", !fin(e.ngang)]];
-  return { html: `${hieu(hieuDuoc)}<p>Lô đất này ước tính khoảng <b>${tyStr(r.price)}</b> (khoảng 80%: ${tyStr(r.lo)} – ${tyStr(r.hi)}), tức <b>${fmt(r.donGia, 1)} triệu/m²</b>. Mặt bằng đơn giá đất của phường: ${fmt(r.nen, 1)} triệu/m².</p>
-    <div class="acts">${nut("mo-dat", "Mở trang định giá đất", "land-plot")}</div>
-    <span class="ghi">Mô hình đất nền học trên ${fmt(DAT_MODEL.so_lo, 0)} tin bán đất ở thật; sai số kiểm định chéo ở Thủ Dầu Một ≈ ${fmt(DAT_MODEL.cv_mape_tdm, 0)}%. Chưa tính quy hoạch, lộ giới.</span>`,
-    goi_y: ["Nếu là mặt tiền thì sao?", "Còn 150m² thì sao?", "Phường nào ở Thủ Dầu Một giá nhà cao nhất?"] };
+function botDat() {
+  // Giống web Next.js: đề tài chỉ định giá nhà ở, câu hỏi về lô đất trống được trả lời là ngoài phạm vi
+  return { html: `<p>Đề tài định giá <b>nhà ở</b> (nhà + đất, căn hộ), không định giá lô đất trống. Bạn có thể <a class="link" href="#/dinh-gia">định giá một căn nhà</a>.</p>`,
+    goi_y: ["Nhà 1 trệt 1 lầu 80m² hẻm xe hơi giá bao nhiêu?", "Tìm nhà dưới 3 tỷ rẻ hơn thị trường"] };
 }
 function botGioiThieu() {
   return { html: `<p>Chào bạn, mình là trợ lý của <b>Phú Hòa Home</b>. Mình trả lời dựa trên <b>tin rao thật</b> và <b>mô hình AI</b> của đề tài:</p><ul>
     <li><b>Định giá nhà phố</b>: <i>"Nhà 1 trệt 1 lầu 80m² hẻm xe hơi giá bao nhiêu?"</i></li>
     <li><b>Định giá căn hộ</b>: <i>"Căn hộ Happy One Central 2PN 68m²"</i></li>
     <li><b>Tìm nhà</b> theo ngân sách: <i>"Tìm nhà dưới 3 tỷ rẻ hơn thị trường"</i></li>
-    <li><b>Định giá đất nền</b>: <i>"Lô đất 5x20 hẻm xe hơi Phú Hòa giá bao nhiêu?"</i></li>
     <li><b>Cho thuê</b>: <i>"Nhà 80m² cho thuê được bao nhiêu, mấy năm hoàn vốn?"</i></li>
     <li><b>Xu hướng giá</b>, <b>so sánh phường</b>, <b>dự án căn hộ</b></li>
     <li>Kiến thức: pháp lý, nhà ở xã hội, lưu ý khi mua</li></ul>
@@ -2459,7 +2342,7 @@ function botGioiThieu() {
     goi_y: ["Nhà 1 trệt 1 lầu 80m² hẻm xe hơi giá bao nhiêu?", "Tìm nhà dưới 3 tỷ rẻ hơn thị trường", "Giá nhà Phú Hòa 6–12 tháng tới tăng hay giảm?"] };
 }
 const TL_TEN = { dinh_gia: "Định giá nhà / căn hộ", tim: "Tìm nhà theo ngân sách", xu_huong: "Xu hướng giá", loi_vao: "Mặt tiền và hẻm",
-  phuong: "So sánh giá các phường", du_an: "Dự án chung cư", thue: "Giá thuê, hoàn vốn", dat: "Định giá đất nền", faq_phap_ly: "Pháp lý",
+  phuong: "So sánh giá các phường", du_an: "Dự án chung cư", thue: "Giá thuê, hoàn vốn", dat: "Đất nền (ngoài phạm vi)", faq_phap_ly: "Pháp lý",
   faq_noxh: "Nhà ở xã hội", faq_mo_hinh: "Cách mô hình định giá", faq_khoang: "Khoảng giá 80%", faq_du_lieu: "Nguồn dữ liệu",
   faq_thuong_luong: "Trả giá, thương lượng", faq_luu_y: "Lưu ý khi mua nhà", gioi_thieu: "Trợ lý làm được gì" };
 function botHoiLai() {
@@ -2510,7 +2393,7 @@ function botTraLoi(text) {
     case "dat": r = botDat(e); break;
     default: r = FAQ[y] ? { html: FAQ[y](), goi_y: ["Mua nhà cần lưu ý gì?", "Mô hình AI định giá chính xác đến đâu?", "Tìm nhà rẻ hơn thị trường"].filter((q) => kd(q) !== t.trim()) } : botLoi();
   }
-  BOT.ctx = ["dinh_gia", "tim", "thue", "dat"].includes(y) ? { y, e } : (r.cho ? { y, e } : BOT.ctx);
+  BOT.ctx = ["dinh_gia", "tim", "thue"].includes(y) ? { y, e } : (r.cho ? { y, e } : BOT.ctx);
   return r;
 }
 
@@ -2525,7 +2408,7 @@ const AI = { key: "", nha: "claude", model: "claude-opus-5-5", msgs: [], sdk: nu
 const AI_SO_VONG = 8;                                    // tối đa 8 lượt gọi công cụ cho một câu hỏi
 const LOI_VAO = ["hem_nho", "hem_xe_may", "hem_xe_hoi", "hem_xe_tai", "hem_lon", "mat_tien"];   // chỉ số = cấp lối vào e.vt
 const AI_HE_THONG = `Bạn là trợ lý của Phú Hòa Home – trang demo của đề tài học máy dự đoán giá nhà phường Phú Hòa, Thủ Dầu Một (Bình Dương cũ).
-Phạm vi: nhà đất ở Thủ Dầu Một và lân cận – định giá nhà phố, căn hộ, đất nền; tìm tin đang rao; giá thuê và tỷ suất cho thuê; xu hướng giá; so sánh phường, mặt tiền và hẻm, dự án căn hộ; kiến thức pháp lý, nhà ở xã hội, lưu ý khi mua.
+Phạm vi: nhà đất ở Thủ Dầu Một và lân cận – định giá nhà phố, căn hộ (không định giá lô đất trống); tìm tin đang rao; giá thuê và tỷ suất cho thuê; xu hướng giá; so sánh phường, mặt tiền và hẻm, dự án căn hộ; kiến thức pháp lý, nhà ở xã hội, lưu ý khi mua.
 
 Quy tắc:
 - Mọi con số về giá, khoảng giá, đơn giá, tỷ suất, xu hướng và danh sách tin phải lấy từ công cụ. Không tự ước lượng, không dùng số từ trí nhớ. Không có công cụ phù hợp thì nói rõ trang không có số liệu đó.
@@ -2561,10 +2444,6 @@ function aiTools() {
       dien_tich_m2: so("Diện tích sử dụng (m²)", 15, 500), du_an: duAn, phong_ngu: nguyen("Số phòng ngủ", 0, 6), wc: nguyen("Số WC", 0, 6),
       tang: nguyen("Tầng của căn", 0, 60), so_hong: { type: "boolean", description: "true = có sổ hồng; false = chỉ hợp đồng mua bán / chờ sổ" },
       noi_that: { type: "boolean", description: "Đầy đủ nội thất" }, nha_o_xa_hoi: { type: "boolean", description: "Là nhà ở xã hội" }, phuong }),
-    cc("dinh_gia_dat", "Định giá lô đất ở (thổ cư, đất nền) ở Thủ Dầu Một. Trả về giá ước tính, khoảng 80% và đơn giá.", {
-      dien_tich_m2: so("Diện tích lô đất (m²)", 20, 5000), ngang_m: so("Chiều ngang (m)", 1, 100), loi_vao: loiVao,
-      do_rong_hem_m: so("Độ rộng hẻm/đường (m)", 1, 60), so_hong: { type: "boolean", description: "Có sổ riêng" },
-      nen_du_an_khu_dan_cu: { type: "boolean", description: "Là nền trong dự án / khu dân cư" }, phuong }, ["dien_tich_m2"]),
     cc("tim_bat_dong_san", "Tìm tin đang rao bán: nhà phố ở Phú Hòa hoặc căn hộ ở Thủ Dầu Một, lọc theo ngân sách và thông số; có thể chỉ lấy căn rẻ hơn thị trường.", {
       loai: { type: "string", enum: ["nha_pho", "can_ho"], description: "Loại cần tìm" }, gia_tu_ty: so("Giá thấp nhất (tỷ đồng)", 0, 500), gia_den_ty: so("Giá cao nhất (tỷ đồng)", 0, 500),
       dien_tich_m2: so("Diện tích mong muốn (m²), lọc ±25%", 10, 2000), so_tang: so("Kết cấu nhà phố như ở công cụ định giá", 1, 4),
@@ -2621,7 +2500,6 @@ function aiE(a) {
 const AI_CONG_CU = {
   dinh_gia_nha_pho: (a) => botDinhGiaNha(aiE(a)),
   dinh_gia_can_ho: (a) => botGiaCanHo({ ...aiE(a), can_ho: true }),
-  dinh_gia_dat: (a) => { BOT.last = a.nen_du_an_khu_dan_cu ? "khu dan cu" : ""; return botDat(aiE(a)); },
   tim_bat_dong_san: (a) => {
     const e = aiE(a); e.can_ho = a.loai === "can_ho"; e.re = !!a.chi_re_hon_thi_truong;
     if (a.vi_tri === "mat_tien") e.vt = 5; else if (a.vi_tri === "trong_hem") e.hem = true;
@@ -2861,7 +2739,7 @@ async function aiTraLoiGroq(q, ui) {
 /* ----- giao diện ----- */
 const BOT_NHOM = [
   ["calculator", "Định giá", ["Nhà 1 trệt 1 lầu 80m² hẻm xe hơi giá bao nhiêu?", "Nhà 5x20 mặt tiền Nguyễn Thị Minh Khai giá bao nhiêu?", "Căn hộ Happy One Central 2PN 68m² giá bao nhiêu?"]],
-  ["land-plot", "Đất nền & cho thuê", ["Lô đất 5x20 hẻm xe hơi Phú Hòa giá bao nhiêu?", "Nhà 80m² 1 trệt 1 lầu cho thuê được bao nhiêu?", "Căn hộ nào cho thuê tỷ suất cao?"]],
+  ["wallet", "Cho thuê", ["Nhà 80m² 1 trệt 1 lầu cho thuê được bao nhiêu?", "Căn hộ nào cho thuê tỷ suất cao?"]],
   ["search", "Tìm nhà", ["Tìm nhà dưới 3 tỷ rẻ hơn thị trường", "Tìm nhà 1 trệt 2 lầu từ 4 đến 6 tỷ", "Tìm căn hộ dưới 2 tỷ"]],
   ["chart-spline", "Thị trường", ["Giá nhà Phú Hòa 6–12 tháng tới tăng hay giảm?", "Giá nhà 3 tháng tới thế nào?", "Phường nào ở Thủ Dầu Một giá nhà cao nhất?", "Nhà mặt tiền đắt hơn nhà hẻm bao nhiêu?", "Dự án căn hộ nào ở Thủ Dầu Một rẻ nhất?"]],
   ["info", "Kiến thức", ["Sổ hồng và hợp đồng mua bán khác nhau thế nào?", "Nhà ở xã hội là gì?", "Mua nhà cần lưu ý gì?", "Mô hình AI định giá chính xác đến đâu?"]],
@@ -3079,11 +2957,6 @@ function botInit() {
         $("ch_da").value = c.da; if (!c.da) $("ch_ph").value = c.ph; sv("ch_dt", c.dt); sv("ch_pn", c.pn); sv("ch_wc", c.wc); sv("ch_tang", c.tang);
         $("ch_so").value = fin(c.so) ? String(c.so) : ""; $("ch_nt").value = fin(c.nt) ? String(c.nt) : ""; $("ch_noxh").checked = !!c.noxh; chRender(); }, 30);
     }
-    if (a.dataset.bot === "mo-dat" && BOT.dat) {
-      location.hash = "#/dat";
-      setTimeout(() => { const p = BOT.dat, sv = (id, v) => { $(id).value = fin(v) ? String(v) : ""; };
-        $("dat_ph").value = p.ph; sv("dat_dt", p.dt); sv("dat_ng", p.ng); sv("dat_hr", p.hr); $("dat_vt").value = fin(p.vt) ? String(p.vt) : ""; $("dat_kdc").checked = !!p.kdc; sv("dat_so", p.so); datRender(); }, 30);
-    }
     if (a.dataset.bot === "xem-xu-huong") { location.hash = "#/dinh-gia"; setTimeout(() => $("trend-panel").scrollIntoView({ behavior: "smooth", block: "start" }), 120); }
   });
   botMoi();
@@ -3093,14 +2966,14 @@ function botInit() {
 function route() {
   const h = location.hash || "#/";
   const val = h.startsWith("#/dinh-gia"), cred = h.startsWith("#/nguon-anh"), ch = h.startsWith("#/can-ho"), bot = h.startsWith("#/tro-ly");
-  const dat = h.startsWith("#/dat"), mp = h.startsWith("#/ban-do"), cmp = h.startsWith("#/so-sanh");
-  const khac = val || cred || ch || bot || dat || mp || cmp;
+  const mp = h.startsWith("#/ban-do"), cmp = h.startsWith("#/so-sanh");
+  const khac = val || cred || ch || bot || mp || cmp;
   $("view-home").hidden = khac; $("view-val").hidden = !val; $("view-credits").hidden = !cred; $("view-ch").hidden = !ch; $("view-bot").hidden = !bot;
-  $("view-dat").hidden = !dat; $("view-map").hidden = !mp; $("view-cmp").hidden = !cmp;
+  $("view-map").hidden = !mp; $("view-cmp").hidden = !cmp;
   $("bot-fab").hidden = bot;
-  const dangO = val ? "val" : ch ? "ch" : bot ? "bot" : dat ? "dat" : mp ? "map" : cmp ? "cmp" : cred ? "" : "home";
+  const dangO = val ? "val" : ch ? "ch" : bot ? "bot" : mp ? "map" : cmp ? "cmp" : cred ? "" : "home";
   document.querySelectorAll("[data-nav]").forEach((a) => a.classList.toggle("on", a.dataset.nav === dangO));
-  document.title = dat ? "Định giá đất nền · Phú Hòa Home" : mp ? "Bản đồ giá · Phú Hòa Home" : cmp ? "Yêu thích & so sánh · Phú Hòa Home" : val ? "Định giá nhà · Phú Hòa Home" : ch ? "Căn hộ chung cư · Phú Hòa Home" : bot ? "Trợ lý hỏi đáp · Phú Hòa Home" : cred ? "Nguồn ảnh · Phú Hòa Home" : "Phú Hòa Home · Nhà phố & Định giá bất động sản";
+  document.title = mp ? "Bản đồ giá · Phú Hòa Home" : cmp ? "Yêu thích & so sánh · Phú Hòa Home" : val ? "Định giá nhà · Phú Hòa Home" : ch ? "Căn hộ chung cư · Phú Hòa Home" : bot ? "Trợ lý hỏi đáp · Phú Hòa Home" : cred ? "Nguồn ảnh · Phú Hòa Home" : "Phú Hòa Home · Nhà phố & Định giá bất động sản";
   if (val) {
     const id = Number(h.split("/")[2]);
     const o = id ? byId(id) : null;
@@ -3114,7 +2987,7 @@ function route() {
   if (bot) setTimeout(() => $("bot-q").focus({ preventScroll: true }), 50);
 }
 window.addEventListener("hashchange", route);
-renderModels(); renderTrendEval(); renderHome(); renderCredits(); chInit(); datInit(); mapInit(); botInit(); apply(DEFAULTS, true); route();
+renderModels(); renderTrendEval(); renderHome(); renderCredits(); chInit(); mapInit(); botInit(); apply(DEFAULTS, true); route();
 </script>
 </body>
 </html>

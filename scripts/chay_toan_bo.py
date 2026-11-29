@@ -40,6 +40,7 @@ BUOC = [
     ("du_doan_xu_huong_gia", nb("du_doan_xu_huong_gia")),
     ("build_site", TRANG),
     ("tro_ly_y_dinh", nb("tro_ly_y_dinh")),
+    ("gop_notebook", [PY, "-X", "utf8", "scripts/sinh_notebook/gop.py"]),   # 5 notebook đã chạy -> notebooks/ban_day_du.ipynb
     ("build_site_lan_2", TRANG),
     ("cap_nhat_readme", README),
     ("kiem_tra_mo_hinh", [PY, "-X", "utf8", "tests/kiem_tra_mo_hinh.py"]),

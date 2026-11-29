@@ -371,7 +371,7 @@ Khi có **≥ 8 kỳ**, ô cuối huấn luyện mô hình dự báo xu hướng
 """)
 
 code(r"""
-anh = sorted(glob.glob(str(LICH_SU / "chotot_20*.csv")))     # chỉ ảnh chụp NHÀ Ở (bỏ chotot_can_ho_*, chotot_dat_*)
+anh = sorted(glob.glob(str(LICH_SU / "chotot_20*.csv")))     # chỉ ảnh chụp NHÀ Ở (bỏ chotot_can_ho_*)
 tuan_cua = lambda f: pd.Timestamp(re.search(r"(\d{4}-\d{2}-\d{2})\.csv$", f)[1]).strftime("%G-%V")
 anh = list({tuan_cua(f): f for f in anh}.values())             # một kỳ = một tuần ISO: giữ ảnh chụp mới nhất của tuần
 ky = []

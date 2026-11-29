@@ -32,8 +32,7 @@ NGUON = {"chotot": ("chotot", "chotot_binh_duong_raw.csv"),              # tham 
          "alonhadat_can_ho": ("alonhadat --can-ho", "alonhadat_can_ho_tdm_raw.csv")}
 if "--chi-nha" in sys.argv:          # scripts/chay_toan_bo.py --nha-pho --thu-thap: chỉ nguồn nhà ở của bài chính
     NGUON = {k: v for k, v in NGUON.items() if k in ("chotot", "alonhadat")}
-# Đất nền đã bỏ khỏi đề tài (chỉ định giá nhà ở): không thu thập đất định kỳ nữa. Dữ liệu đất cũ giữ ở dataset/raw, dataset/history
-# để truy xuất; muốn thu lại thì chạy tay: python src/thu_thap.py chotot --dat / alonhadat --dat
+# Đất nền đã bỏ khỏi đề tài (chỉ định giá nhà ở): không thu thập, dữ liệu / notebook đất đã xóa.
 
 import time
 
