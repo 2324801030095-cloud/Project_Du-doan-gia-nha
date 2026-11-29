@@ -11,7 +11,7 @@ import { KhoangGia } from "./tin";
 export type KetQua = {
   gia_ty: number; khoang_80_ty: [number, number]; khoang_50_ty?: [number, number]; don_gia_trieu_m2: number; mo_hinh: string;
   thue_trieu_thang?: number | null; ty_suat_pt?: number | null; giai_thich?: { nhom: { nhom: string; log: number }[] } | null;
-  du_an_nhan_ra?: boolean; phuong_co_du_lieu?: boolean; don_gia_nen_phuong?: number; da_luu?: boolean;
+  du_an_nhan_ra?: boolean; phuong_co_du_lieu?: boolean; don_gia_nen_phuong?: number;
 };
 
 // Số chạy dần từ 0 lên giá trị (0,8 giây); bỏ hiệu ứng nếu người dùng bật "giảm chuyển động"
@@ -128,7 +128,7 @@ export function KetQuaDinhGia({ kq, loi, dang, doPhu }: { kq: KetQua | null; loi
             </div>
           )}
           <p className="text-center text-xs text-slate-400">
-            {kq.da_luu ? "Đã lưu vào lịch sử định giá của bạn." : "Đăng nhập để lưu kết quả."} Đây là giá rao bán ước tính từ tin đăng, không phải giá giao dịch sau thương lượng.
+            Đây là giá rao bán ước tính từ tin đăng, không phải giá giao dịch sau thương lượng.
           </p>
         </div>
       )}

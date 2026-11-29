@@ -3,22 +3,22 @@
 Đề tài môn Học máy · MSSV 2324801030095 · Nguyễn Quang Long · Lớp D23KTPM01
 
 Học máy có giám sát ước lượng **giá rao bán** của **nhà ở (nhà + đất) tại phường Phú Hòa**, Thủ Dầu Một – bài chính.
-Phần mở rộng: căn hộ, giá thuê, xu hướng, trợ lý. Kèm khoảng giá 80%, chẩn đoán giá rao rẻ / hợp lý / cao, phân tích xu hướng, và **ứng dụng web đầy đủ** (đăng nhập, định giá bằng mô hình thật trên máy chủ, lưu tin, lịch sử, quản trị, trợ lý AI).
+Phần mở rộng: căn hộ, giá thuê, xu hướng, trợ lý. Kèm khoảng giá 80%, chẩn đoán giá rao rẻ / hợp lý / cao, phân tích xu hướng, và **ứng dụng web** công khai, không cần đăng nhập (định giá bằng mô hình thật trên máy chủ, tin rao, bản đồ, mô hình, trợ lý AI).
 Dữ liệu là tin rao thật (Chợ Tốt Nhà, alonhadat, guland), đã ẩn danh. **Giá rao không phải giá giao dịch**: giá giao dịch là mức hai bên chốt sau thương lượng, còn tổng chi phí người mua có thể gồm thêm thuế, phí. Mọi con số của đề tài là **giá rao bán ước tính**.
 
 **Phạm vi:** đề tài định giá NHÀ. Tin có tiêu đề "bán đất" (kể cả "bán đất tặng nhà") được **giữ** nếu có thông tin căn nhà (số tầng, diện tích sàn, số phòng ngủ, hoặc mô tả trệt/lầu/phòng/cấp 4/nhà vườn); bị **loại** (có ghi lý do trong `dataset/processed/tin_bi_loai.csv`) nếu kèm dãy trọ / phòng trọ / ki-ốt / kho, nếu nhà sẽ đập bỏ hoặc xây mới, hoặc nếu không có thông tin căn nhà nào. Định giá lô đất trống đã bỏ khỏi bài chính, API và ứng dụng web Next.js; notebook, dữ liệu và kết quả của đất nền đã xóa.
 **Ranh giới web:** ứng dụng web (`web/` Next.js + `api/` FastAPI) là sản phẩm chính và **không** còn định giá đất. Bản tĩnh `web/public/demo/index.html` (web phục vụ ở http://localhost:3000/demo, hoặc mở tệp trực tiếp) là bản demo cũ chạy offline, không có trang đất nền; nó không phải sản phẩm bàn giao chính và không được dùng cho số liệu báo cáo.
 
-**Tài liệu bàn giao (Word, số liệu đọc tự động từ lần chạy bàn giao): [docs/Tai_lieu_ban_giao_2026-11-29_v3.docx](docs/Tai_lieu_ban_giao_2026-11-29_v3.docx)** – dataset, mô hình, kết quả (kèm so sánh cặp với baseline), kiến trúc, kiểm thử (ĐẠT / KHÔNG ĐẠT / BỎ QUA theo mã thoát thật), chia việc nhóm, câu hỏi bảo vệ. Tài liệu cũ (chi tiết kỹ thuật, một số số liệu của lần chạy trước): [docs/Tai_lieu_ky_thuat_tong_hop.docx](docs/Tai_lieu_ky_thuat_tong_hop.docx) – cấu trúc, cài đặt, công nghệ, thuật toán, logic dữ liệu, đầu vào/đầu ra, huấn luyện và kết quả, web demo, trợ lý, kiểm thử, hạn chế, checklist, câu hỏi bảo vệ.
+**Tài liệu bàn giao (Word, số liệu đọc tự động từ lần chạy bàn giao): [docs/Tai_lieu_ban_giao_2026-11-29_v4.docx](docs/Tai_lieu_ban_giao_2026-11-29_v4.docx)** – dataset, mô hình, kết quả (kèm so sánh cặp với baseline), kiến trúc, kiểm thử (ĐẠT / KHÔNG ĐẠT / BỎ QUA theo mã thoát thật), chia việc nhóm, câu hỏi bảo vệ. Tài liệu cũ (chi tiết kỹ thuật, một số số liệu của lần chạy trước): [docs/Tai_lieu_ky_thuat_tong_hop.docx](docs/Tai_lieu_ky_thuat_tong_hop.docx) – cấu trúc, cài đặt, công nghệ, thuật toán, logic dữ liệu, đầu vào/đầu ra, huấn luyện và kết quả, web demo, trợ lý, kiểm thử, hạn chế, checklist, câu hỏi bảo vệ.
 
 ## Bắt đầu nhanh
 
 **Ứng dụng web** (cần Docker Desktop):
 ```
-copy .env.example .env                   # rồi điền mật khẩu CSDL, BETTER_AUTH_SECRET, tài khoản admin, (tùy chọn) GROQ_API_KEY
-docker compose up -d --build             # db + api + migrate + web
+copy .env.example .env                   # tùy chọn: điền GROQ_API_KEY để bật trợ lý AI (để trống vẫn chạy)
+docker compose up -d --build             # api + web
 ```
-Mở http://localhost:3000 · đăng nhập admin bằng ADMIN_EMAIL / ADMIN_PASSWORD trong `.env` · tài liệu API mô hình: http://localhost:8000/docs
+Mở http://localhost:3000 · tài liệu API mô hình: http://localhost:8000/docs
 
 **Mô hình và kiểm thử** (Python 3.14, Node.js >= 18). Kiểm thử chạy trên **máy** (không chạy trong container `api`: image đó chỉ cài `api/requirements.txt`, không có thư viện kiểm thử như `httpx2`). Cài `requirements.txt` vào **đúng** trình thông dịch sẽ chạy kiểm thử (ví dụ `.venv`: `.venv\Scripts\python -m pip install -r requirements.txt`; thiếu bước này thì `kiem_tra_api.py` báo thiếu `fastapi`).
 ```
@@ -27,7 +27,7 @@ python tests/kiem_tra_mo_hinh.py         # mã mô hình, dữ liệu, số li�
 python tests/kiem_tra_api.py             # API mô hình chạy trong tiến trình             (--nha-pho: chỉ bài chính)
 python tests/kiem_tra_cong_bo.py         # công bố bộ tệp cho API: nạp A -> công bố B, tệp hỏng/thiếu, API tắt/lỗi (trên bản sao tạm)
 node tests/kiem_tra_tro_ly.js            # bản tĩnh + trợ lý
-node tests/kiem_tra_web.mjs              # đầu-cuối, cần web đang chạy: đăng ký/đăng nhập thật, phân quyền, lịch sử...
+node tests/kiem_tra_web.mjs              # đầu-cuối, cần web đang chạy: trang, định giá qua web, bản tĩnh /demo, trợ lý
 ```
 Mỗi bộ in từng phép ĐẠT / KHÔNG ĐẠT / BỎ QUA (kèm lý do) và trả mã thoát khác 0 nếu có phép không đạt. Ở chế độ `--nha-pho`, phép kiểm phần mở rộng (căn hộ, trợ lý, dự báo xu hướng) được BỎ QUA chứ không tính là đạt.
 Bản tĩnh chạy offline (không cần máy chủ): mở `web/public/demo/index.html` hoặc http://localhost:3000/demo khi web đang chạy (bản demo cũ, xem "Ranh giới web" ở trên).
@@ -36,14 +36,12 @@ Bản tĩnh chạy offline (không cần máy chủ): mở `web/public/demo/inde
 
 | Thành phần | Công nghệ | Vai trò |
 |---|---|---|
-| `web/` | Next.js 16 (App Router, React 19, TypeScript), Tailwind CSS 4, Leaflet, Recharts | Giao diện + backend-for-frontend: trang, route handler, kiểm tra phiên ở máy chủ |
-| Đăng nhập | Better Auth (email + mật khẩu băm scrypt, phiên trong CSDL, cookie httpOnly, giới hạn tần suất, plugin admin) | Đăng ký, đăng nhập, đăng xuất, vai trò user/admin, khóa tài khoản |
-| CSDL | PostgreSQL 17 + Drizzle ORM (migration trong `web/drizzle/`) | Người dùng, phiên, tin yêu thích, lịch sử định giá |
+| `web/` | Next.js 16 (App Router, React 19, TypeScript), Tailwind CSS 4, Leaflet, Recharts | Giao diện + backend-for-frontend: trang, route handler chuyển yêu cầu tới API mô hình |
 | `api/` | FastAPI (Python) | Nạp mô hình `.joblib` của notebook: định giá nhà phố (Random Forest + khoảng 80% + giải thích), căn hộ, ý định trợ lý; danh sách tin, bản đồ, xu hướng |
 | Trợ lý | Groq (openai/gpt-oss-120b, gọi công cụ = API mô hình) phía máy chủ; không có khóa thì dùng mô hình ý định | Hỏi đáp tiếng Việt, số liệu luôn do mô hình đề tài tính |
 | Triển khai | Docker Compose (db, api, migrate, web) | Chạy được trên máy hoặc VPS bất kỳ có Docker |
 
-Trang: trang chủ, định giá (nhà phố / căn hộ), nhà phố Phú Hòa + chi tiết từng tin (giải thích yếu tố, bản đồ, giá thuê), căn hộ, bản đồ giá, xu hướng, mô hình (bảng đánh giá đọc từ notebook), trợ lý, đăng ký / đăng nhập, tài khoản (tin đã lưu + so sánh, lịch sử định giá), quản trị (thống kê, cấp/bỏ admin, khóa tài khoản).
+Trang: trang chủ, định giá (nhà phố / căn hộ), nhà phố Phú Hòa + chi tiết từng tin (giải thích yếu tố, bản đồ, giá thuê), căn hộ, bản đồ giá, xu hướng, mô hình (bảng đánh giá đọc từ notebook), trợ lý, bản tĩnh (/demo). Không có đăng nhập / CSDL.
 Bảo mật: kiểm tra quyền ở máy chủ (`web/src/lib/session.ts`), kiểm tra đầu vào bằng Zod/Pydantic, chống chuyển hướng mở, khóa và mật khẩu chỉ ở `.env` (không lên git), API mô hình và CSDL chỉ mở cho máy này.
 
 ## Cấu trúc
@@ -71,13 +69,13 @@ scripts/                    chạy và tự động hóa
   sinh_notebook/            mã sinh từng notebook (sửa notebook ở đây, không sửa .ipynb)
 models/                     mô hình đã huấn luyện (.joblib), số liệu đánh giá và mô hình rút gọn cho web (.json)
 results/                    kết quả: giá ước lượng, khoảng 80%, chẩn đoán từng căn, tỷ suất cho thuê
-web/                        ỨNG DỤNG WEB Next.js: src/app (trang + route handler), src/lib (CSDL, đăng nhập, gọi API), drizzle/ (migration)
+web/                        ỨNG DỤNG WEB Next.js: src/app (trang + route handler), src/lib (gọi API, định dạng số, ảnh)
 api/                        dịch vụ mô hình FastAPI (main.py, dinh_gia.py)
   demo/                     nguồn bản tĩnh: build_site.py sinh public/demo/index.html + models/du_lieu_web.json (API đọc)
   public/demo/index.html    bản tĩnh (dùng chung ảnh public/img/)
 docker-compose.yml          db + api + migrate + web; bí mật trong .env (mẫu: .env.example)
 tests/                      kiem_tra_mo_hinh.py, kiem_tra_api.py, kiem_tra_cong_bo.py (Python) · kiem_tra_tro_ly.js, nap_trang_demo.js, kiem_tra_web.mjs (Node)
-docs/                       Tai_lieu_ban_giao_2026-11-29_v3.docx (bàn giao, sinh bằng scripts/tai_lieu/), Tai_lieu_ky_thuat_tong_hop.docx
+docs/                       Tai_lieu_ban_giao_2026-11-29_v4.docx (bàn giao, sinh bằng scripts/tai_lieu/), Tai_lieu_ky_thuat_tong_hop.docx
 ```
 
 ## Chạy lại toàn bộ (đúng thứ tự, ~8 phút)

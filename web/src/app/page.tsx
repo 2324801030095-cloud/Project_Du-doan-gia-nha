@@ -7,8 +7,6 @@ import { TheTinRao } from "@/components/tin";
 import { anhNhaPho } from "@/lib/anh";
 import { goiApi, qs, type NhaPho, type TongQuan, type Trang } from "@/lib/api";
 import { so } from "@/lib/format";
-import { layPhien } from "@/lib/session";
-import { maDaLuu } from "@/lib/yeu-thich";
 
 const TINH_NANG = [
   { href: "/dinh-gia", icon: Calculator, ten: "Định giá tức thì", mo: "Random Forest trên máy chủ, kèm khoảng 80% và giải thích yếu tố." },
@@ -20,12 +18,10 @@ const TINH_NANG = [
 ];
 
 export default async function Home() {
-  const [tq, re, phien] = await Promise.all([
+  const [tq, re] = await Promise.all([
     goiApi<TongQuan>("/tong-quan"),
     goiApi<Trang<NhaPho>>("/nha-pho" + qs({ chan_doan: "Rẻ hơn thị trường", so_dong: 3 })),
-    layPhien(),
   ]);
-  const luu = await maDaLuu(phien?.user.id, "nha_pho");
   const s = tq.so_lieu;
   return (
     <div className="space-y-12">
@@ -75,7 +71,7 @@ export default async function Home() {
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {re.ket_qua.map((x) => (
             <TheTinRao key={x.id} x={{ loai: "nha_pho", id: x.id, tieuDe: x.t, gia: x.g, uoc: x.ai_full, lo: x.lo80, hi: x.hi80, cd: x.chan_doan, url: x.url,
-              anh: anhNhaPho(x.id, x.st, x.vt)[0], soAnh: 3, href: `/nha-pho/${x.id}`, daLuu: luu.has(x.id), dangNhap: Boolean(phien), phu: [`${so(x.dt)} m²`, x.duong].filter(Boolean).join(" · ") }} />
+              anh: anhNhaPho(x.id, x.st, x.vt)[0], soAnh: 3, href: `/nha-pho/${x.id}`, phu: [`${so(x.dt)} m²`, x.duong].filter(Boolean).join(" · ") }} />
           ))}
         </div>
       </section>

@@ -5,8 +5,6 @@ import { BoLoc, PhanTrang, TheTinRao } from "@/components/tin";
 import { anhKhuVuc } from "@/lib/anh";
 import { goiApi, qs, type CanHo, type Trang } from "@/lib/api";
 import { so } from "@/lib/format";
-import { layPhien } from "@/lib/session";
-import { maDaLuu } from "@/lib/yeu-thich";
 
 export const metadata: Metadata = { title: "Căn hộ" };
 const SO_DONG = 12;
@@ -14,8 +12,7 @@ const SO_DONG = 12;
 export default async function Page(props: PageProps<"/can-ho">) {
   const t = (await props.searchParams) as Record<string, string | undefined>;
   const trang = Math.max(1, Number(t.trang) || 1);
-  const [ds, phien] = await Promise.all([goiApi<Trang<CanHo>>("/can-ho" + qs({ ...t, trang, so_dong: SO_DONG })), layPhien()]);
-  const luu = await maDaLuu(phien?.user.id, "can_ho");
+  const ds = await goiApi<Trang<CanHo>>("/can-ho" + qs({ ...t, trang, so_dong: SO_DONG }));
   return (
     <div className="space-y-6">
       <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
@@ -32,7 +29,7 @@ export default async function Page(props: PageProps<"/can-ho">) {
             key={x.id}
             x={{
               loai: "can_ho", id: x.id, tieuDe: x.da ?? `Căn hộ ${so(x.dt)} m² – ${x.ph}`, gia: x.g, uoc: x.ai, lo: x.lo, hi: x.hi, cd: x.cd, url: x.url,
-              anh: anhKhuVuc("can_ho", x.id), daLuu: luu.has(x.id), dangNhap: Boolean(phien),
+              anh: anhKhuVuc("can_ho", x.id),
               phu: [`${so(x.dt)} m²`, x.pn && `${x.pn} PN`, x.ph, x.thue && `thuê ≈ ${so(x.thue)} tr/tháng`].filter(Boolean).join(" · "),
             }}
           />

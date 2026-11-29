@@ -13,12 +13,12 @@ const GOI_Y = [
   "Mô hình của đề tài sai số bao nhiêu?",
 ];
 
-// Markdown tối giản và an toàn: chỉ in đậm, nghiêng, gạch đầu dòng, link nội bộ / https. Không chèn HTML thô.
+// Markdown tối giản và an toàn: in đậm, nghiêng, `mã`, gạch đầu dòng, trích dẫn (>), link nội bộ / https. Không chèn HTML thô.
 function Md({ chu }: { chu: string }) {
   const dong = chu.split("\n");
   const inline = (s: string, k: number) => {
     const phan: React.ReactNode[] = [];
-    const re = /\*\*\[([^\]]+)\]\(([^)]+)\)\*\*|\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*|\*([^*]+)\*/g;
+    const re = /\*\*\[([^\]]+)\]\(([^)]+)\)\*\*|\[([^\]]+)\]\(([^)]+)\)|\*\*([^*]+)\*\*|\*([^*]+)\*|`([^`]+)`/g;
     let i = 0, m: RegExpExecArray | null;
     while ((m = re.exec(s))) {
       if (m.index > i) phan.push(s.slice(i, m.index));
@@ -28,6 +28,9 @@ function Md({ chu }: { chu: string }) {
         phan.push(ok ? <Link key={`${k}-${m.index}`} href={href} className="font-semibold text-navy-700 underline">{ten}</Link> : ten);
       } else if (m[5]) phan.push(<b key={`${k}-${m.index}`}>{m[5]}</b>);
       else if (m[6]) phan.push(<i key={`${k}-${m.index}`}>{m[6]}</i>);
+      else if (m[7]) phan.push(/^\/[a-z0-9/-]*$/.test(m[7])
+        ? <Link key={`${k}-${m.index}`} href={m[7]} className="font-semibold text-navy-700 underline">{m[7]}</Link>   // `/ban-do` -> link nội bộ
+        : <code key={`${k}-${m.index}`} className="rounded bg-white px-1 text-[0.85em]">{m[7]}</code>);
       i = m.index + m[0].length;
     }
     phan.push(s.slice(i));
@@ -39,6 +42,7 @@ function Md({ chu }: { chu: string }) {
         const t = d.trim();
         if (!t) return null;
         if (/^[-*•]\s/.test(t)) return <p key={k} className="pl-4 -indent-3">• {inline(t.replace(/^[-*•]\s/, ""), k)}</p>;
+        if (/^>\s?/.test(t)) return <p key={k} className="border-l-2 border-gold-500 pl-3 text-slate-600">{inline(t.replace(/^>\s?/, ""), k)}</p>;
         if (/^\|/.test(t)) return <p key={k} className="font-mono text-xs">{t}</p>;
         return <p key={k}>{inline(t.replace(/^#+\s*/, ""), k)}</p>;
       })}
@@ -51,7 +55,9 @@ export function KhungChat({ coAI }: { coAI: boolean }) {
   const [cau, setCau] = useState("");
   const [dang, setDang] = useState(false);
   const cuoi = useRef<HTMLDivElement>(null);
-  useEffect(() => cuoi.current?.scrollIntoView({ behavior: "smooth", block: "end" }), [ds, dang]);
+  // Ngoặc nhọn bắt buộc: Chrome mới cho scrollIntoView trả về Promise; nếu effect trả về giá trị đó,
+  // React coi là hàm dọn dẹp và gọi nó -> "i is not a function", trang trợ lý sập.
+  useEffect(() => { cuoi.current?.scrollIntoView({ behavior: "smooth", block: "end" }); }, [ds, dang]);
 
   async function gui(noiDung: string) {
     const q = noiDung.trim();
@@ -94,7 +100,7 @@ export function KhungChat({ coAI }: { coAI: boolean }) {
       )}
       <form onSubmit={(e) => { e.preventDefault(); gui(cau); }} className="flex gap-2 border-t border-navy-100 p-3">
         <span className="hidden items-center pl-2 text-gold-500 sm:flex" title={coAI ? "Chế độ AI" : "Ngoại tuyến"}><Sparkles size={18} /></span>
-        <input value={cau} onChange={(e) => setCau(e.target.value)} maxLength={500} placeholder="Hỏi về giá nhà, căn hộ, đất…" className="o-nhap" aria-label="Câu hỏi" />
+        <input value={cau} onChange={(e) => setCau(e.target.value)} maxLength={500} placeholder="Hỏi về giá nhà phố, căn hộ, tìm nhà…" className="o-nhap" aria-label="Câu hỏi" />
         <button className="nut-chinh" disabled={dang || !cau.trim()} aria-label="Gửi"><Send size={16} /></button>
       </form>
     </div>

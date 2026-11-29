@@ -1,6 +1,6 @@
 """Dịch vụ mô hình (FastAPI): đọc dữ liệu và mô hình do notebook sinh ra, trả JSON cho ứng dụng web.
 Chạy:  uvicorn main:app --app-dir api --port 8000      (tài liệu API tự sinh: http://localhost:8000/docs)
-Không có đăng nhập ở đây: dịch vụ chỉ mở trong mạng nội bộ của Docker; web (Next.js) kiểm tra phiên người dùng."""
+Không có đăng nhập: dịch vụ chỉ mở trong mạng nội bộ của Docker (và 127.0.0.1:8000 trên máy); web (Next.js) gọi tới đây."""
 from typing import Literal
 
 from fastapi import FastAPI, HTTPException, Query, Request
@@ -123,7 +123,7 @@ def nha_pho_chi_tiet(ma: str):
 
 @app.get("/nha-pho-theo-ma")
 def nha_pho_theo_ma(ma: list[str] = Query(default=[])):
-    """Nhiều tin cùng lúc (trang yêu thích, so sánh)."""
+    """Nhiều tin cùng lúc theo danh sách mã tin."""
     tap = set(ma)
     return [x for x in _nha_ds() if x["id"] in tap]
 

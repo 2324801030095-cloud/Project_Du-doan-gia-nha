@@ -3,7 +3,6 @@ import { ExternalLink, Images } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { MAU_CHAN_DOAN, so, ty } from "@/lib/format";
-import { NutYeuThich } from "./nut-yeu-thich";
 
 /** Nhãn chẩn đoán giá rao: Rẻ hơn thị trường / Hợp lý / Cao hơn thị trường. */
 export function ChanDoan({ cd }: { cd: string }) {
@@ -30,7 +29,7 @@ export function KhoangGia({ lo, hi, uoc, rao }: { lo: number; hi: number; uoc: n
 export type TheTin = {
   loai: "nha_pho" | "can_ho";
   id: string; tieuDe: string; phu: string; gia: number; uoc: number; lo: number; hi: number; cd: string; url: string; href?: string;
-  daLuu?: boolean; dangNhap: boolean; anh?: string; soAnh?: number;
+  anh?: string; soAnh?: number;
 };
 
 export function TheTinRao({ x }: { x: TheTin }) {
@@ -47,7 +46,6 @@ export function TheTinRao({ x }: { x: TheTin }) {
       <div className="flex flex-1 flex-col p-5">
       <div className="flex items-start justify-between gap-3">
         <ChanDoan cd={x.cd} />
-        <NutYeuThich loai={x.loai} maTin={x.id} daLuu={x.daLuu ?? false} dangNhap={x.dangNhap} />
       </div>
       <h3 className="mt-3 line-clamp-2 min-h-12 font-semibold">
         {x.href ? <Link href={x.href} className="hover:text-navy-500">{x.tieuDe}</Link> : x.tieuDe}

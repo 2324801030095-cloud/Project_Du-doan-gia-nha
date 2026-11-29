@@ -9,11 +9,8 @@ import { BanDoNho } from "@/components/ban-do-nho";
 import { ThuVienAnh } from "@/components/thu-vien-anh";
 import { anhNhaPho } from "@/lib/anh";
 import { ChanDoan, KhoangGia } from "@/components/tin";
-import { NutYeuThich } from "@/components/nut-yeu-thich";
 import { goiApi, LoiApi, type NhaPho } from "@/lib/api";
 import { LOI_VAO, so, ty } from "@/lib/format";
-import { layPhien } from "@/lib/session";
-import { maDaLuu } from "@/lib/yeu-thich";
 
 async function layTin(id: string) {
   try {
@@ -31,8 +28,7 @@ export async function generateMetadata(props: PageProps<"/nha-pho/[id]">): Promi
 
 export default async function Page(props: PageProps<"/nha-pho/[id]">) {
   const { id } = await props.params;
-  const [x, phien] = await Promise.all([layTin(id), layPhien()]);
-  const luu = await maDaLuu(phien?.user.id, "nha_pho");
+  const x = await layTin(id);
   const thongSo: [string, string | null][] = [
     ["Diện tích đất", `${so(x.dt)} m²`], ["Mặt tiền (ngang)", x.mt ? `${so(x.mt)} m` : null], ["Số tầng", x.st ? so(x.st, 0) : null],
     ["Diện tích sàn", x.san ? `${so(x.san, 0)} m²` : null], ["Phòng ngủ", x.pn ? so(x.pn, 0) : null], ["WC", x.wc ? so(x.wc, 0) : null],
@@ -44,7 +40,7 @@ export default async function Page(props: PageProps<"/nha-pho/[id]">) {
       <nav className="text-sm text-slate-500"><Link href="/nha-pho" className="hover:text-navy-800">← Nhà phố Phú Hòa</Link></nav>
       <header className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
         <div className="max-w-3xl">
-          <div className="flex items-center gap-3"><ChanDoan cd={x.chan_doan} /><NutYeuThich loai="nha_pho" maTin={x.id} daLuu={luu.has(x.id)} dangNhap={Boolean(phien)} /></div>
+          <div className="flex items-center gap-3"><ChanDoan cd={x.chan_doan} /></div>
           <h1 className="mt-3 text-2xl font-bold sm:text-3xl">{x.t}</h1>
         </div>
         <a href={x.url} target="_blank" rel="noopener noreferrer" className="nut-vien shrink-0">Xem tin gốc <ExternalLink size={16} /></a>

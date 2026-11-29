@@ -7,15 +7,8 @@ RUN pnpm install --frozen-lockfile
 
 FROM deps AS build
 COPY . .
-# Khóa giả CHỈ cho bước build (Better Auth kiểm tra khi Next thu thập dữ liệu trang); lúc chạy dùng BETTER_AUTH_SECRET thật từ .env
-ENV NEXT_TELEMETRY_DISABLED=1 BETTER_AUTH_SECRET=chi-dung-luc-build-khong-dung-luc-chay-0000000000
+ENV NEXT_TELEMETRY_DISABLED=1
 RUN pnpm exec next typegen && pnpm build
-
-# Tầng khởi tạo CSDL: chạy migration + tạo admin rồi thoát (dịch vụ "migrate" trong docker-compose)
-FROM deps AS migrate
-COPY drizzle ./drizzle
-COPY scripts ./scripts
-CMD ["node", "scripts/khoi-tao-db.mjs"]
 
 # Tầng chạy: chỉ bản standalone (server + phụ thuộc đã lọc), không có mã nguồn
 FROM node:24-alpine AS run

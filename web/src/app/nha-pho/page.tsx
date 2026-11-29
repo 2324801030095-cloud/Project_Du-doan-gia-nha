@@ -5,8 +5,6 @@ import { BoLoc, PhanTrang, TheTinRao } from "@/components/tin";
 import { anhNhaPho } from "@/lib/anh";
 import { goiApi, qs, type NhaPho, type Trang } from "@/lib/api";
 import { so } from "@/lib/format";
-import { layPhien } from "@/lib/session";
-import { maDaLuu } from "@/lib/yeu-thich";
 
 export const metadata: Metadata = { title: "Nhà phố Phú Hòa" };
 const SO_DONG = 12;
@@ -14,11 +12,7 @@ const SO_DONG = 12;
 export default async function Page(props: PageProps<"/nha-pho">) {
   const t = (await props.searchParams) as Record<string, string | undefined>;
   const trang = Math.max(1, Number(t.trang) || 1);
-  const [ds, phien] = await Promise.all([
-    goiApi<Trang<NhaPho>>("/nha-pho" + qs({ ...t, trang, so_dong: SO_DONG })),
-    layPhien(),
-  ]);
-  const luu = await maDaLuu(phien?.user.id, "nha_pho");
+  const ds = await goiApi<Trang<NhaPho>>("/nha-pho" + qs({ ...t, trang, so_dong: SO_DONG }));
   return (
     <div className="space-y-6">
       <header>
@@ -38,7 +32,7 @@ export default async function Page(props: PageProps<"/nha-pho">) {
               key={x.id}
               x={{
                 loai: "nha_pho", id: x.id, tieuDe: x.t, gia: x.g, uoc: x.ai_full, lo: x.lo80, hi: x.hi80, cd: x.chan_doan, url: x.url,
-                anh: anhNhaPho(x.id, x.st, x.vt)[0], soAnh: 3, href: `/nha-pho/${x.id}`, daLuu: luu.has(x.id), dangNhap: Boolean(phien),
+                anh: anhNhaPho(x.id, x.st, x.vt)[0], soAnh: 3, href: `/nha-pho/${x.id}`,
                 phu: [`${so(x.dt)} m²`, x.st && `${so(x.st, 0)} tầng`, x.duong, x.nguon].filter(Boolean).join(" · "),
               }}
             />
