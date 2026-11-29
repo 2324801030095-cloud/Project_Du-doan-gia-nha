@@ -26,6 +26,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <Link href="/mo-hinh" className="hover:text-navy-800">Mô hình</Link>
               <Link href="/tro-ly" className="hover:text-navy-800">Trợ lý</Link>
               <Link href="/nguon-anh" className="hover:text-navy-800">Nguồn ảnh</Link>
+              {/* bản tĩnh sinh từ web/demo/ (tệp trong public/, không phải trang Next.js) */}
+              <a href="/demo/index.html" className="hover:text-navy-800">Bản tĩnh</a>
             </p>
           </div>
         </footer>

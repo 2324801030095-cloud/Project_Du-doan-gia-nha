@@ -1,6 +1,6 @@
 // Ảnh MINH HỌA (không phải ảnh thật của tin rao – ảnh thật thuộc bản quyền người đăng):
 // ảnh giấy phép Creative Commons / công cộng (web/src/lib/nguon-anh.json), chọn theo số tầng và lối vào,
-// cố định theo mã tin để mỗi lần mở cùng một tin thấy cùng ảnh. Cách chọn giống bản tĩnh (demo/).
+// cố định theo mã tin để mỗi lần mở cùng một tin thấy cùng ảnh. Cách chọn giống bản tĩnh (web/demo/template.html).
 const NGOAI: Record<string, string[]> = {
   "1": ["h1-b", "h1-a", "in-living-c"], "1.5": ["h1-a", "h1-b", "in-living-a"], "2": ["h2-a", "h2-b", "h2-c", "h3-a"],
   "3": ["h3-a", "h3-b", "h3-c", "h4-a", "h4-b"], "4": ["h4-a", "h4-b", "h4-c"], x: ["h2-a", "h3-b", "h2-c", "h4-a"],

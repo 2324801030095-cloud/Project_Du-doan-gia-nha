@@ -82,7 +82,7 @@ p { margin: 0; }
 
 /* ---------- Hero ---------- */
 .hero { position: relative; color: #fff; isolation: isolate; }
-.hero-img { position: absolute; inset: 0; z-index: -2; background: var(--navy-900) url("assets/img/aerial.jpg") center 55% / cover no-repeat; }
+.hero-img { position: absolute; inset: 0; z-index: -2; background: var(--navy-900) url("../img/aerial.jpg") center 55% / cover no-repeat; }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(8,24,43,.92) 0%, rgba(8,24,43,.72) 45%, rgba(8,24,43,.25) 100%), linear-gradient(0deg, rgba(8,24,43,.55), transparent 40%); }
 .hero .wrap { padding-top: 92px; padding-bottom: 150px; }
 .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-600); }
@@ -204,7 +204,7 @@ section.sec:last-of-type { padding-bottom: 90px; }
 
 /* ---------- Dải CTA ---------- */
 .band { position: relative; border-radius: 18px; overflow: hidden; color: #fff; isolation: isolate; }
-.band::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(11,31,54,.95) 0%, rgba(11,31,54,.8) 50%, rgba(11,31,54,.35)), url("assets/img/h4-a.jpg") center 60% / cover; }
+.band::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(11,31,54,.95) 0%, rgba(11,31,54,.8) 50%, rgba(11,31,54,.35)), url("../img/h4-a.jpg") center 60% / cover; }
 .band-in { padding: 58px 56px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
 @media (max-width: 860px) { .band-in { grid-template-columns: 1fr; padding: 40px 26px; } }
 .band h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; margin: 12px 0 14px; }
@@ -274,7 +274,7 @@ footer .bottom { border-top: 1px solid rgba(255,255,255,.1); padding: 20px 0 28p
 
 /* ---------- Trang con: banner ---------- */
 .pagehead { position: relative; color: #fff; isolation: isolate; }
-.pagehead::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(8,24,43,.93), rgba(8,24,43,.7)), var(--img, url("assets/img/h3-b.jpg")) center 45% / cover; }
+.pagehead::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(8,24,43,.93), rgba(8,24,43,.7)), var(--img, url("../img/h3-b.jpg")) center 45% / cover; }
 .pagehead .wrap { padding-top: 46px; padding-bottom: 46px; }
 .crumb { display: flex; gap: 6px; align-items: center; font-size: 13px; color: #b9c6d6; }
 .crumb a { text-decoration: none; color: #dfe7f0; }
@@ -667,8 +667,8 @@ table.cmp td.best { color: var(--green-600); font-weight: 700; }
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
-<!-- Khóa AI mặc định của máy này (nếu có): demo/khoa_ai.local.js, KHÔNG đưa lên git (.gitignore). Thiếu file thì trang cho nhập khóa. -->
-<script src="khoa_ai.local.js"></script>
+<!-- Khóa AI mặc định của máy này (nếu có): web/demo/khoa_ai.local.js, KHÔNG đưa lên git (.gitignore), nằm NGOÀI public/ nên web không phát ra (mở /demo trên web thì tệp này 404 – chỉ mở tệp trực tiếp mới nạp được). Thiếu file thì trang cho nhập khóa. -->
+<script src="../../demo/khoa_ai.local.js"></script>
 </head>
 <body>
 <!--@@ICONS@@-->
@@ -788,9 +788,9 @@ table.cmp td.best { color: var(--green-600); font-weight: 700; }
     <section class="sec" id="area">
       <div class="area">
         <div class="mosaic">
-          <figure><img src="assets/img/area-lhp.jpg" alt="Đường Lê Hồng Phong, Thủ Dầu Một" loading="lazy"><figcaption><svg class="ic ic-sm"><use href="#i-map-pin"/></svg>Đường Lê Hồng Phong</figcaption></figure>
-          <figure><img src="assets/img/area-towers.jpg" alt="Quốc lộ 13 đoạn qua phường Phú Hòa" loading="lazy" style="object-position:center 30%"><figcaption><svg class="ic ic-sm"><use href="#i-map-pin"/></svg>Quốc lộ 13 · Phú Hòa</figcaption></figure>
-          <figure><img src="assets/img/area-cmt8.jpg" alt="Đường Cách Mạng Tháng Tám, Thủ Dầu Một" loading="lazy"><figcaption><svg class="ic ic-sm"><use href="#i-map-pin"/></svg>Trung tâm Thủ Dầu Một</figcaption></figure>
+          <figure><img src="../img/area-lhp.jpg" alt="Đường Lê Hồng Phong, Thủ Dầu Một" loading="lazy"><figcaption><svg class="ic ic-sm"><use href="#i-map-pin"/></svg>Đường Lê Hồng Phong</figcaption></figure>
+          <figure><img src="../img/area-towers.jpg" alt="Quốc lộ 13 đoạn qua phường Phú Hòa" loading="lazy" style="object-position:center 30%"><figcaption><svg class="ic ic-sm"><use href="#i-map-pin"/></svg>Quốc lộ 13 · Phú Hòa</figcaption></figure>
+          <figure><img src="../img/area-cmt8.jpg" alt="Đường Cách Mạng Tháng Tám, Thủ Dầu Một" loading="lazy"><figcaption><svg class="ic ic-sm"><use href="#i-map-pin"/></svg>Trung tâm Thủ Dầu Một</figcaption></figure>
         </div>
         <div class="area-copy">
           <div class="eyebrow">Khu vực</div>
@@ -1061,7 +1061,7 @@ table.cmp td.best { color: var(--green-600); font-weight: 700; }
 
 <!-- ===================== CĂN HỘ CHUNG CƯ ===================== -->
 <main id="view-ch" hidden>
-  <section class="pagehead ph-sm" style="--img:url('assets/img/area-towers.jpg')">
+  <section class="pagehead ph-sm" style="--img:url('../img/area-towers.jpg')">
     <div class="wrap">
       <div class="crumb"><a href="#/">Trang chủ</a><svg class="ic ic-sm"><use href="#i-chevron-right"/></svg><span>Căn hộ chung cư</span></div>
       <h1>Định giá căn hộ chung cư</h1>
@@ -1124,7 +1124,7 @@ table.cmp td.best { color: var(--green-600); font-weight: 700; }
 
 <!-- ===================== BẢN ĐỒ GIÁ ===================== -->
 <main id="view-map" hidden>
-  <section class="pagehead ph-sm" style="--img:url('assets/img/area-towers.jpg')">
+  <section class="pagehead ph-sm" style="--img:url('../img/area-towers.jpg')">
     <div class="wrap">
       <div class="crumb"><a href="#/">Trang chủ</a><svg class="ic ic-sm"><use href="#i-chevron-right"/></svg><span>Bản đồ giá</span></div>
       <h1>Bản đồ giá Thủ Dầu Một và lân cận</h1>
@@ -1176,7 +1176,7 @@ table.cmp td.best { color: var(--green-600); font-weight: 700; }
 
 <!-- ===================== NGUỒN ẢNH ===================== -->
 <main id="view-credits" hidden>
-  <section class="pagehead" style="--img:url('assets/img/area-cmt8.jpg')">
+  <section class="pagehead" style="--img:url('../img/area-cmt8.jpg')">
     <div class="wrap">
       <div class="crumb"><a href="#/">Trang chủ</a><svg class="ic ic-sm"><use href="#i-chevron-right"/></svg><span>Nguồn ảnh</span></div>
       <h1>Nguồn ảnh & giấy phép</h1>
@@ -1240,8 +1240,8 @@ table.cmp td.best { color: var(--green-600); font-weight: 700; }
 
 <script>
 /* ================= BẢN TĨNH (demo cũ, chạy offline, không cần máy chủ) =================
-   demo/build/build_site.py thay dòng chú thích DATA (ngay sau khối này) bằng dữ liệu JSON (MODEL, LISTINGS, CH_*, TREND, THUE...)
-   rồi ghi ra demo/index.html. Sửa giao diện ở TỆP NÀY (template), không sửa demo/index.html (tệp sinh tự động).
+   web/demo/build_site.py thay dòng chú thích DATA (ngay sau khối này) bằng dữ liệu JSON (MODEL, LISTINGS, CH_*, TREND, THUE...)
+   rồi ghi ra web/public/demo/index.html (web phục vụ ở /demo). Sửa giao diện ở TỆP NÀY (template), không sửa index.html (tệp sinh tự động).
    LƯU Ý DỄ HIỂU SAI:
    - Form "Định giá" của bản tĩnh chạy mô hình RÚT GỌN bằng JavaScript (Ridge trên 11 thông số, hàm predict),
      KHÔNG phải Random Forest của đề tài. Giá mô hình của từng tin trong danh sách (ai_full) mới là của mô hình chính.
@@ -1296,7 +1296,7 @@ function photos(o) {
   const pool = poolOf(o), h = hashId(o.id);
   const cover = pool[o.ci % pool.length], out = [cover];
   for (let k = 0; out.length < 3 && k < 12; k++) { const c = INT[(h + k * 3 + Math.floor(k / 2)) % 6]; if (!out.includes(c)) out.push(c); }
-  return out.map((k) => `assets/img/${k}.jpg`);
+  return out.map((k) => `../img/${k}.jpg`);
 }
 function distinctCovers(list) {
   const used = new Set();
@@ -1637,7 +1637,7 @@ function renderModels() {
   $("models").innerHTML = rows; $("models-home").innerHTML = rows;
 }
 function renderCredits() {
-  $("credits").innerHTML = CREDITS.map((c) => `<div class="credit"><img src="assets/img/${c.key}.jpg" alt="" loading="lazy"><div>
+  $("credits").innerHTML = CREDITS.map((c) => `<div class="credit"><img src="../img/${c.key}.jpg" alt="" loading="lazy"><div>
     <b title="${esc(c.title)}">${esc(c.title)}</b><span>Tác giả: ${esc(c.author || "không ghi")}</span><span>Giấy phép: ${esc(c.license)}${c.cropped ? " · đã cắt" : ""}</span>
     <a class="link" href="${esc(c.source)}" target="_blank" rel="noopener noreferrer">${esc(c.site)} ${icon("external-link")}</a></div></div>`).join("");
 }

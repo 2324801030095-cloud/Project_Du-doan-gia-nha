@@ -5,6 +5,10 @@ const nextConfig: NextConfig = {
   // nên dùng mô hình kết xuất động quen thuộc (không bật Cache Components).
   cacheComponents: false,
   output: "standalone", // gói gọn để chạy trong Docker
+  // /demo -> bản tĩnh public/demo/index.html (sinh bằng web/demo/build_site.py)
+  async redirects() {
+    return [{ source: "/demo", destination: "/demo/index.html", permanent: false }];
+  },
   turbopack: {
     rules: {
       "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" },

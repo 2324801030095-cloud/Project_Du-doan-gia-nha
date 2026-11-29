@@ -2,3 +2,4 @@ node_modules
 .next
 .env*
 *.log
+demo/khoa_ai.local.js

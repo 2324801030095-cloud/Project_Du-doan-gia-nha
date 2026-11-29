@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    "demo/**",        // nguồn bản tĩnh (Python + template HTML), không phải mã Next.js
+    "public/demo/**", // trang tĩnh sinh tự động
   ]),
 ]);
 

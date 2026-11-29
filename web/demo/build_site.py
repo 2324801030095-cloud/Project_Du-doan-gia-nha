@@ -1,7 +1,7 @@
-"""Dựng lại trang demo sau khi chạy lại 2 notebook:  python demo/build/build_site.py
+"""Dựng lại trang demo sau khi chạy lại 2 notebook:  python web/demo/build_site.py
 Đọc: models/mo_hinh_gia_nha.json (mô hình Ridge rút gọn cho trình duyệt), models/danh_gia_mo_hinh.json,
      models/xu_huong_gia.json, dataset/processed/*_da_xu_ly.csv (+ các file dataset/raw/*_raw.csv để lấy tên đường/hướng có dấu).
-Ghi: demo/index.html (bản tĩnh chạy offline) và models/du_lieu_web.json (dữ liệu cho web/ và api/)"""
+Ghi: web/public/demo/index.html (bản tĩnh: web phục vụ ở /demo, hoặc mở tệp trực tiếp; ảnh dùng chung web/public/img) và models/du_lieu_web.json (dữ liệu cho web/ và api/)"""
 import json
 import os
 import re
@@ -10,7 +10,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-S = os.path.dirname(os.path.abspath(__file__)); DEMO = os.path.dirname(S); ROOT = os.path.dirname(DEMO)
+S = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(os.path.dirname(S))   # S = web/demo
 J = lambda *p: os.path.join(ROOT, *p)
 tpl = open(os.path.join(S, "template.html"), encoding="utf-8").read()
 MODEL = json.load(open(J("models", "mo_hinh_gia_nha.json"), encoding="utf-8"))
@@ -215,7 +215,7 @@ cred = json.load(open(os.path.join(S, "credits.json"), encoding="utf-8"))
 for x in cred:
     x["cropped"] = x["key"] in ("hero", "h1-b"); x.pop("size", None)
     x["site"] = {"flickr": "Flickr", "rawpixel": "Rawpixel"}.get(x["site"], x["site"])
-USED = set(re.findall(r"assets/img/([a-z0-9-]+)\.jpg", tpl))
+USED = set(re.findall(r"\.\./img/([a-z0-9-]+)\.jpg", tpl))
 for arr in re.findall(r"const (?:EXT|INT) = (.*?);", tpl): USED |= set(re.findall(r'"([a-z0-9]+-[a-z0-9-]+)"', arr))
 cred = [x for x in cred if x["key"] in USED]
 data.append("const CREDITS = " + json.dumps(cred, ensure_ascii=False) + ";")
@@ -231,7 +231,7 @@ sprite = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"
 if not CHI_DU_LIEU:
     out = tpl.replace("<!--@@ICONS@@-->", "<!-- Icon: Lucide (ISC) -->\n" + sprite).replace("/*@@DATA@@*/", "\n".join(data))
     assert "@@" not in out.replace("<!--@@", "").replace("/*@@", ""), re.findall(r"@@\w+@@", out)
-    open(os.path.join(DEMO, "index.html"), "w", encoding="utf-8").write(out)
+    open(os.path.join(ROOT, "web", "public", "demo", "index.html"), "w", encoding="utf-8").write(out)
     print("written", len(out), "| listings:", len(L), "| tokens:", TOK)
 
 # ---- cùng dữ liệu đó cho ứng dụng web (web/ + api/): models/du_lieu_web.json ----

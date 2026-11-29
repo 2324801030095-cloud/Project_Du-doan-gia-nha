@@ -19,7 +19,7 @@ catboost_info/
 .playwright-mcp/
 
 # khóa AI riêng của máy này – không đưa lên GitHub
-demo/khoa_ai.local.js
+web/demo/khoa_ai.local.js
 
 # web app: biến môi trường (khóa, mật khẩu CSDL) và file sinh ra khi build
 .env
