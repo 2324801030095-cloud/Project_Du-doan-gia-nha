@@ -487,7 +487,8 @@ tdm = df[df["tdm"] == 1]
 display(tdm["chan_doan"].value_counts().to_frame("Số căn hộ TDM"))
 cot = ["phuong", "du_an_goc", "dt_dat", "phong_ngu", "gia_ty", "gia_uoc_luong_ty", "khoang80_thap", "khoang80_cao", "chenh_lech_pt", "chan_doan"]
 print("Căn hộ ở Phú Hòa:"); display(df[df["phu_hoa"] == 1].sort_values("chenh_lech_pt")[cot].round(2))
-xuat = tdm.rename(columns={"id": "ma_tin", "url": "link_tin", "gia_ty": "gia_rao_ty", "dt_dat": "dien_tich_su_dung_m2", "du_an_goc": "du_an"})
+# bỏ cột du_an (mã chuẩn hóa, không dấu) trước khi đổi du_an_goc (tên hiển thị) thành du_an -> không bị 2 cột trùng tên
+xuat = tdm.drop(columns=["du_an"]).rename(columns={"id": "ma_tin", "url": "link_tin", "gia_ty": "gia_rao_ty", "dt_dat": "dien_tich_su_dung_m2", "du_an_goc": "du_an"})
 xuat.assign(gia_du_doan_ty=xuat["gia_uoc_luong_ty"].round(3),
             khoang_80_ty=xuat["khoang80_thap"].round(2).astype(str) + " - " + xuat["khoang80_cao"].round(2).astype(str),
             chenh_lech_pt=xuat["chenh_lech_pt"].round(1), mo_hinh=ten_tot_nhat)[
