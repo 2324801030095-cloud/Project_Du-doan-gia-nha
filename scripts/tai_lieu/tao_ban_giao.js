@@ -108,7 +108,7 @@ add(new Paragraph({ spacing: { before: 2200, after: 240 }, alignment: AlignmentT
   new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 600 }, children: [new TextRun({ text: "Dataset · mô hình · kết quả · cách chạy · kiểm thử · chia việc nhóm", size: 22, italics: true, color: "1F3A5F" })] }),
   ...[["Môn học", "Học máy"], ["Sinh viên", "Nguyễn Quang Long – MSSV 2324801030095 – Lớp D23KTPM01"], ["Ngày lập", D.moi_truong.ngay_lap],
       ["Lần chạy bàn giao", `dữ liệu đến ${ngay}; mã nguồn commit ${D.moi_truong.commit}; Python ${D.moi_truong.python}, Node ${D.moi_truong.node}`],
-      ["Đọc kèm", "docs/Tai_lieu_ky_thuat_*.docx (tài liệu kỹ thuật chi tiết, sinh cùng lần chạy)"]]
+      ["Đọc kèm", "docs/Tai_lieu_ky_thuat.docx (tài liệu kỹ thuật chi tiết, sinh cùng lần chạy)"]]
     .map(([k, v]) => new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 100 }, children: [new TextRun({ text: k + ": ", bold: true }), new TextRun(v)] })),
   new Paragraph({ spacing: { before: 700 }, alignment: AlignmentType.CENTER, children: [new TextRun({ text: "Mọi con số trong tài liệu được đọc tự động từ kết quả của CÙNG một lần chạy (models/*.json, dataset/, notebook đã chạy, API, kiểm thử).", italics: true, size: 20 })] }),
   new Paragraph({ children: [new PageBreak()] }));

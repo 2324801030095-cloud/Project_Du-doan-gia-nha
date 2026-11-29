@@ -9,7 +9,7 @@ Dữ liệu là tin rao thật (Chợ Tốt Nhà, alonhadat, guland), đã ẩn 
 **Phạm vi:** đề tài định giá NHÀ. Tin có tiêu đề "bán đất" (kể cả "bán đất tặng nhà") được **giữ** nếu có thông tin căn nhà (số tầng, diện tích sàn, số phòng ngủ, hoặc mô tả trệt/lầu/phòng/cấp 4/nhà vườn); bị **loại** (có ghi lý do trong `dataset/processed/tin_bi_loai.csv`) nếu kèm dãy trọ / phòng trọ / ki-ốt / kho, nếu nhà sẽ đập bỏ hoặc xây mới, hoặc nếu không có thông tin căn nhà nào. Định giá lô đất trống đã bỏ khỏi bài chính, API và ứng dụng web Next.js; notebook, dữ liệu và kết quả của đất nền đã xóa.
 **Ranh giới web:** ứng dụng web (`web/` Next.js + `api/` FastAPI) là sản phẩm chính và **không** còn định giá đất. Bản tĩnh `web/public/demo/index.html` (web phục vụ ở http://localhost:3000/demo, hoặc mở tệp trực tiếp) là bản demo cũ chạy offline, không có trang đất nền; nó không phải sản phẩm bàn giao chính và không được dùng cho số liệu báo cáo.
 
-**Tài liệu bàn giao (Word, số liệu đọc tự động từ lần chạy bàn giao): [docs/Tai_lieu_ban_giao_2026-11-29_v8.docx](docs/Tai_lieu_ban_giao_2026-11-29_v8.docx)** – dataset, mô hình, kết quả (kèm so sánh cặp với baseline), kiến trúc, kiểm thử (ĐẠT / KHÔNG ĐẠT / BỎ QUA theo mã thoát thật), chia việc nhóm, câu hỏi bảo vệ. Tài liệu kỹ thuật chi tiết (cùng lần chạy, sinh tự động): [docs/Tai_lieu_ky_thuat_2026-11-29.docx](docs/Tai_lieu_ky_thuat_2026-11-29.docx) – cấu trúc, cài đặt, công nghệ, dữ liệu, logic xử lý, thuật toán, đánh giá, phần mở rộng, API / web / công bố mô hình, kiểm thử, hạn chế, checklist, câu hỏi bảo vệ, đối chiếu môn học.
+**Tài liệu bàn giao (Word, số liệu đọc tự động từ lần chạy bàn giao): [docs/Tai_lieu_ban_giao.docx](docs/Tai_lieu_ban_giao.docx)** – dataset, mô hình, kết quả (kèm so sánh cặp với baseline), kiến trúc, kiểm thử (ĐẠT / KHÔNG ĐẠT / BỎ QUA theo mã thoát thật), chia việc nhóm, câu hỏi bảo vệ. Tài liệu kỹ thuật chi tiết (cùng lần chạy, sinh tự động): [docs/Tai_lieu_ky_thuat.docx](docs/Tai_lieu_ky_thuat.docx) – cấu trúc, cài đặt, công nghệ, dữ liệu, logic xử lý, thuật toán, đánh giá, phần mở rộng, API / web / công bố mô hình, kiểm thử, hạn chế, checklist, câu hỏi bảo vệ, đối chiếu môn học.
 
 ## Bắt đầu nhanh
 
@@ -75,7 +75,7 @@ api/                        dịch vụ mô hình FastAPI (main.py, dinh_gia.py)
   public/demo/index.html    bản tĩnh (dùng chung ảnh public/img/)
 docker-compose.yml          api + web; khóa tùy chọn trong .env (mẫu: .env.example)
 tests/                      kiem_tra_mo_hinh.py, kiem_tra_api.py, kiem_tra_cong_bo.py (Python) · kiem_tra_tro_ly.js, nap_trang_demo.js, kiem_tra_web.mjs (Node)
-docs/                       Tai_lieu_ban_giao_2026-11-29_v8.docx (bàn giao) + Tai_lieu_ky_thuat_2026-11-29.docx (kỹ thuật), cùng sinh bằng scripts/tai_lieu/
+docs/                       Tai_lieu_ban_giao.docx (bàn giao) + Tai_lieu_ky_thuat.docx (kỹ thuật), cùng sinh bằng scripts/tai_lieu/
 ```
 
 ## Chạy lại toàn bộ (đúng thứ tự, ~8 phút)

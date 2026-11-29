@@ -21,7 +21,7 @@ module.exports = function noiDungKyThuat(c) {
     new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 600 }, children: [new TextRun({ text: "Cấu trúc · cài đặt · dữ liệu · thuật toán · đánh giá · hệ thống · kiểm thử · bảo trì", size: 22, italics: true, color: "1F3A5F" })] }),
     ...[["Môn học", "Học máy"], ["Sinh viên", "Nguyễn Quang Long – MSSV 2324801030095 – Lớp D23KTPM01"], ["Ngày lập", D.moi_truong.ngay_lap],
         ["Lần chạy", `dữ liệu đến ${ngay}; commit ${D.moi_truong.commit}; Python ${D.moi_truong.python}, Node ${D.moi_truong.node}`],
-        ["Đọc kèm", "docs/Tai_lieu_ban_giao_*.docx (bản tóm tắt để bàn giao / trình bày)"]]
+        ["Đọc kèm", "docs/Tai_lieu_ban_giao.docx (bản tóm tắt để bàn giao / trình bày)"]]
       .map(([k, v]) => new Paragraph({ alignment: AlignmentType.CENTER, spacing: { after: 100 }, children: [new TextRun({ text: k + ": ", bold: true }), new TextRun(v)] })),
     new Paragraph({ spacing: { before: 700 }, alignment: AlignmentType.CENTER, children: [new TextRun({ text: "Sinh tự động bằng scripts/tai_lieu (cùng bộ số liệu với tài liệu bàn giao). Sửa nội dung ở scripts/tai_lieu/noi_dung_ky_thuat.js, không sửa file Word.", italics: true, size: 18 })] }),
     new Paragraph({ children: [new PageBreak()] }));
@@ -98,8 +98,8 @@ module.exports = function noiDungKyThuat(c) {
     P("Mở http://localhost:3000 (web), http://localhost:3000/demo (bản tĩnh), http://localhost:8000/docs (tài liệu API). Web công khai, không có đăng nhập hay cơ sở dữ liệu."),
     H2("3.4 Sinh tài liệu"),
     ...CODE(["cd scripts/tai_lieu && npm install", "python so_lieu_ban_giao.py ../..        # gom số liệu + chạy lại mọi kiểm thử",
-      "node tao_ban_giao.js ../../docs/Tai_lieu_ban_giao_<ngày>.docx so_lieu_ban_giao.json",
-      "node tao_ban_giao.js ../../docs/Tai_lieu_ky_thuat_<ngày>.docx so_lieu_ban_giao.json ky_thuat"]),
+      "node tao_ban_giao.js ../../docs/Tai_lieu_ban_giao.docx so_lieu_ban_giao.json",
+      "node tao_ban_giao.js ../../docs/Tai_lieu_ky_thuat.docx so_lieu_ban_giao.json ky_thuat"]),
     H2("3.5 Lỗi thường gặp"),
     ...TB(["Hiện tượng", "Cách xử lý"], [
       ["API trả 503 / web báo lỗi tải dữ liệu", "Chưa có bộ mô hình hợp lệ: chạy pipeline (bước cong_bo) hoặc dùng bộ bàn giao models/ban_giao (có sẵn trong git). Xem http://localhost:8000/health."],
