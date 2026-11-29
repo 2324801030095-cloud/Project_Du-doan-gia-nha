@@ -49,8 +49,8 @@ md(r"""
 
 | Nguồn | Script | Phạm vi | Thông tin |
 |---|---|---|---|
-| Chợ Tốt Nhà | `python src/thu_thap.py chotot --can-ho` | Danh mục "Căn hộ/Chung cư", toàn Bình Dương cũ | Giá, diện tích sử dụng, phòng ngủ, WC, **tên dự án**, loại căn hộ (chung cư, nhà ở xã hội, duplex, penthouse…), tầng, pháp lý, bàn giao, nội thất, tọa độ |
-| alonhadat | `python src/thu_thap.py alonhadat --can-ho` | Căn hộ chung cư, TP. Thủ Dầu Một | Giá, diện tích, phòng ngủ, địa chỉ, mô tả |
+| Chợ Tốt Nhà | `python thu_vien/thu_thap.py chotot --can-ho` | Danh mục "Căn hộ/Chung cư", toàn Bình Dương cũ | Giá, diện tích sử dụng, phòng ngủ, WC, **tên dự án**, loại căn hộ (chung cư, nhà ở xã hội, duplex, penthouse…), tầng, pháp lý, bàn giao, nội thất, tọa độ |
+| alonhadat | `python thu_vien/thu_thap.py alonhadat --can-ho` | Căn hộ chung cư, TP. Thủ Dầu Một | Giá, diện tích, phòng ngủ, địa chỉ, mô tả |
 
 Thị trường căn hộ Bình Dương cũ tập trung ở Dĩ An và Thuận An (giáp TP.HCM). Thủ Dầu Một có ít dự án hơn. Mô hình học trên toàn vùng, vì giá căn hộ phụ thuộc chủ yếu vào dự án và vị trí, và những yếu tố này đã có trong đặc trưng.
 """)
@@ -68,9 +68,9 @@ nx = lambda s: display(Markdown(s))                                             
 vn = lambda x, d=1: f"{x:,.{d}f}".replace(",", "X").replace(".", ",").replace("X", ".")   # 1234.5 -> 1.234,5
 
 import sys
-# Thư mục gốc của đề tài: notebook nằm trong notebooks/, mã dùng chung ở src/, dữ liệu ở dataset/
+# Thư mục gốc của đề tài: notebook nằm trong notebooks/, mã dùng chung ở thu_vien/, dữ liệu ở dataset/
 GOC = Path.cwd().parent if Path.cwd().name == "notebooks" else Path.cwd()
-sys.path.insert(0, str(GOC / "src"))
+sys.path.insert(0, str(GOC / "thu_vien"))
 RAW, PROC, LICH_SU = GOC / "dataset" / "raw", GOC / "dataset" / "processed", GOC / "dataset" / "history"
 MODEL_DIR, KET_QUA = GOC / "models", GOC / "results"
 MODEL_DIR.mkdir(exist_ok=True); KET_QUA.mkdir(exist_ok=True); PROC.mkdir(parents=True, exist_ok=True)

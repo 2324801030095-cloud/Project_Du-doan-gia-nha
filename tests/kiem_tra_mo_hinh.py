@@ -1,4 +1,4 @@
-"""Kiểm thử tự động cho mã dùng chung (src/mo_hinh_gia.py) và kết quả đã sinh ra.
+"""Kiểm thử tự động cho mã dùng chung (thu_vien/mo_hinh_gia.py) và kết quả đã sinh ra.
 Chạy từ thư mục gốc đề tài:  python tests/kiem_tra_mo_hinh.py
 Mỗi phép kiểm in ĐẠT / KHÔNG ĐẠT / BỎ QUA; mã thoát khác 0 nếu có phép kiểm không đạt.
 Chế độ bài chính (chỉ cần dữ liệu và mô hình nhà phố):  python tests/kiem_tra_mo_hinh.py --nha-pho
@@ -13,7 +13,7 @@ from pathlib import Path
 
 warnings.filterwarnings("ignore")
 GOC = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(GOC / "src"))
+sys.path.insert(0, str(GOC / "thu_vien"))
 import numpy as np
 import pandas as pd
 from sklearn.base import BaseEstimator, RegressorMixin
@@ -25,7 +25,7 @@ import mo_hinh_gia as M
 # Số kết quả (MAPE, độ phủ, số căn...) phải được in ra từ biến trong ô code (hàm nx), nên khi dữ liệu cập nhật thì chữ tự đúng.
 # Trong ô markdown, các số sau bị coi là số kết quả viết tay:
 #   1. số có phần thập phân (23,9) hoặc có dấu % (26,5% / 80%) mà KHÔNG phải một giá trị cố định trong mã nguồn
-#      (ngưỡng lọc, tham số, mức 80% của khoảng giá...), tức mã của notebook hoặc src/mo_hinh_gia.py;
+#      (ngưỡng lọc, tham số, mức 80% của khoảng giá...), tức mã của notebook hoặc thu_vien/mo_hinh_gia.py;
 #   2. số đếm có đơn vị (N căn / tin / lô / dự án / cặp / nhóm) không phải giá trị cố định trong mã;
 #   3. mọi số ước chừng: đứng sau "~", "≈" hoặc "khoảng" (trừ mức 80% / 95% của khoảng giá và khoảng tin cậy).
 #   4. mọi khoảng "a–b%".
@@ -59,7 +59,7 @@ def kiem_markdown(duong_dan):
     nb = json.load(open(duong_dan, encoding="utf-8"))
     ma = "\n".join("".join(c["source"]) for c in nb["cells"] if c["cell_type"] == "code")
     ma = NX.sub("", ma)                     # chữ của nhận xét không phải hằng số của mã
-    ma += (GOC / "src" / "mo_hinh_gia.py").read_text(encoding="utf-8")
+    ma += (GOC / "thu_vien" / "mo_hinh_gia.py").read_text(encoding="utf-8")
     co_dinh = _so(ma)
     co_dinh |= {round(x * 100, 6) for x in co_dinh if x <= 1}          # 0.8 trong mã <-> "80%" trong chữ
     sai = []

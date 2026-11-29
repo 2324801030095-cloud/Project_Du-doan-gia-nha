@@ -28,7 +28,7 @@ from scipy import sparse
 
 # Thư mục chứa models/ và dataset/ (đặt PHH_GOC để chạy trên một bộ tệp khác, ví dụ khi kiểm thử)
 GOC = Path(os.environ.get("PHH_GOC") or Path(__file__).resolve().parent.parent)
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))   # lớp mô hình (MoHinhGia...) để đọc .joblib
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "thu_vien"))   # lớp mô hình (MoHinhGia...) để đọc .joblib
 from mo_hinh_gia import khong_dau, nhom_khoang, phan_vi_cho, ten_du_an, trich_dac_trung_chu  # noqa: E402
 
 MODELS, PROC = GOC / "models", GOC / "dataset" / "processed"

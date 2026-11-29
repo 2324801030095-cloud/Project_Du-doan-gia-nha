@@ -1,11 +1,11 @@
-# Dịch vụ mô hình (FastAPI). Build từ thư mục gốc đề tài: cần src/, models/, dataset/processed/
+# Dịch vụ mô hình (FastAPI). Build từ thư mục gốc đề tài: cần thu_vien/, models/, dataset/processed/
 FROM python:3.14-slim
 WORKDIR /app
 # LightGBM cần thư viện OpenMP
 RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*
 COPY api/requirements.txt api/requirements.txt
 RUN pip install --no-cache-dir -r api/requirements.txt
-COPY src ./src
+COPY thu_vien ./thu_vien
 COPY models ./models
 # CSV căn hộ là phần mở rộng: .dockerignore chỉ cho 2 tệp đã xử lý vào ngữ cảnh, tệp nào không có thì bỏ qua
 COPY dataset/processed ./dataset/processed/

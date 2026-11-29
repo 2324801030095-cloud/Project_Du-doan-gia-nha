@@ -1,9 +1,9 @@
 """Thu thập dữ liệu (dataset/raw) và ẩn danh hóa – mọi nguồn tự động trong một file.
 
 Cách dùng (từ thư mục gốc đề tài):
-    python src/thu_thap.py chotot [--can-ho] [--flatten-only]   Chợ Tốt Nhà (API công khai gateway.chotot.com)
-    python src/thu_thap.py alonhadat [--can-ho]                  alonhadat.com.vn (trang danh sách, TP. Thủ Dầu Một)
-    python src/thu_thap.py an-danh                                       ẩn danh lại toàn bộ dataset/ và results/
+    python thu_vien/thu_thap.py chotot [--can-ho] [--flatten-only]   Chợ Tốt Nhà (API công khai gateway.chotot.com)
+    python thu_vien/thu_thap.py alonhadat [--can-ho]                  alonhadat.com.vn (trang danh sách, TP. Thủ Dầu Một)
+    python thu_vien/thu_thap.py an-danh                                       ẩn danh lại toàn bộ dataset/ và results/
 Không tham số loại = nhà ở; --can-ho = căn hộ chung cư. guland chặn trình duyệt tự động nên thu tay
 bằng scripts/guland_thu_thap.js.
 

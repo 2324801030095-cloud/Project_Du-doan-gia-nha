@@ -58,9 +58,9 @@ nx = lambda s: display(Markdown(s))                                             
 vn = lambda x, d=1: f"{x:,.{d}f}".replace(",", "X").replace(".", ",").replace("X", ".")   # 1234.5 -> 1.234,5
 
 import sys
-# Thư mục gốc của đề tài: notebook nằm trong notebooks/, mã dùng chung ở src/, dữ liệu ở dataset/
+# Thư mục gốc của đề tài: notebook nằm trong notebooks/, mã dùng chung ở thu_vien/, dữ liệu ở dataset/
 GOC = Path.cwd().parent if Path.cwd().name == "notebooks" else Path.cwd()
-sys.path.insert(0, str(GOC / "src"))
+sys.path.insert(0, str(GOC / "thu_vien"))
 RAW, PROC, LICH_SU = GOC / "dataset" / "raw", GOC / "dataset" / "processed", GOC / "dataset" / "history"
 MODEL_DIR, KET_QUA = GOC / "models", GOC / "results"
 MODEL_DIR.mkdir(exist_ok=True); KET_QUA.mkdir(exist_ok=True); PROC.mkdir(parents=True, exist_ok=True)

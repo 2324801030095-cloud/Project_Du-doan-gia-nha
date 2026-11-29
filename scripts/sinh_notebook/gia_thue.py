@@ -50,7 +50,7 @@ nx = lambda s: display(Markdown(s))                                             
 vn = lambda x, d=1: f"{x:,.{d}f}".replace(",", "X").replace(".", ",").replace("X", ".")   # 1234.5 -> 1.234,5
 
 GOC = Path.cwd().parent if Path.cwd().name == "notebooks" else Path.cwd()
-sys.path.insert(0, str(GOC / "src"))
+sys.path.insert(0, str(GOC / "thu_vien"))
 RAW, PROC, MODEL_DIR, KET_QUA = GOC / "dataset" / "raw", GOC / "dataset" / "processed", GOC / "models", GOC / "results"
 from mo_hinh_gia import (khong_dau, ten_phuong, ten_quan, ten_duong, ten_du_an, trich_dac_trung_chu, nhom_gan_trung, mo_hinh_co_ban,
                          MoHinhGia, du_doan_cheo_lap, sai_so_tung_can, ktc_bootstrap, bang_danh_gia, hieu_chinh_khoang)

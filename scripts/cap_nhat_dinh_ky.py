@@ -26,7 +26,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LS = ROOT / "dataset" / "history"
 LS.mkdir(parents=True, exist_ok=True)
-NGUON = {"chotot": ("chotot", "chotot_binh_duong_raw.csv"),              # tham số cho src/thu_thap.py
+NGUON = {"chotot": ("chotot", "chotot_binh_duong_raw.csv"),              # tham số cho thu_vien/thu_thap.py
          "alonhadat": ("alonhadat", "alonhadat_tdm_raw.csv"),
          "chotot_can_ho": ("chotot --can-ho", "chotot_can_ho_raw.csv"),
          "alonhadat_can_ho": ("alonhadat --can-ho", "alonhadat_can_ho_tdm_raw.csv")}
@@ -40,7 +40,7 @@ loi = []
 for ten, (tham_so, csv) in NGUON.items():
     if "--chi-luu" not in sys.argv:
         print(f"== Thu thập {ten} ...", flush=True)
-        kq = subprocess.run([sys.executable, "-X", "utf8", str(ROOT / "src" / "thu_thap.py"), *tham_so.split()], cwd=ROOT)   # -X utf8: in được tiếng Việt
+        kq = subprocess.run([sys.executable, "-X", "utf8", str(ROOT / "thu_vien" / "thu_thap.py"), *tham_so.split()], cwd=ROOT)   # -X utf8: in được tiếng Việt
         if kq.returncode != 0:
             # một nguồn lỗi không làm dừng các nguồn khác; nguồn lỗi không có ảnh chụp mới cho kỳ này
             loi.append(ten); print(f"   LỖI khi thu thập {ten} (mã {kq.returncode}) - bỏ qua ảnh chụp kỳ này", flush=True); continue

@@ -49,7 +49,7 @@ ng = next((t for t in bang if "Số căn dùng để học" in t), "")
 S["nguong"] = [re.split(r"\s{2,}", l.strip()) for l in ng.splitlines()[2:] if l.strip()]
 
 # ---- mô hình đã lưu ----
-sys.path.insert(0, str(GOC / "src"))
+sys.path.insert(0, str(GOC / "thu_vien"))
 import joblib  # noqa: E402
 goi = joblib.load(GOC / "models" / "mo_hinh_gia_nha.joblib")
 rf = goi["model"].m_[-1]
@@ -69,7 +69,7 @@ S["bi_loai"] = loai["ly_do_loai"].value_counts().to_dict()
 la_dat = loai["ly_do_loai"].str.contains("bán đất|Bán đất|Bán đất để xây mới", regex=True)
 S["bi_loai_dat"] = loai[la_dat][["nguon", "tieu_de", "gia_ty", "ly_do_loai"]].to_dict("records")
 # tin tiêu đề "bán đất…" nhưng được GIỮ vì mô tả một căn nhà ở được
-sys.path.insert(0, str(GOC / "src"))
+sys.path.insert(0, str(GOC / "thu_vien"))
 from mo_hinh_gia import khong_dau  # noqa: E402
 td = d["tieu_de"].fillna("").map(khong_dau)
 S["giu_dat"] = d[td.str.contains(r"\bban (?:gap )?(?:lo |nen )?dat\b|\bdat tang\b", regex=True)][["nguon", "tieu_de", "gia_ty", "so_tang", "phong_ngu"]].astype(object).where(lambda x: x.notna(), None).to_dict("records")
