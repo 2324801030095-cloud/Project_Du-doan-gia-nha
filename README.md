@@ -52,7 +52,7 @@ Theo quy trình học máy của môn học: **dữ liệu → khám phá, tiề
 dataset/                    DỮ LIỆU (tin rao thật, đã ẩn danh)
   raw/                      dữ liệu gốc mới nhất của từng nguồn (không sửa tay)
   history/                  ảnh chụp có ghi ngày của mọi kỳ thu thập + nhật ký thu thập
-  processed/                dữ liệu đã làm sạch (*_da_xu_ly.csv) và tin bị loại kèm lý do (*_bi_loai.csv)
+  processed/                dữ liệu đã làm sạch (*_da_xu_ly.csv), tin bị loại kèm lý do (*_bi_loai.csv), input.csv (ĐẦU VÀO mô hình: thông số từng căn Phú Hòa)
   labeled/                  dữ liệu gán nhãn tay: câu hỏi cho trợ lý, cặp tin gần trùng
 notebooks/                  6 notebook đã chạy, còn output
   du_doan_gia_nha.ipynb     BÀI CHÍNH – nhà phố Phú Hòa (Phần A theo bài giảng, Phần B đánh giá sâu)
@@ -68,7 +68,7 @@ scripts/                    chạy và tự động hóa
   guland_thu_thap.js        thu tay guland (chạy trong Console trình duyệt)
   sinh_notebook/            mã sinh từng notebook (sửa notebook ở đây, không sửa .ipynb)
 models/                     mô hình đã huấn luyện (.joblib), số liệu đánh giá và mô hình rút gọn cho web (.json)
-results/                    kết quả: giá ước lượng, khoảng 80%, chẩn đoán từng căn, tỷ suất cho thuê
+results/                    KẾT QUẢ: output.csv (giá ước lượng, khoảng 80%, chẩn đoán từng căn Phú Hòa; nối input.csv qua ma_tin), output_can_ho.csv, ty_suat_cho_thue.csv
 web/                        ỨNG DỤNG WEB Next.js: src/app (trang + route handler), src/lib (gọi API, định dạng số, ảnh)
 api/                        dịch vụ mô hình FastAPI (main.py, dinh_gia.py)
   demo/                     nguồn bản tĩnh: build_site.py sinh public/demo/index.html + models/du_lieu_web.json (API đọc)
