@@ -40,7 +40,8 @@ BUOC = [
     ("du_doan_xu_huong_gia", nb("du_doan_xu_huong_gia")),
     ("build_site", TRANG),
     ("tro_ly_y_dinh", nb("tro_ly_y_dinh")),
-    ("gop_notebook", [PY, "-X", "utf8", "scripts/sinh_notebook/gop.py"]),   # 5 notebook đã chạy -> notebooks/2324801030095.ipynb (bản nộp)
+    ("nang_cao", nb("nang_cao_so_sanh_mo_hinh_hien_dai")),            # phần nâng cao: mô hình môn học vs mô hình hiện đại (chỉ chế độ đầy đủ)
+    ("gop_notebook", [PY, "-X", "utf8", "scripts/sinh_notebook/gop.py"]),   # 6 notebook đã chạy -> notebooks/2324801030095.ipynb (bản nộp)
     ("build_site_lan_2", TRANG),
     ("cap_nhat_readme", README),
     ("kiem_tra_mo_hinh", [PY, "-X", "utf8", "tests/kiem_tra_mo_hinh.py"]),
@@ -61,7 +62,8 @@ BUOC_NHA_PHO = [
 ]
 # notebook -> file sinh ra nó trong scripts/sinh_notebook/
 SINH = {"du_doan_gia_nha": "chinh", "du_doan_gia_can_ho": "can_ho", "du_doan_gia_thue": "gia_thue",
-        "du_doan_xu_huong_gia": "xu_huong", "tro_ly_y_dinh": "tro_ly"}
+        "du_doan_xu_huong_gia": "xu_huong", "tro_ly_y_dinh": "tro_ly", "nang_cao": "nang_cao"}
+TEN_NB = {"nang_cao": "nang_cao_so_sanh_mo_hinh_hien_dai"}   # bước có tên khác tên notebook nó sinh ra
 
 
 def chay(buoc, che_do):
@@ -75,7 +77,7 @@ def chay(buoc, che_do):
                 chay(thieu, che_do); da_chay |= {b[0] for b in thieu}
         t = time.time()
         print(f"== {ten} ...", flush=True)
-        if ten in SINH and subprocess.run([PY, "-X", "utf8", f"scripts/sinh_notebook/{SINH[ten]}.py", f"notebooks/{ten}.ipynb"], cwd=GOC).returncode != 0:
+        if ten in SINH and subprocess.run([PY, "-X", "utf8", f"scripts/sinh_notebook/{SINH[ten]}.py", f"notebooks/{TEN_NB.get(ten, ten)}.ipynb"], cwd=GOC).returncode != 0:
             sys.exit(f"DỪNG: không sinh được notebook '{ten}' từ scripts/sinh_notebook/{SINH[ten]}.py")
         if subprocess.run(lenh, cwd=GOC).returncode != 0:
             sys.exit(f"DỪNG: bước '{ten}' lỗi" + (" (chưa công bố: API giữ bộ đang phục vụ)" if ten != "cong_bo" else "") +

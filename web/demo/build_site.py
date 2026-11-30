@@ -98,7 +98,7 @@ else:
                                 "khoang80_thap", "khoang80_cao", "chan_doan", "url", "lat", "lon", "muc_toa_do", "tieu_de"])
     raw_ch = pd.DataFrame(columns=["phuong", "ngay_thu_thap"])
     print("Không có kết quả notebook căn hộ: bỏ qua phần căn hộ.")
-sys.path.insert(0, J("src"))
+sys.path.insert(0, J("thu_vien"))
 from mo_hinh_gia import ten_phuong as _tp
 
 ten_ph = {}

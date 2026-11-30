@@ -5,6 +5,8 @@ pandas==3.0.5
 scikit-learn==1.9.1
 lightgbm==4.7.0
 catboost==1.2.10
+xgboost==3.4.1                            # tùy chọn: phần nâng cao (notebook nang_cao_so_sanh_mo_hinh_hien_dai)
+# tabpfn==10.3.0                          # tùy chọn, phần nâng cao: cần API key / giấy phép Prior Labs để tải trọng số; thiếu thì notebook tự BỎ QUA
 scipy==1.18.1
 matplotlib==3.11.1
 seaborn==0.13.2
