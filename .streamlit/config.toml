@@ -1,0 +1,15 @@
+# Giao diện web demo (Streamlit đọc file này khi chạy lệnh từ thư mục gốc dự án)
+[theme]
+base = "light"
+primaryColor = "#0B6E69"            # teal đậm: nút chính, đường giá cơ sở
+backgroundColor = "#FAF3E3"         # trắng kem
+secondaryBackgroundColor = "#F0E6D0"
+textColor = "#1C2B3A"               # xanh than
+borderColor = "#DED0B2"
+baseRadius = "medium"
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

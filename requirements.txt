@@ -1,23 +1,15 @@
-# Thư viện cần cho đề tài (phiên bản đã dùng để chạy và kiểm chứng; Python 3.14)
-# Cài:  pip install -r requirements.txt
-numpy==2.5.3
+# Cài: pip install -r requirements.txt  (đã chạy với Python 3.13)
+numpy
 pandas==3.0.5
 scikit-learn==1.9.1
-lightgbm==4.7.0
-catboost==1.2.10
-xgboost==3.4.1                            # tùy chọn: phần nâng cao (notebook nang_cao_so_sanh_mo_hinh_hien_dai)
-# tabpfn==10.3.0                          # tùy chọn, phần nâng cao: cần API key / giấy phép Prior Labs để tải trọng số; thiếu thì notebook tự BỎ QUA
-scipy==1.18.1
-matplotlib==3.11.1
-seaborn==0.13.2
-joblib==1.6.0
-jupyter==1.1.1
-ipykernel==7.3.0
-nbformat==5.11.1
-nbconvert==7.17.2
-# Kiểm thử trợ lý trên trang demo cần Node.js (>= 18), không cài qua pip.
-# Dịch vụ mô hình (api/) và kiểm thử của nó
+statsmodels==0.15.0
+scipy
+matplotlib
+joblib
+jupyter
+ipykernel
+nbformat
+nbconvert
+streamlit==1.68.0
 fastapi==0.165.0
-uvicorn[standard]==0.54.0
-starlette==1.10.0                         # ghim cùng FastAPI: TestClient của bản này dùng httpx2
-httpx2==2.16.2                            # cho TestClient trong tests/kiem_tra_api.py
+uvicorn==0.54.0

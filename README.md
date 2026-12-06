@@ -1,125 +1,120 @@
-# Dự đoán giá nhà Phú Hòa – Thủ Dầu Một
+# Dự đoán giá nhà bằng mô hình hồi quy trên bộ dữ liệu Ames Housing
 
-Đề tài môn Học máy · MSSV 2324801030095 · Nguyễn Quang Long · Lớp D23KTPM01
+Đề tài môn Học máy · MSSV 2324801030095
 
-Học máy có giám sát ước lượng **giá rao bán** của **nhà ở (nhà + đất) tại phường Phú Hòa**, Thủ Dầu Một – bài chính.
-Phần mở rộng: căn hộ, giá thuê, xu hướng, trợ lý. Kèm khoảng giá 80%, chẩn đoán giá rao rẻ / hợp lý / cao, phân tích xu hướng, và **ứng dụng web** công khai, không cần đăng nhập (định giá bằng mô hình thật trên máy chủ, tin rao, bản đồ, mô hình, trợ lý AI).
-Dữ liệu là tin rao thật (Chợ Tốt Nhà, alonhadat, guland), đã ẩn danh. **Giá rao không phải giá giao dịch**: giá giao dịch là mức hai bên chốt sau thương lượng, còn tổng chi phí người mua có thể gồm thêm thuế, phí. Mọi con số của đề tài là **giá rao bán ước tính**.
+Học máy có giám sát (hồi quy) ước lượng **giá bán nhà ở tại Ames, Iowa** từ 80 đặc điểm của căn nhà, khu đất và giao dịch. Dữ liệu gồm 2.930 giao dịch trong giai đoạn 2006–2010 (De Cock, 2011). Đề tài so sánh **7 mô hình hồi quy tuyến tính** (OLS rút gọn, OLS đầy đủ, Ridge, Lasso, ElasticNet, Huber, đa thức bậc 2 + Ridge) với một mốc so sánh, kiểm định giả định, diễn giải hệ số, dựng khoảng dự đoán 80%, **dự đoán giá tương lai tới 5 năm** (nối với mô hình hồi quy dự báo chỉ số giá nhà FHFA), và có **ứng dụng web React + FastAPI** để định giá một căn nhà.
 
-**Phạm vi:** đề tài định giá NHÀ. Tin có tiêu đề "bán đất" (kể cả "bán đất tặng nhà") được **giữ** nếu có thông tin căn nhà (số tầng, diện tích sàn, số phòng ngủ, hoặc mô tả trệt/lầu/phòng/cấp 4/nhà vườn); bị **loại** (có ghi lý do trong `dataset/processed/tin_bi_loai.csv`) nếu kèm dãy trọ / phòng trọ / ki-ốt / kho, nếu nhà sẽ đập bỏ hoặc xây mới, hoặc nếu không có thông tin căn nhà nào. Định giá lô đất trống đã bỏ khỏi bài chính, API và ứng dụng web Next.js; notebook, dữ liệu và kết quả của đất nền đã xóa.
-**Ranh giới web:** ứng dụng web (`web/` Next.js + `api/` FastAPI) là sản phẩm chính và **không** còn định giá đất. Bản tĩnh `web/public/demo/index.html` (web phục vụ ở http://localhost:3000/demo, hoặc mở tệp trực tiếp) là bản demo cũ chạy offline, không có trang đất nền; nó không phải sản phẩm bàn giao chính và không được dùng cho số liệu báo cáo.
+## Kết quả chính (tập test giữ riêng 585 căn)
 
-**Tài liệu bàn giao (Word, số liệu đọc tự động từ lần chạy bàn giao): [docs/Tai_lieu_ban_giao.docx](docs/Tai_lieu_ban_giao.docx)** – dataset, mô hình, kết quả (kèm so sánh cặp với baseline), kiến trúc, kiểm thử (ĐẠT / KHÔNG ĐẠT / BỎ QUA theo mã thoát thật), chia việc nhóm, câu hỏi bảo vệ. Tài liệu kỹ thuật chi tiết (cùng lần chạy, sinh tự động): [docs/Tai_lieu_ky_thuat.docx](docs/Tai_lieu_ky_thuat.docx) – cấu trúc, cài đặt, công nghệ, dữ liệu, logic xử lý, thuật toán, đánh giá, phần mở rộng, API / web / công bố mô hình, kiểm thử, hạn chế, checklist, câu hỏi bảo vệ, đối chiếu môn học.
+| | Huber (mô hình được chọn) | Ridge (đối chứng) | Mốc: đơn giá khu × diện tích |
+|---|---|---|---|
+| RMSE log (chỉ số chính) | **0,102** (KTC 95% 0,089–0,115) | 0,104 | 0,213 |
+| R² trên log(giá) | **0,936** | 0,933 | 0,721 |
+| MAE | **11.791 USD** | 12.240 USD | 27.861 USD |
+| MAPE | **7,2%** | 7,4% | 16,7% |
+| Số căn sai trong ±10% | **78,8%** | 77,6% | 41,4% |
+| RMSE log kiểm định chéo 5-fold (train) | 0,113 | 0,114 | 0,229 |
+
+- Huber tốt hơn mốc có ý nghĩa thống kê. Trong so sánh cặp trên cùng các căn, RMSE log chênh −0,111 với KTC 95% từ −0,130 đến −0,093.
+- Huber hơn Ridge theo RMSE log **chưa đủ bằng chứng** (KTC của chênh lệch chứa 0). Các mô hình có phạt cho kết quả gần như tương đương nhau.
+- Khoảng dự đoán 80% phủ 479/585 căn test (81,9%).
+- Mô hình diễn giải OLS 14 biến có R² hiệu chỉnh 0,885. Mỗi bậc chất lượng tổng thể cao hơn gắn với mức giá ước lượng cao hơn khoảng 9,7%, khi giữ cố định các biến khác trong mô hình (liên hệ, không phải tác động nhân quả). Diện tích ở lớn hơn 1% gắn với giá cao hơn khoảng 0,34%.
+
+### Ba phép chấm thận trọng hơn (Bước 10.1, 11c, 11d của notebook)
+
+| Phép chấm | RMSE log | MAPE | Độ phủ khoảng 80% |
+|---|---|---|---|
+| Chia ngẫu nhiên, dữ liệu đầy đủ (bảng trên) | 0,102 | 7,2% | 81,9% |
+| **Theo thời gian:** học 2006–2009, chấm 341 giao dịch 2010 | 0,145 | 9,7% | 73,0% |
+| ↳ chỉ 301 giao dịch bình thường năm 2010 | 0,096 | – | – |
+| **Qua form web:** chỉ 16 trường, ngày bán 6/2010 (573 căn test) | 0,146 | 11,5% | 62,1% (khoảng cũ) / **82,5%** (khoảng riêng cho form) |
+
+- Sai số năm 2010 tăng chủ yếu do giao dịch không bình thường; giao dịch bình thường vẫn ngang chia ngẫu nhiên. Phép thử này **không** kiểm chứng giá hiện tại.
+- Kết quả nhập tay trên web có MAPE khoảng **11,5%**, không phải 7,2%. Form có xu hướng định giá cao hơn (trung vị +6%) vì các cột không hỏi lấy theo căn điển hình. Mô hình lưu thêm `q_duoi_form`, `q_tren_form` để web dùng khoảng 80% riêng cho form.
+- Độ phủ theo nhóm: 20% căn rẻ nhất chỉ 65,8%, giao dịch không bình thường 69,4%; các nhóm còn lại 78–89% (`results/do_phu_theo_nhom.csv`).
+
+## Dự đoán giá tương lai (Phần C)
+
+Giá tương lai = giá mô hình (mặt bằng 2010) × mức tăng của chỉ số giá nhà FHFA vùng Ames: thực tế tới Q3/2026, sau đó dự báo bằng mô hình hồi quy. Có 4 mô hình hồi quy dự báo chỉ số được so bằng **kiểm định lùi theo thời gian**: mỗi lần dự báo chỉ dùng dữ liệu tới gốc dự báo, các gốc từ 2005 trở đi.
+
+| Mô hình dự báo chỉ số | RMSE log 1 năm | RMSE log 5 năm | TB 1–20 quý |
+|---|---|---|---|
+| **Tự hồi quy AR(4) trên mức tăng** (được chọn) | 3,35% | 14,19% | 8,02% |
+| Trượt dài hạn | 3,47% | 14,00% | 8,03% |
+| Trượt 10 năm | 3,42% | 16,03% | 8,59% |
+| Xu hướng tuyến tính 10 năm | 6,84% | 18,79% | 11,58% |
+
+- **Kịch bản cơ sở:** giá tăng khoảng 4,2% mỗi năm (+22,6% sau 5 năm).
+- **Dải thấp – cao** gộp sai số định giá từng căn và sai số dự báo chỉ số, nên rộng dần: khoảng −10%/+11% ở hiện tại, −21%/+19% sau 5 năm.
+- **Kiểm tra trung thực:** loại dải này chỉ chứa giá trị thật khoảng **55%** số lần ở tầm 1 năm và **9%** ở tầm 5 năm, vì giá nhà đi theo từng giai đoạn (đứng yên 2008–2012, tăng nóng 2021–2024). Kết quả là **kịch bản tham khảo**, không phải khoảng tin cậy 80% có bảo đảm.
 
 ## Bắt đầu nhanh
 
-**Ứng dụng web** (cần Docker Desktop):
-```
-copy .env.example .env                   # tùy chọn: điền GROQ_API_KEY để bật trợ lý AI (để trống vẫn chạy)
-docker compose up -d --build             # api + web
-```
-Mở http://localhost:3000 · tài liệu API mô hình: http://localhost:8000/docs
-
-**Mô hình và kiểm thử** (Python 3.14, Node.js >= 18). Kiểm thử chạy trên **máy** (không chạy trong container `api`: image đó chỉ cài `api/requirements.txt`, không có thư viện kiểm thử như `httpx2`). Cài `requirements.txt` vào **đúng** trình thông dịch sẽ chạy kiểm thử (ví dụ `.venv`: `.venv\Scripts\python -m pip install -r requirements.txt`; thiếu bước này thì `kiem_tra_api.py` báo thiếu `fastapi`).
+Python ≥ 3.13 và Node.js ≥ 22.12. Chạy các lệnh từ thư mục gốc dự án.
 ```
 pip install -r requirements.txt
-python tests/kiem_tra_mo_hinh.py         # mã mô hình, dữ liệu, số liệu notebook/README  (--nha-pho: chỉ bài chính)
-python tests/kiem_tra_api.py             # API mô hình chạy trong tiến trình             (--nha-pho: chỉ bài chính)
-python tests/kiem_tra_cong_bo.py         # công bố bộ tệp cho API: nạp A -> công bố B, tệp hỏng/thiếu, API tắt/lỗi (trên bản sao tạm)
-node tests/kiem_tra_tro_ly.js            # bản tĩnh + trợ lý
-node tests/kiem_tra_web.mjs              # đầu-cuối, cần web đang chạy: trang, định giá qua web, bản tĩnh /demo, trợ lý
+npm --prefix web/frontend ci
+npm --prefix web/frontend run build
+python -m uvicorn web.api:app --host 127.0.0.1 --port 8501
 ```
-Mỗi bộ in từng phép ĐẠT / KHÔNG ĐẠT / BỎ QUA (kèm lý do) và trả mã thoát khác 0 nếu có phép không đạt. Ở chế độ `--nha-pho`, phép kiểm phần mở rộng (căn hộ, trợ lý, dự báo xu hướng) được BỎ QUA chứ không tính là đạt.
-Bản tĩnh chạy offline (không cần máy chủ): mở `web/public/demo/index.html` hoặc http://localhost:3000/demo khi web đang chạy (bản demo cũ, xem "Ranh giới web" ở trên).
+Mở [web demo](http://localhost:8501). Activity Bar có ba mục Định giá, Mô hình và Dữ liệu. Trên điện thoại, ba mục chuyển thành thanh ngang kèm nhãn. Trang định giá mở sẵn kết quả của căn mặc định. Chọn căn mẫu hoặc sửa form rồi bấm **Định giá căn nhà** để cập nhật kết quả. Mục **Xu hướng 5 năm** dùng kết quả vừa tính.
 
-## Ứng dụng web
+- Khi trình chiếu trên laptop, mở **Mô hình → Giá thực tế** hoặc bấm **So với giá bán thực tế** ở khung kết quả. Bảng dùng 585 giao dịch tập kiểm tra từ `results/du_doan_tap_test.csv`, hiển thị giá bán, giá mô hình dự đoán và sai lệch theo từng căn.
+- **Trợ lý AI** (mục Trợ lý, làm theo trợ lý của đề tài Phú Hòa): hỏi bằng tiếng Việt, ví dụ "Nhà 1.800 sqft ở College Creek, chất lượng 7, xây 2000 giá bao nhiêu?". Đặt biến môi trường `GROQ_API_KEY` (khóa Groq miễn phí, console.groq.com/keys) **trước khi** chạy uvicorn để bật chế độ AI: mô hình ngôn ngữ hiểu câu hỏi và gọi các hàm định giá / số liệu của đề tài như công cụ, nên mọi con số vẫn do mô hình Huber tính. Khóa chỉ nằm ở máy chủ. Không có khóa hoặc lỗi mạng thì trợ lý chạy **ngoại tuyến** (luật từ khóa + đọc thông số căn nhà trong câu). Mã: `web/tro_ly.py`, `web/frontend/src/Assistant.tsx`.
+- Khi phát triển giao diện, giữ API trên cổng 8501 và chạy thêm `npm --prefix web/frontend run dev`. Vite chuyển tiếp yêu cầu API tới cùng mô hình.
+- Bản Streamlit để đối chiếu chạy bằng `python -m streamlit run web/app.py --server.port 8502`.
+- Tạo lại mô hình và kết quả từ notebook bằng `python scripts/chay_toan_bo.py` (~6 phút). Tạo báo cáo Word bằng `python scripts/tao_bao_cao.py`.
+- Kiểm thử demo React trên Chrome bằng `python tests/kiem_tra_web.py` khi API và web đã chạy. Cần cài Playwright (`python -m pip install playwright`) và Google Chrome. Ảnh được lưu ở `test-artifacts/`.
 
-| Thành phần | Công nghệ | Vai trò |
-|---|---|---|
-| `web/` | Next.js 16 (App Router, React 19, TypeScript), Tailwind CSS 4, Leaflet, Recharts | Giao diện + backend-for-frontend: trang, route handler chuyển yêu cầu tới API mô hình |
-| `api/` | FastAPI (Python) | Nạp mô hình `.joblib` của notebook: định giá nhà phố (Random Forest + khoảng 80% + giải thích), căn hộ, ý định trợ lý; danh sách tin, bản đồ, xu hướng |
-| Trợ lý | Groq (openai/gpt-oss-120b, gọi công cụ = API mô hình) phía máy chủ; không có khóa thì dùng mô hình ý định | Hỏi đáp tiếng Việt, số liệu luôn do mô hình đề tài tính |
-| Triển khai | Docker Compose (api, web) | Chạy được trên máy hoặc VPS bất kỳ có Docker |
-
-Trang: trang chủ, định giá (nhà phố / căn hộ), nhà phố Phú Hòa + chi tiết từng tin (giải thích yếu tố, bản đồ, giá thuê), căn hộ, bản đồ giá, xu hướng, mô hình (bảng đánh giá đọc từ notebook), trợ lý, bản tĩnh (/demo). Không có đăng nhập / CSDL.
-Bảo mật: không có đăng nhập / CSDL nên không có phân quyền; kiểm tra đầu vào bằng Zod/Pydantic, khóa Groq chỉ ở `.env` (không lên git), API mô hình chỉ mở cho máy này (127.0.0.1:8000).
+Báo cáo Word mới tạo cần mở bằng Word và nhấn Ctrl+A rồi F9 để cập nhật mục lục và danh mục hình/bảng.
+Chỉ chạy kiểm thử: `python tests/kiem_tra.py`. Lệnh này in ĐẠT / KHÔNG ĐẠT cho từng phép và thoát với mã 1 nếu có phép không đạt.
 
 ## Cấu trúc
 
 Theo quy trình học máy của môn học: **dữ liệu → khám phá, tiền xử lý → mô hình → đánh giá → ứng dụng**.
 
 ```
-dataset/                    DỮ LIỆU (tin rao thật, đã ẩn danh)
-  raw/                      dữ liệu gốc mới nhất của từng nguồn (không sửa tay)
-  history/                  ảnh chụp có ghi ngày của mọi kỳ thu thập + nhật ký thu thập
-  processed/                dữ liệu đã làm sạch (*_da_xu_ly.csv), tin bị loại kèm lý do (*_bi_loai.csv), nha_phu_hoa_input.csv (ĐẦU VÀO mô hình: thông số từng căn Phú Hòa)
-  labeled/                  dữ liệu gán nhãn tay: câu hỏi cho trợ lý, cặp tin gần trùng
-notebooks/                  6 notebook đã chạy, còn output
-  du_doan_gia_nha.ipynb     BÀI CHÍNH – nhà phố Phú Hòa (Phần A theo bài giảng, Phần B đánh giá sâu)
-  du_doan_gia_can_ho / du_doan_gia_thue / du_doan_xu_huong_gia / tro_ly_y_dinh   (mở rộng)
-  2324801030095.ipynb       BẢN NỘP = gộp 5 notebook trên (giữ output, sinh bằng scripts/sinh_notebook/gop.py) – để đọc / trình bày
-thu_vien/                   mã Python dùng chung: mo_hinh_gia.py (mô hình, đánh giá), thu_thap.py (thu thập, ẩn danh)
-  mo_hinh_gia.py            đặc trưng, mô hình, kiểm định chéo theo nhóm, khoảng giá, đánh giá
-  thu_thap.py               thu thập tự động (Chợ Tốt, alonhadat) + ẩn danh dữ liệu
-scripts/                    chạy và tự động hóa
-  chay_toan_bo.py           chạy lại toàn bộ đề tài đúng thứ tự (+ cập nhật bảng kết quả README)
-  cap_nhat_dinh_ky.py       thu thập hằng ngày, lưu ảnh chụp, chạy lại toàn bộ
-  lich_tu_dong.bat          bật / tắt / chạy lịch 07:00 trên Task Scheduler
-  guland_thu_thap.js        thu tay guland (chạy trong Console trình duyệt)
-  sinh_notebook/            mã sinh từng notebook (sửa notebook ở đây, không sửa .ipynb)
-models/                     mô hình đã huấn luyện (.joblib), số liệu đánh giá và mô hình rút gọn cho web (.json)
-results/                    KẾT QUẢ: nha_phu_hoa_output.csv (giá ước lượng, khoảng 80%, chẩn đoán từng căn Phú Hòa; nối nha_phu_hoa_input.csv qua ma_tin), output_can_ho.csv, ty_suat_cho_thue.csv
-web/                        ỨNG DỤNG WEB Next.js: src/app (trang + route handler), src/lib (gọi API, định dạng số, ảnh)
-api/                        dịch vụ mô hình FastAPI (main.py, dinh_gia.py)
-  demo/                     nguồn bản tĩnh: build_site.py sinh public/demo/index.html + models/du_lieu_web.json (API đọc)
-  public/demo/index.html    bản tĩnh (dùng chung ảnh public/img/)
-docker-compose.yml          api + web; khóa tùy chọn trong .env (mẫu: .env.example)
-tests/                      kiem_tra_mo_hinh.py, kiem_tra_api.py, kiem_tra_cong_bo.py (Python) · kiem_tra_tro_ly.js, nap_trang_demo.js, kiem_tra_web.mjs (Node)
-docs/                       Tai_lieu_ban_giao.docx (bàn giao) + Tai_lieu_ky_thuat.docx (kỹ thuật), cùng sinh bằng scripts/tai_lieu/
+dataset/
+  raw/AmesHousing.csv         dữ liệu gốc (2.930 × 82), không sửa
+  raw/hpi_ames_fhfa.csv       chỉ số giá nhà FHFA vùng Ames (FRED), dùng cho quy đổi và dự đoán giá tương lai (Phần C)
+  processed/ames_da_xu_ly.csv dữ liệu đã làm sạch + cột tap (train/test)
+notebooks/
+  du_doan_gia_nha_ames.ipynb  BÀI CHÍNH = bản nộp (đã chạy, còn output): Phần A bước 1–7, Phần B 8–14, Phần C 15–18 (giá tương lai)
+thu_vien/ames.py              mã dùng chung: làm sạch, tạo biến, tiền xử lý, mốc, chỉ số, bootstrap, khoảng dự đoán
+thu_vien/du_bao.py            4 mô hình hồi quy dự báo chỉ số giá, kiểm định lùi, gộp hai nguồn sai số
+scripts/
+  sinh_notebook.py            mã sinh notebook (sửa notebook ở đây, không sửa .ipynb), ket_luan.md = ô kết luận
+  chay_toan_bo.py             chạy lại toàn bộ đúng thứ tự
+  tao_bao_cao.py              sinh báo cáo Word 5 chương từ models/ket_qua.json và results/
+models/
+  mo_hinh_ames.joblib         mô hình Huber + căn nhà điển hình + phân vị khoảng 80% (web dùng)
+  mo_hinh_ridge_doi_chung.joblib
+  ket_qua.json                toàn bộ số liệu CV / test / khoảng 80% của lần chạy
+  du_bao_gia_tuong_lai.json   hệ số tăng giá và kịch bản thấp – cao cho hiện tại + 20 quý tới (web dùng)
+results/                      bảng kết quả (.csv) và hình (figures/*.png) dùng cho báo cáo
+web/api.py                    API định giá và phục vụ frontend đã build
+web/frontend/                 React, TypeScript, Vite, CSS, Lucide và Recharts
+web/dinh_gia.py               căn mẫu và hàm định giá dùng chung
+web/app.py                    điểm vào ứng dụng Streamlit để đối chiếu: menu 7 trang theo 3 nhóm (Định giá, Mô hình, Dữ liệu)
+web/chung.py                  phần dùng chung của các trang: nạp artifact, định dạng số, căn mẫu
+web/trang/                    mỗi trang một file: dinh_gia, xu_huong, so_sanh_mo_hinh, chan_doan, du_bao_chi_so,
+                              du_lieu, lam_sach
+.streamlit/config.toml        theme của web (nền trắng kem, teal, xanh than)
+tests/kiem_tra.py             kiểm thử dữ liệu, mô hình, giá tương lai (kể cả chống rò rỉ tương lai), số liệu README/notebook, web
+docs/                         báo cáo Word và tài liệu ôn vấn đáp
 ```
 
-## Chạy lại toàn bộ (đúng thứ tự, ~8 phút)
+## Quyết định chính và lý do
 
-Một lệnh: `python scripts/chay_toan_bo.py` (chỉ bài chính nhà phố: `--nha-pho`; thêm `--thu-thap` để tải dữ liệu mới trước, `--tu <bước>` để chạy tiếp từ bước lỗi). Mỗi notebook được sinh lại từ `scripts/sinh_notebook/` rồi chạy, theo thứ tự:
+| Quyết định | Lý do |
+|---|---|
+| Học trên log(giá) | Giá lệch phải mạnh (skew 1,74 → −0,01). Sai số được tính theo tỷ lệ, hệ số đọc được thành "% thay đổi giá" |
+| Loại 5 căn > 4.000 sqft | Khuyến nghị của tác giả bộ dữ liệu, xác định phạm vi dùng mô hình. Khi dữ liệu thô tự chia, RMSE log test là 0,130 so với 0,102, chủ yếu do 1 căn 5.642 sqft rơi vào tập test (Bước 11, 11b) |
+| So sánh dữ liệu chưa làm sạch và đã làm sạch (Bước 11b) | Chỉ để đối chiếu, không dùng chọn mô hình. Cùng Huber, cùng 585 căn test: RMSE log 0,1022 so với 0,1017, KTC 95% của chênh lệch chứa 0 vì Huber bền vững với ngoại lai. Vẫn làm sạch để hiểu đúng NA "không có", diễn giải hệ số và giới hạn phạm vi |
+| Chia train/test 80/20 phân tầng theo giá | Mỗi căn chỉ có một giao dịch nên không rò rỉ; tập test chỉ chấm một lần |
+| Mọi bước học từ dữ liệu đặt trong `Pipeline` | Trung vị, log hóa, chuẩn hóa, one-hot chỉ học trên phần train của mỗi fold |
+| Chọn mô hình bằng CV 5-fold, không theo test | Thứ hạng trên test gần như trùng CV (6/8 mô hình giữ nguyên hạng) |
+| Huber | Phần dư có đuôi dày (độ nhọn dư khoảng 8,5) do giao dịch bất thường; Huber ít bị các căn này kéo lệch |
+| Sai số chuẩn HC3 cho OLS | Breusch–Pagan bác bỏ giả định phương sai không đổi (p < 0,001) |
 
-```
-python thu_vien/thu_thap.py chotot | alonhadat [--can-ho]                       # tùy chọn: dữ liệu mới
-jupyter nbconvert --to notebook --execute --inplace notebooks/du_doan_gia_nha.ipynb
-jupyter nbconvert --to notebook --execute --inplace notebooks/du_doan_gia_can_ho.ipynb
-jupyter nbconvert --to notebook --execute --inplace notebooks/du_doan_gia_thue.ipynb     # sau nhà phố + căn hộ
-jupyter nbconvert --to notebook --execute --inplace notebooks/du_doan_xu_huong_gia.ipynb
-python web/demo/build_site.py
-jupyter nbconvert --to notebook --execute --inplace notebooks/tro_ly_y_dinh.ipynb        # cần Node.js
-python web/demo/build_site.py
-python scripts/chay_toan_bo.py --readme
-python tests/kiem_tra_mo_hinh.py && python tests/kiem_tra_api.py && python tests/kiem_tra_cong_bo.py && node tests/kiem_tra_tro_ly.js
-python api/dinh_gia.py --cong-bo                                                          # CUỐI CÙNG, chỉ khi mọi kiểm thử đạt
-```
-**Công bố là bước cuối.** Kiểm thử chạy trên tệp làm việc vừa sinh (bộ **ứng viên**; `kiem_tra_api.py` đặt `PHH_UNG_VIEN=1` để API trong tiến trình bỏ qua bản kê). Chỉ khi mọi bộ kiểm thử của chế độ đạt, bước `cong_bo` mới chép bộ tệp vào `models/cong_bo/<mã bộ>/`, nạp thử đúng bản chép đó như API (cấu trúc dữ liệu + chạy thử định giá, danh sách tin, tổng quan, bản đồ, danh mục, health), rồi ghi `models/phien_ban.json` trỏ tới nó. Một kiểm thử lỗi -> lệnh dừng trước công bố, bản kê không đổi, API vẫn phục vụ bộ cũ. `--tu <bước>` bỏ qua bước kiểm thử nào thì trước khi công bố pipeline vẫn chạy lại các bước đó. `models/phien_ban.json` và `models/cong_bo/` là trạng thái của từng máy (không lên git, không vào image); chỉ giữ bộ đang phục vụ và bộ trước đó.
-Cuối lệnh, pipeline gọi API đang chạy (`PHH_API_URL`, mặc định http://127.0.0.1:8000) và in một trong ba kết quả: **ĐẠT** (API phục vụ đúng bộ vừa công bố: cùng mã bộ, cùng tập tệp và mã băm, POST /dinh-gia/nha-pho trả đúng mã bộ), **BỎ QUA** (API không chạy) hoặc **LỖI** (HTTP lỗi, /health thiếu trường vì image cũ, lệch bộ, nạp lỗi) – LỖI làm lệnh thoát khác 0. Không cần restart container `api`: nó tự nạp khi bản kê đổi.
-
-**Bài chính tách riêng (`--nha-pho`):** chỉ cần `dataset/raw` + `dataset/history` của nhà ở, `thu_vien/`, `scripts/`, `api/`, `web/demo/`, `tests/`; không cần dữ liệu hay mô hình căn hộ, thuê, xu hướng, trợ lý, cũng không cần Node.js. Các bước: notebook `du_doan_gia_nha` → `xuat_du_lieu_web` (`build_site.py --chi-du-lieu`, chỉ ghi `models/du_lieu_web.json`, không sinh trang tĩnh) → `cap_nhat_readme` → kiểm thử `--nha-pho` + `kiem_tra_cong_bo` → `cong_bo`. `--thu-thap` đi với `--nha-pho` chỉ thu nguồn nhà ở (Chợ Tốt, alonhadat); `--thu-thap` kèm `--tu` một bước sau notebook bị từ chối (dữ liệu mới chỉ vào mô hình ở bước notebook). `--xu-huong` (notebook xu hướng → dựng trang → README → kiểm thử → công bố) không dùng chung với `--nha-pho`, `--tu`, `--thu-thap`; tổ hợp không hỗ trợ và cờ lạ bị từ chối trước khi chạy bất cứ bước nào.
-
-**API chạy với bộ tệp nào:** API không đọc thẳng từng tệp khi chúng đổi; nó chỉ chuyển bộ khi `models/phien_ban.json` đổi: đọc mỗi tệp của bản chép một lần, so mã băm, kiểm cấu trúc và kiểu của mọi phần endpoint dùng (kể cả tệp mở rộng nếu bản kê có), chạy thử các endpoint rồi mới thay bộ cũ. Lỗi (thiếu tệp, tệp hỏng, JSON đúng cú pháp nhưng thiếu khóa, mã băm lệch) thì **giữ bộ đang phục vụ** và báo ở `/health` (`loi_nap_moi_nhat`); chưa có bộ hợp lệ nào thì mọi endpoint dữ liệu và định giá trả **503** (không 500). `/health` và mỗi kết quả định giá có trường `phien_ban` = mã bộ. **Tệp làm việc không bao giờ được phục vụ trực tiếp** (notebook ghi tới đâu API cũng không đổi), trừ khi bật tường minh `PHH_UNG_VIEN=1` (chỉ kiểm thử dùng). Thứ tự chọn bộ khi khởi động: `models/phien_ban.json` nếu có và nạp được; nếu không có (clone mới, bản kê bị mất) hoặc bản kê hỏng (JSON sai, trỏ tới bộ hỏng) thì bộ **đã công bố** gần nhất trong `models/cong_bo/`, rồi **bộ bàn giao** `models/ban_giao/` (có trong git, đã xác thực, pipeline không ghi vào); chỉ trả 503 khi không còn bộ hợp lệ nào. `/health` ghi nguồn (`nguon`, ví dụ "phục hồi (bản kê hiện tại lỗi): ...") và lỗi (`loi_nap_moi_nhat`). Khi API đang chạy, bản kê biến mất hoặc hỏng thì giữ bộ đang phục vụ. **Công bố có một điểm cam kết duy nhất** là thay `models/phien_ban.json` (nguyên tử). Dấu phục hồi `da_cong_bo.json` (kèm số thứ tự `cong_bo_ns` tăng ngặt) chỉ ghi SAU điểm đó, nên bộ công bố lỗi trước hoặc tại bước thay bản kê không bao giờ được phục hồi. Nếu ghi dấu lỗi sau khi đã thay bản kê thì lệnh báo lỗi; chạy lại `python api/dinh_gia.py --cong-bo` là đủ (trong lúc đó phục hồi về bộ công bố trước). Trạng thái công bố tạo trước khi có dấu: chạy lại `python api/dinh_gia.py --cong-bo` một lần để bộ đang phục vụ có dấu. Clone mới chạy `docker compose up -d --build` là dùng ngay bộ bàn giao. Cập nhật bộ bàn giao (sau một lần chạy pipeline thành công, trước khi commit bàn giao): `python api/dinh_gia.py --ban-giao`. Chạy API chỉ với bài chính: sau `python scripts/chay_toan_bo.py --nha-pho` (công bố bộ 4 tệp: mô hình nhà, `du_lieu_web.json`, `danh_gia_mo_hinh.json`, `nha_da_xu_ly.csv`) chạy `uvicorn main:app --app-dir api` – endpoint căn hộ / trợ lý trả 503; image Docker cũng build được khi thiếu CSV căn hộ.
-
-Lý do của thứ tự và các bẫy thường gặp: tài liệu kỹ thuật tổng hợp, mục 8.4.
-GitHub Actions (`.github/workflows/kiem_thu.yml`) chạy kiểm thử mô hình và API (đủ và `--nha-pho`), kiểm thử công bố, bản tĩnh/trợ lý, rồi typecheck/lint/build web mỗi lần đẩy code.
-
-**Trợ lý của bản tĩnh (web/public/demo/) – chế độ AI:** trên trang `#/tro-ly`, bấm **Chế độ AI**, dán khóa **Groq** (gsk_…, **miễn phí**, tạo ở console.groq.com/keys), **Claude** (sk-ant-…, platform.claude.com) hoặc **Gemini** (aistudio.google.com) – trang tự nhận loại khóa. Groq mặc định openai/gpt-oss-120b (gói miễn phí ~8.000 token/phút mỗi mô hình; hết hạn mức thì trang tự chuyển sang gpt-oss-20b hoặc chờ rồi gửi lại); Claude mặc định Opus 5.5; Gemini tự chọn Flash ổn định mới nhất. Mô hình ngôn ngữ hiểu câu hỏi tự nhiên, nhớ hội thoại và gọi các hàm định giá, tìm nhà, giá thuê, xu hướng của trang như công cụ, nên con số vẫn là của mô hình đề tài. Chỉ cần nhập khóa **một lần**: khóa được ghi nhớ trên trình duyệt đó (mặc định), lần sau mở trang chế độ AI tự bật; nút "Tắt và xóa khóa" để gỡ. Khóa không nằm trong file trang; khi bật, câu hỏi được gửi tới nhà cung cấp của khóa (Groq, Anthropic hoặc Google). **Khóa mặc định trên máy riêng:** đặt khóa vào `demo/khoa_ai.local.js` (`window.PHH_KHOA_MAC_DINH = "gsk_...";`) thì trang tự bật chế độ AI, không cần nhập; file này nằm trong `.gitignore` nên không lên GitHub – xóa nó trước khi gửi thư mục cho người khác. Không có khóa, mất mạng hay lỗi API thì trợ lý tự quay về chế độ ngoại tuyến (chạy hoàn toàn trên trình duyệt).
-
-**Thu thập định kỳ:** chạy `scripts/lich_tu_dong.bat` một lần (tự xin quyền Administrator; `lich_tu_dong.bat tat` để gỡ) để đăng ký tác vụ 07:00 hằng ngày, chạy cả khi không đăng nhập. Mỗi lần chạy: thu tin mới nhất → lưu ảnh chụp có ghi ngày vào `dataset/history/` → chạy lại toàn bộ notebook, trang web, README và kiểm thử (không tự commit hay đẩy lên GitHub). Chỉ số xu hướng lấy mỗi tuần một kỳ. Khi đủ 8 kỳ tuần, notebook xu hướng tự kiểm định lùi mô hình dự báo. Chợ Tốt và alonhadat thu tự động; **guland** (nguồn chính của tin Phú Hòa) chặn trình duyệt tự động nên phải thu tay: mở trang guland Phú Hòa trong trình duyệt, chạy `scripts/guland_thu_thap.js` trong Console, chép file tải về thành `dataset/raw/nha_phu_hoa_guland_raw.csv`. Tác vụ ghi nhắc vào nhật ký khi dữ liệu guland cũ quá 14 ngày.
-
-## Kết quả chính (dữ liệu đến 28/11/2026)
-
-| | Nhà phố – Phú Hòa (bài chính) | Căn hộ (mở rộng) |
-|---|---|---|
-| Mô hình | Random Forest (300 cây) | Ridge |
-| Tập test giữ riêng | 44 căn | 122 căn |
-| MAPE mô hình trên test | 30,2% (KTC 95% 23,1–39,6) | 12,9% |
-| MAE mô hình trên test | 1,95 tỷ đồng | 0,31 tỷ đồng |
-| Mốc so sánh trên cùng tập test | Baseline (đơn giá phường): MAPE 33,1%, MAE 1,89 tỷ | Baseline (đơn giá dự án): MAPE 12,5%, MAE 0,30 tỷ |
-| Chênh mô hình − mốc trên từng căn test (so sánh cặp) | MAPE -2,9 điểm % (KTC -10,9 đến 4,4) – KTC chứa 0: chưa đủ bằng chứng; MAE 0,06 tỷ (KTC -0,78 đến 0,85) – KTC chứa 0: chưa đủ bằng chứng | – |
-| Kiểm định chéo trên tập train (mô hình / mốc) | 23,6% / 29,9% | 14,9% / 15,7% |
-| Khoảng giá 80%: độ phủ đo trên test | 30/44 căn (68%) | – |
-
-**Nhà phố – mô hình cuối:** mô hình tốt nhất trong các mô hình của môn học (Phần A, chọn bằng kiểm định chéo), dùng đúng đặc trưng của Phần A. Phần B chỉ so nó với một mô hình đối chứng ngoài bài giảng (LightGBM + giá khu vực) và đo độ tin cậy (kiểm định chéo lặp, bootstrap, khoảng giá 80%).
+**Giới hạn:** mô hình định giá học từ giá 2006–2010. Giá hiện tại và tương lai giả định mọi căn tăng giá cùng nhịp chỉ số trung bình của vùng (×1,99 từ quý 2/2010 tới quý 3/2026), không phải định giá lại từng căn. Dự báo không biết trước các bước ngoặt của thị trường. Mô hình không dùng được cho nhà > 4.000 sqft.

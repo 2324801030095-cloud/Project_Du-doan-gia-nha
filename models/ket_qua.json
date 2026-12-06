@@ -1,0 +1,286 @@
+{
+ "mo_hinh_chon": "Huber",
+ "tham_so": {
+  "Huber": {
+   "alpha": 100,
+   "epsilon": 1.6
+  },
+  "Ridge": {
+   "alpha": 20.1876
+  },
+  "Lasso": {
+   "alpha": 0.00035
+  },
+  "ElasticNet": {
+   "alpha": 0.00304,
+   "l1_ratio": 0.1
+  },
+  "Đa thức bậc 2 + Ridge": {
+   "alpha": 23.59833
+  }
+ },
+ "so_can": {
+  "goc": 2930,
+  "sau_lam_sach": 2925,
+  "train": 2340,
+  "test": 585
+ },
+ "cv": {
+  "Huber": {
+   "RMSE log CV": 0.113021,
+   "Độ lệch chuẩn qua 5 fold": 0.010191,
+   "RMSE log phần học": 0.104217,
+   "MAPE CV (%)": 7.592209,
+   "MAE CV (USD)": 12435.397107,
+   "Trong ±10% (%)": 76.495726
+  },
+  "Ridge": {
+   "RMSE log CV": 0.114207,
+   "Độ lệch chuẩn qua 5 fold": 0.009955,
+   "RMSE log phần học": 0.10144,
+   "MAPE CV (%)": 7.83257,
+   "MAE CV (USD)": 12964.409999,
+   "Trong ±10% (%)": 74.529915
+  },
+  "ElasticNet": {
+   "RMSE log CV": 0.114552,
+   "Độ lệch chuẩn qua 5 fold": 0.010604,
+   "RMSE log phần học": 0.103529,
+   "MAPE CV (%)": 7.866979,
+   "MAE CV (USD)": 13031.989569,
+   "Trong ±10% (%)": 74.74359
+  },
+  "Lasso": {
+   "RMSE log CV": 0.11493,
+   "Độ lệch chuẩn qua 5 fold": 0.010426,
+   "RMSE log phần học": 0.102703,
+   "MAPE CV (%)": 7.917195,
+   "MAE CV (USD)": 13156.547695,
+   "Trong ±10% (%)": 74.65812
+  },
+  "Đa thức bậc 2 + Ridge": {
+   "RMSE log CV": 0.11617,
+   "Độ lệch chuẩn qua 5 fold": 0.00998,
+   "RMSE log phần học": 0.099094,
+   "MAPE CV (%)": 7.91854,
+   "MAE CV (USD)": 13174.950639,
+   "Trong ±10% (%)": 74.91453
+  },
+  "OLS đầy đủ": {
+   "RMSE log CV": 0.120018,
+   "Độ lệch chuẩn qua 5 fold": 0.008145,
+   "RMSE log phần học": 0.09759,
+   "MAPE CV (%)": 8.125149,
+   "MAE CV (USD)": 13356.460198,
+   "Trong ±10% (%)": 73.974359
+  },
+  "OLS rút gọn (14 biến)": {
+   "RMSE log CV": 0.138969,
+   "Độ lệch chuẩn qua 5 fold": 0.008362,
+   "RMSE log phần học": 0.137273,
+   "MAPE CV (%)": 10.307651,
+   "MAE CV (USD)": 18351.036482,
+   "Trong ±10% (%)": 61.153846
+  },
+  "Mốc: đơn giá khu × diện tích": {
+   "RMSE log CV": 0.229314,
+   "Độ lệch chuẩn qua 5 fold": 0.007806,
+   "RMSE log phần học": 0.225851,
+   "MAPE CV (%)": 18.275674,
+   "MAE CV (USD)": 29974.14325,
+   "Trong ±10% (%)": 39.786325
+  }
+ },
+ "test": {
+  "Huber": {
+   "RMSE log": 0.101674,
+   "R² (log)": 0.936187,
+   "MAE (USD)": 11790.587188,
+   "RMSE (USD)": 17644.412065,
+   "MAPE (%)": 7.196934,
+   "MdAPE (%)": 5.059434,
+   "Trong ±10% (%)": 78.803419,
+   "Trong ±20% (%)": 94.871795,
+   "Số hệ số ≠ 0": 290.0
+  },
+  "Ridge": {
+   "RMSE log": 0.103916,
+   "R² (log)": 0.933342,
+   "MAE (USD)": 12240.098959,
+   "RMSE (USD)": 17869.957635,
+   "MAPE (%)": 7.422434,
+   "MdAPE (%)": 5.412063,
+   "Trong ±10% (%)": 77.606838,
+   "Trong ±20% (%)": 94.871795,
+   "Số hệ số ≠ 0": 290.0
+  },
+  "ElasticNet": {
+   "RMSE log": 0.104405,
+   "R² (log)": 0.932713,
+   "MAE (USD)": 12365.00718,
+   "RMSE (USD)": 17931.817169,
+   "MAPE (%)": 7.515885,
+   "MdAPE (%)": 5.563439,
+   "Trong ±10% (%)": 78.974359,
+   "Trong ±20% (%)": 94.529915,
+   "Số hệ số ≠ 0": 155.0
+  },
+  "Lasso": {
+   "RMSE log": 0.104439,
+   "R² (log)": 0.932669,
+   "MAE (USD)": 12354.549482,
+   "RMSE (USD)": 17949.988324,
+   "MAPE (%)": 7.510969,
+   "MdAPE (%)": 5.694594,
+   "Trong ±10% (%)": 78.803419,
+   "Trong ±20% (%)": 94.358974,
+   "Số hệ số ≠ 0": 135.0
+  },
+  "Đa thức bậc 2 + Ridge": {
+   "RMSE log": 0.106827,
+   "R² (log)": 0.929555,
+   "MAE (USD)": 12110.560027,
+   "RMSE (USD)": 18067.346934,
+   "MAPE (%)": 7.387814,
+   "MdAPE (%)": 5.129385,
+   "Trong ±10% (%)": 79.65812,
+   "Trong ±20% (%)": 94.017094,
+   "Số hệ số ≠ 0": 334.0
+  },
+  "OLS đầy đủ": {
+   "RMSE log": 0.105818,
+   "R² (log)": 0.93088,
+   "MAE (USD)": 12357.322081,
+   "RMSE (USD)": 18235.142807,
+   "MAPE (%)": 7.51528,
+   "MdAPE (%)": 5.613223,
+   "Trong ±10% (%)": 77.948718,
+   "Trong ±20% (%)": 94.700855,
+   "Số hệ số ≠ 0": 290.0
+  },
+  "OLS rút gọn (14 biến)": {
+   "RMSE log": 0.126345,
+   "R² (log)": 0.901462,
+   "MAE (USD)": 17735.180872,
+   "RMSE (USD)": 25716.438485,
+   "MAPE (%)": 9.871199,
+   "MdAPE (%)": 7.85885,
+   "Trong ±10% (%)": 60.683761,
+   "Trong ±20% (%)": 89.57265,
+   "Số hệ số ≠ 0": 14.0
+  },
+  "Mốc: đơn giá khu × diện tích": {
+   "RMSE log": 0.212762,
+   "R² (log)": 0.720569,
+   "MAE (USD)": 27861.450332,
+   "RMSE (USD)": 39148.407339,
+   "MAPE (%)": 16.678139,
+   "MdAPE (%)": 12.25798,
+   "Trong ±10% (%)": 41.367521,
+   "Trong ±20% (%)": 71.965812,
+   "Số hệ số ≠ 0": null
+  }
+ },
+ "khoang_80": {
+  "q_duoi": -0.11054210371963649,
+  "q_tren": 0.1087130370831076,
+  "do_phu_test": 0.8188034188034188,
+  "so_can_trong": 479,
+  "p_nhi_thuc": 0.27767620022537265
+ },
+ "cap_voi_moc": [
+  {
+   "So với": "Mốc: đơn giá khu × diện tích",
+   "Chỉ số": "RMSE log",
+   "Chênh (chọn − đối)": -0.111088,
+   "KTC 95% dưới": -0.129642,
+   "KTC 95% trên": -0.092881,
+   "Kết luận": "Huber tốt hơn"
+  },
+  {
+   "So với": "Mốc: đơn giá khu × diện tích",
+   "Chỉ số": "MAPE (%)",
+   "Chênh (chọn − đối)": -9.481205,
+   "KTC 95% dưới": -10.84748,
+   "KTC 95% trên": -8.17607,
+   "Kết luận": "Huber tốt hơn"
+  },
+  {
+   "So với": "Mốc: đơn giá khu × diện tích",
+   "Chỉ số": "MAE (USD)",
+   "Chênh (chọn − đối)": -16070.863144,
+   "KTC 95% dưới": -18197.783073,
+   "KTC 95% trên": -13989.475882,
+   "Kết luận": "Huber tốt hơn"
+  }
+ ],
+ "ols_r2_hieu_chinh": 0.8854473852184268,
+ "theo_thoi_gian": {
+  "Huber": {
+   "RMSE log": 0.145333,
+   "R² (log)": 0.877208,
+   "MAE (USD)": 13784.874403,
+   "MAPE (%)": 9.66973,
+   "Trong ±10% (%)": 71.847507,
+   "Độ phủ khoảng 80% (%)": 73.020528
+  },
+  "Ridge": {
+   "RMSE log": 0.14397,
+   "R² (log)": 0.879502,
+   "MAE (USD)": 14125.624842,
+   "MAPE (%)": 9.716981,
+   "Trong ±10% (%)": 70.087977,
+   "Độ phủ khoảng 80% (%)": 70.967742
+  },
+  "Mốc: đơn giá khu × diện tích": {
+   "RMSE log": 0.26148,
+   "R² (log)": 0.602521,
+   "MAE (USD)": 29952.046042,
+   "MAPE (%)": 20.842813,
+   "Trong ±10% (%)": 37.536657,
+   "Độ phủ khoảng 80% (%)": 40.469208
+  },
+  "Huber – chia ngẫu nhiên (Bước 8, tham chiếu)": {
+   "RMSE log": 0.101674,
+   "R² (log)": 0.936187,
+   "MAE (USD)": 11790.587188,
+   "MAPE (%)": 7.196934,
+   "Trong ±10% (%)": 78.803419,
+   "Độ phủ khoảng 80% (%)": 81.880342
+  }
+ },
+ "form_web": {
+  "so_can": 573,
+  "q_duoi_form": -0.20900257093512664,
+  "q_tren_form": 0.09641548661335939,
+  "chi_so": {
+   "Dữ liệu đầy đủ 80 cột (như Bước 8)": {
+    "RMSE log": 0.098954,
+    "R² (log)": 0.939539,
+    "MAE (USD)": 11557.808906,
+    "MAPE (%)": 7.025676,
+    "Trong ±10% (%)": 79.406632,
+    "Độ phủ khoảng 80% của Bước 10 (%)": 82.547993,
+    "Độ phủ khoảng 80% riêng cho form (%)": null
+   },
+   "Form web: 16 trường, ngày bán 6/2010 (như API)": {
+    "RMSE log": 0.145456,
+    "R² (log)": 0.86936,
+    "MAE (USD)": 18600.904764,
+    "MAPE (%)": 11.542518,
+    "Trong ±10% (%)": 57.591623,
+    "Độ phủ khoảng 80% của Bước 10 (%)": 62.129145,
+    "Độ phủ khoảng 80% riêng cho form (%)": 82.547993
+   },
+   "Form web + ngày bán thật": {
+    "RMSE log": 0.147816,
+    "R² (log)": 0.865085,
+    "MAE (USD)": 18959.610388,
+    "MAPE (%)": 11.834471,
+    "Trong ±10% (%)": 55.497382,
+    "Độ phủ khoảng 80% của Bước 10 (%)": 61.256545,
+    "Độ phủ khoảng 80% riêng cho form (%)": 82.722513
+   }
+  }
+ }
+}

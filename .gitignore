@@ -1,37 +1,13 @@
-# created by project_repo.py - edit freely
-bin/
-obj/
-node_modules/
-dist/
-.next/
 .venv/
 venv/
 __pycache__/
 .ipynb_checkpoints/
 .pytest_cache/
-.gradle/
-.vs/
 *.pyc
 *.log
 Thumbs.db
 .DS_Store
-catboost_info/
-.playwright-mcp/
-
-# khóa AI riêng của máy này – không đưa lên GitHub
-web/demo/khoa_ai.local.js
-
-# web app: biến môi trường (khóa, mật khẩu CSDL) và file sinh ra khi build
-.env
-.env.local
-web/.next/
-web/node_modules/
-
-
-scripts/tai_lieu/node_modules/
-scripts/tai_lieu/so_lieu_ban_giao.json
-
-# trạng thái công bố của máy này (scripts/chay_toan_bo.py sinh): bản kê + bản chép bộ tệp API đang phục vụ
-models/phien_ban.json
-models/phien_ban.json.tam
-models/cong_bo/
+.streamlit/secrets.toml
+node_modules/
+web/frontend/dist/
+test-artifacts/
